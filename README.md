@@ -2,6 +2,14 @@
 
 Windows x64 直播互动工具箱。当前公开源码版本为 **6.7.7**，自有代码采用 [GPL-3.0-only](LICENSE)。
 
+## 下载 Windows 版
+
+**[获取最新稳定版](https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest)** · [下载 6.7.7 单文件 EXE](https://github.com/ppo325/Gugu_Tool_Douyin/releases/download/v6.7.7/gugu-danmaku-toolbox-6.7.7.exe)
+
+首次使用或从 6.7.5 及更早版本升级，请下载发行页中的 `.exe` 文件。更新清单 `.json` 由客户端自动读取，无需手动下载。安装了 VTS 实时头环插件的用户可以保留现有插件。
+
+从 6.7.6 起，点击控制台左上角的版本号即可检查更新。新版下载到系统下载目录中的 `GuguToolbox` 文件夹。请在断开直播间后确认切换。
+
 ## 功能与目录
 
 | 模块 | 源码位置 |
