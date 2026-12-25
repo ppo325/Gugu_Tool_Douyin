@@ -1,0 +1,28 @@
+#giftMediaLayer,.gift-media-editor-layer,.gift-media-editor-hits{position:fixed;transform-origin:0 0;pointer-events:none;isolation:isolate}
+#giftMediaLayer[hidden],.gift-media-editor-layer[hidden],.gift-media-editor-hits[hidden]{display:none}
+.gift-media-editor-layer{z-index:49}
+#giftMediaLayer{overflow:hidden}
+/* Whole-window drag sits below the achievement outline and above the larger editors. */
+.gift-media-editor-hits{z-index:47}
+.gift-media-window-hit{position:absolute;display:none;cursor:move;touch-action:none}
+body.is-desktop-output .gift-media-window-hit:not([hidden]){display:block;pointer-events:auto}
+.gift-media-video{position:absolute;transform:translate(-50%,-50%);object-fit:contain;background:transparent;pointer-events:none}
+.gift-media-video[hidden]{display:none}
+.gift-media-preview{opacity:1}
+.gift-media-editor{position:absolute;transform:translate(-50%,-50%);pointer-events:auto}
+.gift-media-editor[hidden]{display:none!important}
+.gift-media-editor .gift-media-metrics{position:absolute;left:6px;top:40px;max-width:calc(100% - 12px);padding:3px 7px;border-radius:4px;background:rgba(22,23,28,.9);color:#fff0dd;font:12px/18px "Microsoft YaHei UI",sans-serif;white-space:nowrap;pointer-events:none}
+.gift-media-editor>.output-editor-label{max-width:calc(100% - 74px);overflow:hidden;text-overflow:ellipsis}
+.gift-media-editor>.output-editor-lock{left:auto!important;right:6px!important;top:6px!important}
+.gift-media-editor [data-media-resize]{position:absolute;right:0;bottom:0;left:auto;top:auto;transform:translate(50%,50%);cursor:nwse-resize}
+.gift-media-editor.output-editor-locked>.output-editor-label{visibility:visible!important}
+.gift-media-lock-controls{position:fixed;right:12px;bottom:12px;z-index:50;color:#fff0dd;font:12px/1.5 "Microsoft YaHei UI",sans-serif}
+.gift-media-lock-controls[hidden],.gift-media-lock-list button[hidden]{display:none}
+.gift-media-lock-controls>summary{padding:5px 9px;border:1px solid #f28a2e;border-radius:4px;background:#2a190a;cursor:pointer}
+.gift-media-lock-list{position:absolute;right:0;bottom:calc(100% + 6px);box-sizing:border-box;width:min(240px,calc(100vw - 24px));max-height:60vh;overflow:auto;padding:4px;border:1px solid #f28a2e;border-radius:6px;background:#2a190a}
+.gift-media-lock-list button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:5px 8px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.gift-media-lock-list button:hover,.gift-media-lock-list button:focus-visible{background:#5a351a}
+.gift-media-lock-list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gift-media-lock-list strong{flex-shrink:0;color:#ffc682}
+.gift-media-editor-status{position:fixed;z-index:50;bottom:16px;left:16px;max-width:calc(100% - 48px);margin:0;padding:10px 14px;border-radius:6px;background:#341c13;color:#fff0dd;font:14px/1.5 "Microsoft YaHei UI",sans-serif;pointer-events:none}
+.gift-media-editor-status[hidden]{display:none}

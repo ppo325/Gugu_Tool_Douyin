@@ -1,0 +1,25 @@
+/* Numbered cards and shared disclosure controls follow the danmaku console. */
+.speech-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.82fr);gap:14px;align-items:start;}
+.speech-card {min-width:0;padding:18px;}
+.speech-card-title {display:flex;align-items:center;gap:11px;min-height:46px;margin-bottom:16px;}
+.speech-card-title > span {display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:7px;background:var(--control-accent);color:#21160d;font-weight:800;font-size:12px;}
+.speech-card-title h3 {margin:0;font-size:15px;color:var(--control-text);}
+.speech-card-title p {margin:4px 0 0;color:var(--control-muted);font-size:12px;line-height:1.5;}
+.speech-content-card,.speech-template-card,.speech-exclusive-card {grid-column:1/-1;}
+.speech-layout .read-danmaku-types {margin:0;gap:8px;}
+.speech-layout .read-danmaku-type {padding:12px!important;min-height:66px!important;}
+.speech-layout .read-danmaku-template-grid {gap:12px 16px;}
+.speech-layout .parameter-line {margin:0;padding:10px 0;}
+.speech-layout .parameter-line > span {line-height:1.5;}
+.speech-layout .read-danmaku-ranges {grid-template-columns:1fr;gap:8px;margin-top:14px;}
+.speech-layout .user-template-section {margin:0;padding:0;border:0;}
+.speech-layout .user-template-heading {margin-bottom:12px;}
+.speech-layout .user-template-heading .eyebrow {display:none;}
+.speech-layout .user-template-heading h3 {font-size:13px;}
+.speech-layout .template-variables {margin:14px 0 0;line-height:1.8;}
+.speech-test-card {display:grid;gap:10px;}
+.speech-test-card .speech-card-title {margin-bottom:4px;}
+.speech-test-card > button {width:100%;}
+.speech-test-card .muted {line-height:1.7;margin:0;}
+@media(max-width:1000px){.speech-layout{grid-template-columns:minmax(0,1fr);}.speech-layout .read-danmaku-types{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:620px){.speech-layout .read-danmaku-template-grid{grid-template-columns:1fr;}.speech-card{padding:14px;}.speech-layout .read-danmaku-type small{white-space:normal;}}

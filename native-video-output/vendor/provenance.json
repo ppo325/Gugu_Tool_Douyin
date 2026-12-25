@@ -1,0 +1,10 @@
+{
+  "spout": {
+    "repository": "https://api.github.com/repos/leadedge/Spout2/commits/master",
+    "commit": "6b68a5b4fdeca6130b851e5f9366467a844860e5"
+  },
+  "ndiHeaders": {
+    "repository": "https://api.github.com/repos/DistroAV/DistroAV/commits/master",
+    "commit": "68f74d91fd5e782162599ba613ebbe60815df204"
+  }
+}

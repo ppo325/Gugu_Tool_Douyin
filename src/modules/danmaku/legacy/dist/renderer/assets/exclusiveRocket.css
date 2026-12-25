@@ -1,0 +1,124 @@
+/* Rendered from the approved 3D v3 model; one shared transparent atlas, no per-card GPU scene. */
+:is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveRocket { overflow: visible; }
+:is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveRocket > .exclusiveRocket {
+  --exclusive-rocket-flight-x: 48px;
+  --exclusive-rocket-flight-y: 64px;
+  --exclusive-rocket-hover-rise: 4px;
+  position: absolute;
+  right: -46px;
+  top: -72px;
+  width: 148px;
+  height: 179.21875px;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("./exclusive-rocket.webp");
+  background-repeat: no-repeat;
+  background-size: 1184px 1971.40625px;
+  animation: exclusiveRocketEntrance 1.5s steps(1, end) .35s 1 both,
+    exclusiveRocketLoop 2s steps(1, end) 1.85s infinite,
+    exclusiveRocketLaunch .8s cubic-bezier(.16, .85, .24, 1) .35s 1 both,
+    exclusiveRocketHover 2.6s ease-in-out 1.15s infinite;
+}
+@keyframes exclusiveRocketLaunch {
+  0% { opacity: 0; transform: translate(var(--exclusive-rocket-flight-x), var(--exclusive-rocket-flight-y)) scale(.66); }
+  12% { opacity: 1; }
+  72% { transform: translate(3px, 4px) scale(1.02); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes exclusiveRocketHover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(-1 * var(--exclusive-rocket-hover-rise))); }
+}
+@keyframes exclusiveRocketEntrance {
+  0.000000% { background-position: 0px 0px; }
+  2.777778% { background-position: -148px 0px; }
+  5.555556% { background-position: -296px 0px; }
+  8.333333% { background-position: -444px 0px; }
+  11.111111% { background-position: -592px 0px; }
+  13.888889% { background-position: -740px 0px; }
+  16.666667% { background-position: -888px 0px; }
+  19.444444% { background-position: -1036px 0px; }
+  22.222222% { background-position: 0px -179.219px; }
+  25.000000% { background-position: -148px -179.219px; }
+  27.777778% { background-position: -296px -179.219px; }
+  30.555556% { background-position: -444px -179.219px; }
+  33.333333% { background-position: -592px -179.219px; }
+  36.111111% { background-position: -740px -179.219px; }
+  38.888889% { background-position: -888px -179.219px; }
+  41.666667% { background-position: -1036px -179.219px; }
+  44.444444% { background-position: 0px -358.438px; }
+  47.222222% { background-position: -148px -358.438px; }
+  50.000000% { background-position: -296px -358.438px; }
+  52.777778% { background-position: -444px -358.438px; }
+  55.555556% { background-position: -592px -358.438px; }
+  58.333333% { background-position: -740px -358.438px; }
+  61.111111% { background-position: -888px -358.438px; }
+  63.888889% { background-position: -1036px -358.438px; }
+  66.666667% { background-position: 0px -537.656px; }
+  69.444444% { background-position: -148px -537.656px; }
+  72.222222% { background-position: -296px -537.656px; }
+  75.000000% { background-position: -444px -537.656px; }
+  77.777778% { background-position: -592px -537.656px; }
+  80.555556% { background-position: -740px -537.656px; }
+  83.333333% { background-position: -888px -537.656px; }
+  86.111111% { background-position: -1036px -537.656px; }
+  88.888889% { background-position: 0px -716.875px; }
+  91.666667% { background-position: -148px -716.875px; }
+  94.444444% { background-position: -296px -716.875px; }
+  97.222222% { background-position: -444px -716.875px; }
+  100% { background-position: -444px -716.875px; }
+}
+@keyframes exclusiveRocketLoop {
+  0.000000% { background-position: -592px -716.875px; }
+  2.083333% { background-position: -740px -716.875px; }
+  4.166667% { background-position: -888px -716.875px; }
+  6.250000% { background-position: -1036px -716.875px; }
+  8.333333% { background-position: 0px -896.094px; }
+  10.416667% { background-position: -148px -896.094px; }
+  12.500000% { background-position: -296px -896.094px; }
+  14.583333% { background-position: -444px -896.094px; }
+  16.666667% { background-position: -592px -896.094px; }
+  18.750000% { background-position: -740px -896.094px; }
+  20.833333% { background-position: -888px -896.094px; }
+  22.916667% { background-position: -1036px -896.094px; }
+  25.000000% { background-position: 0px -1075.31px; }
+  27.083333% { background-position: -148px -1075.31px; }
+  29.166667% { background-position: -296px -1075.31px; }
+  31.250000% { background-position: -444px -1075.31px; }
+  33.333333% { background-position: -592px -1075.31px; }
+  35.416667% { background-position: -740px -1075.31px; }
+  37.500000% { background-position: -888px -1075.31px; }
+  39.583333% { background-position: -1036px -1075.31px; }
+  41.666667% { background-position: 0px -1254.53px; }
+  43.750000% { background-position: -148px -1254.53px; }
+  45.833333% { background-position: -296px -1254.53px; }
+  47.916667% { background-position: -444px -1254.53px; }
+  50.000000% { background-position: -592px -1254.53px; }
+  52.083333% { background-position: -740px -1254.53px; }
+  54.166667% { background-position: -888px -1254.53px; }
+  56.250000% { background-position: -1036px -1254.53px; }
+  58.333333% { background-position: 0px -1433.75px; }
+  60.416667% { background-position: -148px -1433.75px; }
+  62.500000% { background-position: -296px -1433.75px; }
+  64.583333% { background-position: -444px -1433.75px; }
+  66.666667% { background-position: -592px -1433.75px; }
+  68.750000% { background-position: -740px -1433.75px; }
+  70.833333% { background-position: -888px -1433.75px; }
+  72.916667% { background-position: -1036px -1433.75px; }
+  75.000000% { background-position: 0px -1612.97px; }
+  77.083333% { background-position: -148px -1612.97px; }
+  79.166667% { background-position: -296px -1612.97px; }
+  81.250000% { background-position: -444px -1612.97px; }
+  83.333333% { background-position: -592px -1612.97px; }
+  85.416667% { background-position: -740px -1612.97px; }
+  87.500000% { background-position: -888px -1612.97px; }
+  89.583333% { background-position: -1036px -1612.97px; }
+  91.666667% { background-position: 0px -1792.19px; }
+  93.750000% { background-position: -148px -1792.19px; }
+  95.833333% { background-position: -296px -1792.19px; }
+  97.916667% { background-position: -444px -1792.19px; }
+  100% { background-position: -592px -716.875px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveRocket > .exclusiveRocket { animation: none; background-position: -592px -716.875px; }
+}

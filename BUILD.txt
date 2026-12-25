@@ -1,0 +1,22 @@
+咕咕の百宝箱 6.7.6 · Windows x64
+
+一、独立测试
+使用 Node.js 24.18 和 npm 11。在解压后的根目录运行以下命令，不需要登录或安装 VTS。
+    npm ci --omit=dev --ignore-scripts
+    npm test
+
+二、桌面构建
+当前包缺少部分外部文件，仅完成源码与单元测试整理。按 EXTERNAL-FILES.txt 的相对路径提供有权使用的素材、图标、资源、字体及原生依赖，或者替换对应实现。抖音采集适配另需核实并提供 resources/dycast 下的依赖或独立替代实现。 原生音频 EXE 和视频 .node 由下列命令生成。准备与目标 ABI 兼容的 x64 node.lib，存入 native-video-output/vendor/node/。本机需要 Visual Studio C++ x64 工具链、Windows SDK、.NET 8 SDK 和 .NET Framework C# 编译器。
+    npm ci
+    npm run build:audio
+    npm run build:video
+    npm start
+    npm run package:single
+本地输出目录为 out-single-build-676。朗读服务的授权配置通过 GUGU_SPEECH_KEY 环境变量提供。使用自有在线服务前，请同步替换 src 中两处 https://service.invalid。
+
+可选实时头环插件需要本地安装 VTube Studio 及 BepInEx 5，在 PowerShell 中运行 ./native-head-ring/build.ps1 -Studio "VTube Studio 安装目录"。安装说明见 native-head-ring/README.md。
+
+三、发布与更新
+官方更新渠道已配置仓库和公钥。独立发行版应修改 src/updates/channel.js 的仓库和公钥，或将 repo 和 publicKey 置空以禁用自动更新。请使用独立的 Ed25519 签名密钥并在仓库外保管私钥。
+每次正式发布同步更新版本、锁文件、界面与构建文件名。打包后设置 GUGU_SIGNING_KEY_FILE 环境变量指向仓库外的 PEM 私钥文件，执行 npm run release:sign。勿上传密钥或将其放入源码目录。在对应仓库创建版本标签 vX.Y.Z 的稳定版 Release，随附构建输出的 release 目录内的 gugu-danmaku-toolbox.json 和 gugu-danmaku-toolbox-X.Y.Z.exe，同时按许可提供该版本对应源码及构建说明。
+客户端启动后及每 6 小时检查一次。文件默认保存在系统下载目录下的 GuguToolbox。下载后与切换前均核验文件，切换前需用户确认并断开直播间，旧版文件保留。

@@ -1,0 +1,128 @@
+/* Source GIF: true 3D rotation, shared transparent 100-frame atlas at 25 fps. */
+:is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveCrown { overflow: visible; }
+:is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveCrown > .exclusiveCrown {
+ --exclusive-crown-flight-x: 48px;
+ --exclusive-crown-flight-y: 56px;
+ --exclusive-crown-hover-rise: 3px;
+ position: absolute; right: -81px; top: -97px; scale: .8; width: 160px; height: 160px;
+ z-index: 2; pointer-events: none; background: url('./exclusive-crown.webp') 0 0 / 1600px 1600px no-repeat;
+ animation: exclusiveCrownLoop 4s steps(1,end) infinite,
+   exclusiveCrownLaunch .7s cubic-bezier(.16,.85,.24,1) .25s both,
+   exclusiveCrownHover 2.8s ease-in-out .95s infinite;
+}
+@keyframes exclusiveCrownLaunch {
+ 0% { opacity: 0; transform: translate(var(--exclusive-crown-flight-x),var(--exclusive-crown-flight-y)) scale(.66); }
+ 14% { opacity: 1; }
+ 74% { transform: translate(-2px,-3px) scale(1.025); }
+ 100% { opacity: 1; transform: translate(0,0) scale(1); }
+}
+@keyframes exclusiveCrownHover {
+ 0%,100% { transform: translateY(0); }
+ 50% { transform: translateY(calc(-1 * var(--exclusive-crown-hover-rise))); }
+}
+@keyframes exclusiveCrownLoop {
+ 0.00% { background-position: -0px -0px; }
+ 1.00% { background-position: -160px -0px; }
+ 2.00% { background-position: -320px -0px; }
+ 3.00% { background-position: -480px -0px; }
+ 4.00% { background-position: -640px -0px; }
+ 5.00% { background-position: -800px -0px; }
+ 6.00% { background-position: -960px -0px; }
+ 7.00% { background-position: -1120px -0px; }
+ 8.00% { background-position: -1280px -0px; }
+ 9.00% { background-position: -1440px -0px; }
+ 10.00% { background-position: -0px -160px; }
+ 11.00% { background-position: -160px -160px; }
+ 12.00% { background-position: -320px -160px; }
+ 13.00% { background-position: -480px -160px; }
+ 14.00% { background-position: -640px -160px; }
+ 15.00% { background-position: -800px -160px; }
+ 16.00% { background-position: -960px -160px; }
+ 17.00% { background-position: -1120px -160px; }
+ 18.00% { background-position: -1280px -160px; }
+ 19.00% { background-position: -1440px -160px; }
+ 20.00% { background-position: -0px -320px; }
+ 21.00% { background-position: -160px -320px; }
+ 22.00% { background-position: -320px -320px; }
+ 23.00% { background-position: -480px -320px; }
+ 24.00% { background-position: -640px -320px; }
+ 25.00% { background-position: -800px -320px; }
+ 26.00% { background-position: -960px -320px; }
+ 27.00% { background-position: -1120px -320px; }
+ 28.00% { background-position: -1280px -320px; }
+ 29.00% { background-position: -1440px -320px; }
+ 30.00% { background-position: -0px -480px; }
+ 31.00% { background-position: -160px -480px; }
+ 32.00% { background-position: -320px -480px; }
+ 33.00% { background-position: -480px -480px; }
+ 34.00% { background-position: -640px -480px; }
+ 35.00% { background-position: -800px -480px; }
+ 36.00% { background-position: -960px -480px; }
+ 37.00% { background-position: -1120px -480px; }
+ 38.00% { background-position: -1280px -480px; }
+ 39.00% { background-position: -1440px -480px; }
+ 40.00% { background-position: -0px -640px; }
+ 41.00% { background-position: -160px -640px; }
+ 42.00% { background-position: -320px -640px; }
+ 43.00% { background-position: -480px -640px; }
+ 44.00% { background-position: -640px -640px; }
+ 45.00% { background-position: -800px -640px; }
+ 46.00% { background-position: -960px -640px; }
+ 47.00% { background-position: -1120px -640px; }
+ 48.00% { background-position: -1280px -640px; }
+ 49.00% { background-position: -1440px -640px; }
+ 50.00% { background-position: -0px -800px; }
+ 51.00% { background-position: -160px -800px; }
+ 52.00% { background-position: -320px -800px; }
+ 53.00% { background-position: -480px -800px; }
+ 54.00% { background-position: -640px -800px; }
+ 55.00% { background-position: -800px -800px; }
+ 56.00% { background-position: -960px -800px; }
+ 57.00% { background-position: -1120px -800px; }
+ 58.00% { background-position: -1280px -800px; }
+ 59.00% { background-position: -1440px -800px; }
+ 60.00% { background-position: -0px -960px; }
+ 61.00% { background-position: -160px -960px; }
+ 62.00% { background-position: -320px -960px; }
+ 63.00% { background-position: -480px -960px; }
+ 64.00% { background-position: -640px -960px; }
+ 65.00% { background-position: -800px -960px; }
+ 66.00% { background-position: -960px -960px; }
+ 67.00% { background-position: -1120px -960px; }
+ 68.00% { background-position: -1280px -960px; }
+ 69.00% { background-position: -1440px -960px; }
+ 70.00% { background-position: -0px -1120px; }
+ 71.00% { background-position: -160px -1120px; }
+ 72.00% { background-position: -320px -1120px; }
+ 73.00% { background-position: -480px -1120px; }
+ 74.00% { background-position: -640px -1120px; }
+ 75.00% { background-position: -800px -1120px; }
+ 76.00% { background-position: -960px -1120px; }
+ 77.00% { background-position: -1120px -1120px; }
+ 78.00% { background-position: -1280px -1120px; }
+ 79.00% { background-position: -1440px -1120px; }
+ 80.00% { background-position: -0px -1280px; }
+ 81.00% { background-position: -160px -1280px; }
+ 82.00% { background-position: -320px -1280px; }
+ 83.00% { background-position: -480px -1280px; }
+ 84.00% { background-position: -640px -1280px; }
+ 85.00% { background-position: -800px -1280px; }
+ 86.00% { background-position: -960px -1280px; }
+ 87.00% { background-position: -1120px -1280px; }
+ 88.00% { background-position: -1280px -1280px; }
+ 89.00% { background-position: -1440px -1280px; }
+ 90.00% { background-position: -0px -1440px; }
+ 91.00% { background-position: -160px -1440px; }
+ 92.00% { background-position: -320px -1440px; }
+ 93.00% { background-position: -480px -1440px; }
+ 94.00% { background-position: -640px -1440px; }
+ 95.00% { background-position: -800px -1440px; }
+ 96.00% { background-position: -960px -1440px; }
+ 97.00% { background-position: -1120px -1440px; }
+ 98.00% { background-position: -1280px -1440px; }
+ 99.00% { background-position: -1440px -1440px; }
+ 100% { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+ :is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveCrown > .exclusiveCrown { animation: none; background-position: 0 0; }
+}

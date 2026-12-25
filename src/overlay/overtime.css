@@ -1,0 +1,39 @@
+#overtimeHost { position: fixed; inset: 0; background: transparent; pointer-events: none; isolation: isolate; }
+#overtimeHost[hidden] { display: none; }
+.overtime-view { position: absolute; box-sizing: border-box; width: min(680px, 85vw); background: transparent; text-align: center; font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; text-shadow: 0 2px 5px #000b; }
+.overtime-frame-body, .overtime-frame-title { box-sizing: border-box; border: var(--overtime-frame-width, 3px) solid var(--overtime-frame-color, #ff42de); border-radius: var(--overtime-frame-radius, 12px); background: transparent; }
+.overtime-frame-body { padding: 14px 20px; }
+.overtime-frame-title { position: relative; z-index: 1; width: fit-content; max-width: calc(100% - 32px); margin: 0 0 calc(-1 * var(--overtime-frame-width, 3px)) 16px; padding: 5px 14px; font-size: 22px; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
+.overtime-frame-title[hidden] { display: none; }
+.overtime-frame[data-enabled="false"] .overtime-frame-body { border-width: 0; }
+.overtime-rules, .overtime-likes, .overtime-time, .overtime-history { paint-order: stroke fill; }
+.overtime-history { padding: 10px 20px 14px; font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
+.overtime-history > div + div { opacity: .7; }
+.overtime-rules { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(10px * var(--overtime-rule-scale, 1)) calc(18px * var(--overtime-rule-scale, 1)); }
+.overtime-rule-row { display: flex; flex: 0 0 100%; min-width: 0; flex-wrap: wrap; align-items: center; justify-content: center; gap: inherit; }
+.overtime-gift-rule { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; max-width: 100%; gap: calc(5px * var(--overtime-rule-scale, 1)); font-size: calc(18px * var(--overtime-rule-scale, 1)); }
+.overtime-gift-rule b { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.overtime-gift-rule img, .overtime-gift-placeholder { flex-shrink: 0; width: calc(38px * var(--overtime-rule-scale, 1)); height: calc(38px * var(--overtime-rule-scale, 1)); object-fit: contain; }
+.overtime-gift-placeholder { display: none; font-size: calc(28px * var(--overtime-rule-scale, 1)); line-height: calc(38px * var(--overtime-rule-scale, 1)); }
+.overtime-gift-rule.missing-icon .overtime-gift-placeholder { display: inline-block; }
+.overtime-likes { margin-top: calc(10px * var(--overtime-rule-scale, 1)); font-size: calc(18px * var(--overtime-rule-scale, 1)); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.overtime-time { font-size: var(--overtime-font-size, 64px); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; margin: 6px 0 10px; overflow-wrap: anywhere; }
+.overtime-prison-notice{margin:0 0 10px;text-align:center;font-size:var(--overtime-prison-notice-font-size,36px);line-height:1.4;color:inherit}
+#overtimeOutline { display: none; position: fixed; z-index: 44; box-sizing: border-box; border: 2px solid #f28a2e; background: #f28a2e0c; touch-action: none; cursor: move; }
+#overtimeOutline > span { position: absolute; top: -25px; left: 0; color: #fff0dd; background: #352519; padding: 3px 8px; font: 700 12px "Microsoft YaHei UI", sans-serif; white-space: nowrap; }
+#overtimeResize { position: absolute; right: -7px; bottom: -7px; width: 16px; height: 16px; padding: 0; border: 2px solid #382312; border-radius: 50%; background: #ffe0b8; box-shadow: 0 0 0 2px #f28a2e; cursor: nwse-resize; touch-action: none; }
+.overtime-width-resize { position: absolute; top: 50%; width: 14px; height: 28px; padding: 0; transform: translateY(-50%); border: 2px solid #382312; border-radius: 4px; background: #ffe0b8; box-shadow: 0 0 0 2px #f28a2e; cursor: ew-resize; touch-action: none; }
+#overtimeWidthResizeWest { left: -7px; }
+#overtimeWidthResizeEast { right: -7px; }
+body.is-editing.is-overtime-visible #overtimeOutline { display: block; }
+
+.overtime-timer.is-detached{position:absolute;width:max-content;max-width:85%;transform-origin:center top;text-align:center;text-shadow:0 2px 5px #000b}
+.overtime-gift-rule img{width:calc(38px * var(--overtime-rule-scale, 1) * var(--overtime-icon-override, 1));height:calc(38px * var(--overtime-rule-scale, 1) * var(--overtime-icon-override, 1))}
+#overtimeTimeOutline{position:fixed;box-sizing:border-box;z-index:44;border:2px solid #f28a2e;background:#f28a2e0c;touch-action:none;cursor:move}
+#overtimeTimeOutline [data-overtime-width="west"]{left:-8px}
+#overtimeTimeOutline [data-overtime-width="east"]{right:-8px}
+#overtimeTimeOutline[hidden]{display:none!important}
+#overtimeTimeOutline .browser-resize-handle{position:absolute;right:-7px;bottom:-7px;cursor:nwse-resize}
+
+.overtime-detached-title { font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
+.overtime-timer:not(.is-detached) > .overtime-detached-title, .overtime-detached-title[hidden] { display: none; }

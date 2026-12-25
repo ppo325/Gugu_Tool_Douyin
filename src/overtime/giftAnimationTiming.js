@@ -1,0 +1,2 @@
+export const GIFT_ANIMATION_DURATION_MS = 3200;
+export const GIFT_ANIMATION_IMPACT_MS = 2280;

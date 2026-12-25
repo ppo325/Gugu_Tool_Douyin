@@ -1,0 +1,21 @@
+.gift-menu-host{position:fixed;box-sizing:border-box;pointer-events:none;transform-origin:50% 0;isolation:isolate;user-select:none}
+.gift-menu-host[hidden]{display:none!important}
+.gift-menu-surface{display:grid;box-sizing:border-box;width:100%;min-height:80px}
+.gift-menu-row{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:var(--menu-slot);align-items:center;min-width:0;line-height:1.45}
+.gift-menu-icon{position:relative;display:grid;place-items:center;font-size:28px;line-height:1;min-width:0}
+.gift-menu-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gift-menu-action{min-width:0;overflow-wrap:anywhere;font-weight:700;position:relative;z-index:1;white-space:pre-wrap}
+.gift-menu-row:has(>.gift-menu-time:not([hidden])){grid-auto-columns:minmax(var(--menu-slot),max-content)}
+.gift-menu-count,.gift-menu-time{text-align:left;white-space:nowrap;width:max-content;min-width:0;justify-self:start;font-weight:800;font-variant-numeric:tabular-nums;position:relative;z-index:1;transform-origin:left center}
+.gift-menu-count[hidden],.gift-menu-time[hidden]{display:none!important}
+.gift-menu-glow{position:absolute;inset:-7px -9px;opacity:0;border:1px solid var(--menu-color);border-radius:12px;box-shadow:inset 0 0 16px var(--menu-color),0 0 18px var(--menu-color);pointer-events:none}
+.gift-menu-particle{position:absolute;display:block;width:4px;height:7px;border-radius:2px;pointer-events:none;z-index:2}
+.gift-menu-outline{position:fixed;pointer-events:auto}
+.gift-menu-outline[hidden]{display:none!important}
+.gift-menu-resize{position:absolute;right:-7px;bottom:-7px;cursor:nwse-resize;pointer-events:auto}
+.gift-menu-width{position:absolute;right:-7px;top:50%;cursor:ew-resize;pointer-events:auto}
+
+.gift-menu-sender{position:absolute;display:flex;align-items:center;white-space:nowrap;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--menu-color) 65%,transparent);border-radius:999px;background:linear-gradient(120deg,#202838ed,#101723e8);box-shadow:0 3px 12px #0004;color:#fff;z-index:4;pointer-events:none;font-family:"Microsoft YaHei",sans-serif;line-height:1.3;text-shadow:0 1px 2px #0008}
+.gift-menu-sender-avatar{position:relative;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#ffffff19}
+.gift-menu-sender-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gift-menu-sender-name{overflow:hidden;text-overflow:ellipsis;max-width:180px}.gift-menu-sender b{color:var(--menu-color);font-size:.9em}

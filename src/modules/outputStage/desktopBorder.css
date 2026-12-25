@@ -1,0 +1,2 @@
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
+.desktop-border { position: fixed; inset: 0; box-sizing: border-box; border: 2px solid rgba(242, 138, 46, .92); box-shadow: inset 0 0 0 1px rgba(20, 12, 4, .8), 0 0 8px rgba(242, 138, 46, .35); pointer-events: none; }

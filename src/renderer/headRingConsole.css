@@ -1,0 +1,16 @@
+#head-ringWorkspace .ring-theme-heading{margin:12px 0 10px}
+#head-ringWorkspace .ring-theme-heading small{margin-left:10px;font-size:12px;color:var(--app-muted);font-weight:400}
+#head-ringWorkspace .ring-themes{display:grid;gap:10px;grid-template-columns:repeat(12,minmax(0,1fr));container-type:inline-size}
+#head-ringWorkspace .ring-themes button{
+  grid-column:span 2;padding:0!important;height:40px;min-width:0;position:relative;overflow:hidden;
+  isolation:isolate;border:0!important;border-radius:7px!important;
+}
+#head-ringWorkspace .ring-themes canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#head-ringWorkspace .ring-themes span{position:absolute;inset:0 3% 0 25%;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:1px;pointer-events:none}
+#head-ringWorkspace .ring-themes [data-ring-theme=whiteFox]{background:#fafafa!important}
+#head-ringWorkspace .ring-themes button[aria-pressed=true]{outline:2px solid var(--accent,#a896ff);outline-offset:2px}
+#head-ringWorkspace .ring-themes button:focus-visible{outline:2px dashed var(--app-text,#fff);outline-offset:2px}
+#head-ringWorkspace .ring-themes button:hover canvas{filter:brightness(1.12)}
+@container (width < 848px){#head-ringWorkspace .ring-themes button{grid-column:span 3}}
+@container (width < 566px){#head-ringWorkspace .ring-themes button{grid-column:span 4}}
+@container (width < 420px){#head-ringWorkspace .ring-themes button{grid-column:span 6}}

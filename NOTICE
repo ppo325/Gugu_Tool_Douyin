@@ -1,0 +1,9 @@
+咕咕の百宝箱 6.7.6 · 抖音客户端源码
+
+自有代码按 GNU General Public License 第 3 版（仅第 3 版，GPL-3.0-only）提供，完整条款见 LICENSE。分发修改版时请保留相应声明，并按 GPL 第 3 版提供对应源码。软件依许可证在适用法律允许范围内不提供任何担保。
+
+第三方代码保留原许可，详见 licenses/、各源文件的头部与 native-video-output/vendor/provenance.json。NDI 头文件授权仅适用于对应文件。未附带 NDI SDK 或运行库。npm 依赖按各自的许可提供，具体版本见 package-lock.json。原品牌、第三方主题、字体、表情、游戏素材与音频不因本声明取得再分发授权。
+
+公开版使用空白配置，移除个人预设和成就示例。云服务域名已替换为 service.invalid，未包含后台。清单 EXTERNAL-FILES.txt 列出完整桌面版使用但本包未附带的文件。本仓库不包含完整桌面版所需的全部资源。
+
+弹幕前端包含 React 18.3.1 和 lucide-react 0.468.0 的代码，见 licenses/react-LICENSE.txt 和 licenses/lucide-react-LICENSE.txt。协议解码中的 Long 相关许可见 licenses/long-LICENSE.txt。

@@ -1,0 +1,2 @@
+export const PRISON_GIFT_IMPACT_MS = 2280;
+export const PRISON_GIFT_DURATION_MS = 3800;

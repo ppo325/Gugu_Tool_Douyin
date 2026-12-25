@@ -1,0 +1,89 @@
+/* Shared decorations keep each theme's native surface and flow layout. */
+.danmakuCard.themeEffectCard{overflow:visible;isolation:isolate}
+.themeEffectCard>.themeEffectFrame{position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:1}
+.themeEffectFrame.randomBadgeGold{border:var(--fullscreen-random-badge-width,2px) solid var(--fullscreen-random-badge-color,#f6c453)}
+.themeEffectFrame.randomBadgeGradientMid,.themeEffectFrame.randomBadgeGradientHigh{
+ padding:var(--fullscreen-random-badge-width,2px);background:conic-gradient(#ff6b6b,#ffd166,#06d6a0,#4cc9f0,#b5179e,#ff6b6b);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+ animation:fullscreenRandomBadgeGradient var(--fullscreen-random-badge-speed,2s) linear infinite}
+.themeEffectCard.hasHeartbeat{border-color:transparent!important;outline:none!important}
+.themeEffectCard>canvas.fullscreenRandomHeartbeat{position:absolute;max-width:none;pointer-events:none;z-index:2;opacity:1}
+.themeEffectCard>.themeTierEffect,.fullscreenRandomCard>.themeTierEffect{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;box-shadow:0 0 26px color-mix(in srgb,var(--tier-effect-accent),transparent 45%)}
+.themeEffectCard>.exclusiveRocket,.themeEffectCard>.exclusiveMoon,.themeEffectCard>.exclusiveCrown,.themeEffectCard>.exclusiveMoonBoat,.themeEffectCard>.exclusiveDualForm{position:absolute}
+.themeEffectsPanel{margin:14px 0}
+.themeEffectsPanel>.panelTitle{padding:12px 14px;cursor:pointer}
+.themeEffectsPanel>p,.themeEffectsPanel>.themeEffectsSwitches{margin:12px 16px}
+.themeEffectsSwitches{display:grid;gap:14px}
+.themeEffectsOrnaments{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;padding:12px 14px;border:1px solid var(--app-panel-border);border-radius:9px}
+@media(prefers-reduced-motion:reduce){
+ .themeEffectFrame.randomBadgeGradientMid,.themeEffectFrame.randomBadgeGradientHigh{animation:none}
+}
+
+
+/* Two selected stops travel around the edge without hue-shifting their colors. */
+@property --badge-turn {syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes badgeTwoColorTurn {to{--badge-turn:360deg}}
+.fullscreenRandomCard.randomBadgeDuo::before,
+.themeEffectCard > .themeEffectFrame.randomBadgeDuo{
+ content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+ padding:var(--fullscreen-random-badge-width,2px);
+ background:conic-gradient(from var(--badge-turn),var(--fullscreen-random-badge-color),var(--badge-color-end),var(--fullscreen-random-badge-color));
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+ animation:badgeTwoColorTurn var(--fullscreen-random-badge-speed,2.4s) linear infinite
+}
+
+/* Hold each arrangement for half the interval, then move to the next. */
+.badgeColorPreview{height:10px;border-radius:6px;flex:1 0 76px;background:linear-gradient(90deg,var(--fullscreen-random-badge-color),var(--badge-color-end))}
+@keyframes badgeColorCycle {
+ 0%,25%,100%{background-color:var(--fullscreen-random-badge-color)}
+ 50%,75%{background-color:var(--badge-color-end)}
+}
+@keyframes badgeColorSwap {
+ 0%,25%{--badge-turn:0deg}
+ 50%,75%{--badge-turn:180deg}
+ 100%{--badge-turn:360deg}
+}
+.fullscreenRandomCard.randomBadgeDuo.badgeCycle::before,
+.themeEffectCard > .themeEffectFrame.randomBadgeDuo.badgeCycle,
+.badgeColorPreview.badgeCycle{
+ background:var(--fullscreen-random-badge-color);
+ animation:badgeColorCycle calc(2 * var(--fullscreen-random-badge-speed,2s)) linear infinite
+}
+.fullscreenRandomCard.randomBadgeDuo.badgeSwap::before,
+.themeEffectCard > .themeEffectFrame.randomBadgeDuo.badgeSwap,
+.badgeColorPreview.badgeSwap{
+ background:conic-gradient(from var(--badge-turn),var(--badge-color-end) 0 50%,var(--fullscreen-random-badge-color) 50% 100%);
+ animation:badgeColorSwap calc(2 * var(--fullscreen-random-badge-speed,2s)) linear infinite
+}
+:is(.fullscreenRandomCard,.themeEffectCard).randomBadgeDuo:not(.hasHeartbeat),
+.themeEffectCard:has(>.randomBadgeDuo){border-color:transparent!important}
+:is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveFlower{overflow:visible}
+:is(.fullscreenRandomCard,.themeEffectCard)>.exclusiveFlower{
+ position:absolute;width:64px;height:64px;display:block;z-index:8;pointer-events:none;
+}
+.flowerPreview{display:block;width:52px;height:52px;flex:none}
+.flowerPreview>.flowerRotor,.exclusiveFlower>.flowerRotor{
+ display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+ box-sizing:border-box;padding-bottom:.2em;
+ font:normal 52px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;
+ letter-spacing:0;text-shadow:none;-webkit-text-stroke:0;white-space:nowrap;
+ animation:flowerSpin 15s linear infinite;transform-origin:center
+}
+.flowerPreview>.flowerRotor{font-size:42px}
+@keyframes flowerSpin{to{transform:rotate(1turn)}}
+.effectColorRow,.effectColorChip{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.effectColorRow{padding:12px 16px;gap:18px}
+.effectColorRow .panelHint{font-size:12px;color:var(--app-text-muted,#adb2c8)}
+.effectColorChip{font-size:13px}
+.effectColorChip input[type=color]{width:44px!important;min-width:0;height:30px!important;flex:none;padding:2px;cursor:pointer;border-radius:7px}
+.effectColorChip input::-webkit-color-swatch-wrapper{padding:1px}
+.effectColorChip input::-webkit-color-swatch{border:0;border-radius:4px}
+@media(prefers-reduced-motion:reduce){
+ .flowerRotor,.badgeColorPreview,.fullscreenRandomCard.randomBadgeDuo::before,.themeEffectCard>.themeEffectFrame.randomBadgeDuo{animation:none!important}
+}
+
+.personalColors{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:12px;border-radius:10px;background:var(--app-input,#161923);font-size:13px}
+.personalColors>label,.personalTint{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.personalColors>label>select,.personalColors>label>input{width:auto;min-width:82px;max-width:135px}
+.personalColors .badgeColorPreview{flex-basis:100%;height:6px}
+.personalTint button{font-size:12px;min-height:28px;padding:4px 8px}

@@ -1,0 +1,21 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; user-select: none; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
+html[data-stage="1"], html[data-stage="1"] body { background: transparent !important; }
+#hint { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); display: none; padding: 8px 12px; border: 1px solid rgba(105, 231, 247, .85); border-radius: 4px; background: rgba(8, 18, 25, .82); color: #dffaff; font: 13px "Microsoft YaHei UI", sans-serif; pointer-events: none; }
+#target { position: fixed; inset: 0; width: 100%; height: 100%; display: none; overflow: visible; pointer-events: none; }
+#target polygon { fill: rgba(47, 203, 209, .08); stroke: rgba(117, 249, 255, .96); stroke-width: 3; stroke-dasharray: 13 9; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 14px rgba(51, 222, 231, .8)); }
+#handles { position: fixed; inset: 0; display: none; pointer-events: none; }
+.handle { position: fixed; width: 15px; height: 15px; border: 2px solid #091015; border-radius: 50%; background: #c5fbff; box-shadow: 0 0 0 2px #32dbe7; pointer-events: auto; cursor: grab; transform: translate(-50%, -50%); -webkit-app-region: no-drag; }
+.handle:active { cursor: grabbing; }
+body.control #target, body.control #handles, body.control #hint { display: block; }
+body.control #target { pointer-events: auto; cursor: move; }
+@keyframes throwLeft { 0% { transform: translate(-150vw, 0); } 25% { transform: translate(-75vw, -10vh); } 50% { transform: translate(0, 0); } 100% { transform: translate(-30vw, -120vh); } }
+@keyframes throwRight { 0% { transform: translate(150vw, 0); } 25% { transform: translate(75vw, -10vh); } 50% { transform: translate(0, 0); } 100% { transform: translate(30vw, -120vh); } }
+@keyframes spinClockwise { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes spinCounterClockwise { from { transform: rotate(360deg); } to { transform: rotate(0); } }
+.bonk { position: fixed; inset: 0; pointer-events: none; overflow: visible; -webkit-app-region: no-drag; }
+.thrown { position: absolute; pointer-events: none; }
+.animated, .thrown { animation-timing-function: linear !important; animation-fill-mode: both !important; }
+.bonk img { display: block; object-fit: contain; pointer-events: none; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .52)); }
+.bonk.hit img { filter: brightness(1.24) drop-shadow(0 0 18px rgba(255, 255, 255, .9)); }

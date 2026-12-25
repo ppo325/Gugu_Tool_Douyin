@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>咕咕の百宝箱</title>
+    <script>
+      const view = new URLSearchParams(location.search).get("view");
+      if(view==="donate") document.title="投喂留言 · 咕咕の百宝箱";
+      if (view === "overlay" || view === "browser-overlay") document.documentElement.dataset.view = "overlay";
+    </script>
+    <script type="module" crossorigin src="./assets/index-MJn53pHc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C8sS55NA.css">
+    <link rel="stylesheet" href="./assets/index-console-layout-359.css">
+    <link rel="stylesheet" href="./assets/fontSearch.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+.prison-gift-animation{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:transparent;z-index:1200;perspective:850px;--gift-charge-tone:#f6df9a}
+.prison-gift-animation[hidden]{display:none}
+.prison-gift-hero,.prison-gift-ghost{position:absolute;left:0;top:0;width:120px;height:120px;display:grid;place-items:center;font:calc(96px * var(--gift-plane-scale,1))/1 "Segoe UI Emoji",sans-serif;transform-origin:center;backface-visibility:visible;will-change:transform,opacity}
+.prison-gift-hero{z-index:4}
+.prison-gift-ghost{z-index:2}
+.prison-gift-hero img,.prison-gift-ghost img{width:100%;height:100%;object-fit:contain}
+.prison-gift-hero [hidden],.prison-gift-ghost [hidden]{display:none}
+.prison-gift-quantity{position:absolute;right:calc(-6px * var(--gift-plane-scale,1));bottom:0;padding:calc(3px * var(--gift-plane-scale,1)) calc(8px * var(--gift-plane-scale,1));border-radius:8px;font:900 calc(24px * var(--gift-plane-scale,1))/1.2 "Microsoft YaHei UI",sans-serif;color:#fff9ed;text-shadow:0 2px 3px #000;filter:drop-shadow(0 2px 2px #0007)}
+.prison-gift-quantity:empty{display:none}
+.prison-gift-aura{position:absolute;width:300px;height:300px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,color-mix(in srgb,var(--gift-charge-tone) 26%,transparent),transparent 68%);mix-blend-mode:screen}
+.prison-gift-charge{position:absolute;border-radius:8px;z-index:5;background:linear-gradient(110deg,transparent 12%,#fff9 26%,transparent 43%),linear-gradient(0deg,color-mix(in srgb,var(--gift-charge-tone) 60%,transparent),color-mix(in srgb,var(--gift-charge-tone) 15%,transparent));background-size:180% 100%,100% 100%;box-shadow:inset 0 0 15px #fff8,0 0 22px var(--gift-charge-tone);mix-blend-mode:screen}
+.prison-gift-impact{position:absolute;width:120px;height:120px;border:3px solid var(--gift-charge-tone);border-radius:50%;box-shadow:0 0 14px var(--gift-charge-tone),inset 0 0 12px var(--gift-charge-tone);transform-origin:center;mix-blend-mode:screen}
+.prison-gift-animation canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+.overtime-gift-sender{position:absolute;z-index:5;transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:260px;padding:3px 8px;color:#fff;background:#211930dc;border-radius:18px;font:600 16px/1.4 "Microsoft YaHei UI",sans-serif;text-shadow:0 1px 2px #000}
+.overtime-gift-sender[hidden],.overtime-gift-sender img[hidden]{display:none}
+.overtime-gift-sender img{width:var(--overtime-sender-avatar-size,24px);height:var(--overtime-sender-avatar-size,24px);flex:none;border-radius:50%;object-fit:cover}
+.overtime-gift-animation .overtime-gift-sender{max-width:min(420px,80vw)}
+.overtime-gift-sender span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

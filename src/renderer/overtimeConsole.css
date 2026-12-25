@@ -1,0 +1,123 @@
+/* Top-level workspace styles belong here so the host needs no inline styling. */
+.overtime-workspace { min-width: 0; min-height: 560px; }
+.overtime-content, .overtime-workspace-body { min-width: 0; padding: 18px; }
+.overtime-console {
+  --overtime-border: var(--app-border, #3b3c40);
+  --overtime-muted: var(--app-muted, #a5a6aa);
+  --overtime-surface: var(--app-surface, #242528);
+  --overtime-orange: var(--accent, #f28a2e);
+  display: block; min-width: 0; color: #f1f1f2;
+  font: 13px/1.5 "Microsoft YaHei UI", system-ui, sans-serif;
+  container-type: inline-size;
+}
+.overtime-console *, .overtime-console *::before, .overtime-console *::after { box-sizing: border-box; }
+.overtime-console > .module-workspace-header { padding: 20px 22px 17px; border-bottom: 1px solid var(--overtime-border); background: var(--app-panel, #1b1c1f); }
+.overtime-console .module-workspace-header h2 { margin: 0; font-size: 19px; }
+.overtime-console .module-workspace-header p:not(.eyebrow) { margin-top: 5px; color: var(--overtime-muted); font-size: 12px; }
+.overtime-console .module-workspace-header .eyebrow { margin-bottom: 5px; color: #ffb15c; font-size: 11px; }
+.overtime-console > .module-workspace-body { display: grid; min-width: 0; gap: 16px; padding: 18px; }
+.overtime-console [hidden] { display: none !important; }
+.overtime-console .panel { min-width: 0; padding: 20px; border: 1px solid var(--overtime-border); border-radius: 8px; background: var(--app-panel, #1b1c1f); }
+.overtime-top-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.overtime-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 14px; }
+.overtime-heading h3, .overtime-console h4, .overtime-console p { margin: 0; }
+.overtime-heading h3 { font-size: 16px; font-weight: 750; }
+.overtime-console h4 { font-size: 13px; font-weight: 650; }
+.overtime-caption { color: var(--overtime-muted); font-size: 11px; }
+.overtime-console .overtime-hint { margin: 10px 0 14px; color: var(--overtime-muted); font-size: 12px; overflow-wrap: anywhere; }
+.overtime-status { padding: 3px 9px; border: 1px solid var(--overtime-border); border-radius: 99px; color: #d8d8da; font-size: 11px; }
+.overtime-status[data-status="running"] { border-color: var(--overtime-orange); color: #ffe0bd; background: #3a2517; }
+.overtime-remaining { display: block; margin: 18px 0 8px; color: #ffb15c; font-size: clamp(26px, 5cqi, 44px); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.35; overflow-wrap: anywhere; }
+.overtime-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.overtime-console button { max-width: 100%; min-width: 0; min-height: 34px; padding: 6px 12px; border: 1px solid var(--overtime-border); border-radius: 5px; color: #f1f1f2; background: #303135; font: inherit; cursor: pointer; white-space: normal; }
+.overtime-console button:hover:not(:disabled) { border-color: var(--overtime-orange); background: #38332d; transform: none; }
+.overtime-console button.primary { border-color: var(--overtime-orange); color: #21160b; background: var(--overtime-orange); }
+.overtime-console button.primary:hover:not(:disabled) { background: #ff9e4b; }
+.overtime-console button.quiet { background: transparent; }
+.overtime-console button:disabled { opacity: .42; cursor: not-allowed; transform: none; }
+.overtime-divider { height: 1px; margin: 20px 0 16px; background: var(--overtime-border); }
+.overtime-field { display: grid; align-content: start; min-width: 0; gap: 6px; color: var(--overtime-muted); font-size: 12px; }
+.overtime-console .overtime-field input, .overtime-console .overtime-field select {
+  display: block; width: 100%; min-width: 0; height: 36px; margin: 0; padding: 5px 9px;
+  border: 1px solid var(--overtime-border); border-radius: 5px; outline: none;
+  color: #f1f1f2; background: var(--overtime-surface); font: inherit; font-size: 13px;
+}
+.overtime-console .overtime-field input[type="color"] { padding: 4px; cursor: pointer; }
+.overtime-console input:disabled, .overtime-console select:disabled { opacity: .4; cursor: not-allowed; }
+.overtime-console input[aria-invalid="true"] { border-color: var(--overtime-orange) !important; box-shadow: 0 0 0 1px var(--overtime-orange); }
+.overtime-console :is(button, input, select, summary):focus-visible { outline: 2px solid var(--overtime-orange); outline-offset: 2px; }
+.overtime-display-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.overtime-style-group { min-width: 0; margin: 16px 0 0; padding: 12px; border: 1px solid var(--overtime-border); border-radius: 6px; }
+.overtime-style-group legend { max-width: 100%; padding: 0 6px; color: #ffe0bd; font-size: 13px; overflow-wrap: anywhere; }
+.overtime-style-group .apple-switch { align-self: end; min-height: 36px; flex-wrap: wrap; }
+.overtime-manual-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+.overtime-likes { margin: 8px 0 18px !important; color: #ffb15c; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.overtime-history { display: grid; gap: 6px; max-height: 230px; overflow: auto; margin: 10px 0 0; padding: 0; list-style: none; }
+.overtime-history li { min-width: 0; padding: 9px 10px; border-radius: 5px; color: #dedee0; background: var(--overtime-surface); overflow-wrap: anywhere; }
+.overtime-console .overtime-empty { color: var(--overtime-muted); font-size: 12px; }
+.overtime-rule-list { display: grid; min-width: 0; gap: 12px; }
+.overtime-rule { min-width: 0; padding: 14px; border: 1px solid var(--overtime-border); border-radius: 7px; background: #202124; }
+.overtime-rule [data-rule-label] { min-width: 0; overflow-wrap: anywhere; color: #ffe0bd; font-size: 13px; }
+.overtime-row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.overtime-rule-identity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.overtime-rule-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.overtime-rule-controls > .overtime-field { flex: 1 1 85px; }
+.overtime-rule-controls > .overtime-rule-operation { flex-basis: 140px; }
+.overtime-new-rule { min-width: 0; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--overtime-border); }
+.overtime-new-rule > h4 { margin-bottom: 12px; }
+.overtime-like-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.overtime-console .overtime-warning { margin: 12px 0; padding: 10px; border: 1px solid #8c542a; border-radius: 5px; color: #ffe0bd; background: #3a2517; font-size: 12px; }
+.overtime-test-like { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.overtime-test-like .overtime-field { flex: 1 1 140px; max-width: 320px; }
+.overtime-notice { padding: 10px 12px; border: 1px solid #9b5a27; border-radius: 5px; color: #ffe0bd; background: #3a2517; overflow-wrap: anywhere; }
+.overtime-save-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--overtime-muted); font-size: 11px; }
+.overtime-save-bar button { min-height: 28px; padding: 3px 9px; font-size: 12px; }
+/* Keep the existing apple-switch language, including when mounted without app CSS. */
+.overtime-console .apple-switch { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; color: #d8d8da; font-size: 12px; cursor: pointer; user-select: none; }
+.overtime-console .apple-switch input { position: relative; width: 42px; height: 24px; margin: 0; border: 1px solid #55565b; border-radius: 99px; appearance: none; background: #303135; cursor: pointer; }
+.overtime-console .apple-switch input::after { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #f1f1f2; content: ""; transition: transform .18s ease; }
+.overtime-console .apple-switch input:checked { border-color: var(--overtime-orange); background: #8c4714 !important; }
+.overtime-console .apple-switch input:checked::after { transform: translateX(18px); }
+@container (max-width: 780px) {
+  .overtime-top-grid { grid-template-columns: minmax(0, 1fr); }
+  .overtime-rule-identity { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 450px) {
+  .overtime-style-group .overtime-display-fields { grid-template-columns: minmax(0, 1fr); }
+  .overtime-console .panel { padding: 14px; }
+  .overtime-rule { padding: 10px; }
+  .overtime-rule-identity { grid-template-columns: minmax(0, 1fr); }
+  .overtime-like-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overtime-row-actions { width: 100%; justify-content: space-between; }
+  .overtime-rule-controls > button { flex: 1 1 100%; }
+}
+
+.overtime-live-panel { grid-column: 1 / -1; }
+.overtime-collapsible-panel { padding: 0; overflow: hidden; }
+.overtime-collapsible-panel[open] { overflow: visible; }
+.overtime-collapsible-panel > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0; padding: 12px 16px; cursor: pointer; list-style: none; }
+.overtime-collapsible-panel > summary::-webkit-details-marker { display: none; }
+.overtime-collapsible-panel > summary::after { color: var(--overtime-orange); content: "＋"; font-size: 17px; font-weight: 750; }
+.overtime-collapsible-panel[open] > summary { border-bottom: 1px solid var(--overtime-border); }
+.overtime-collapsible-panel[open] > summary::after { content: "－"; }
+.overtime-collapsible-body { min-width: 0; padding: 0 20px 20px; }
+.overtime-appearance-panel > .overtime-collapsible-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.overtime-field-wide { grid-column: 1 / -1; }
+.overtime-appearance-panel > .overtime-collapsible-body > .overtime-style-group:first-child { grid-column: 1 / -1; }
+.overtime-appearance-panel .overtime-frame-appearance { grid-column: 1 / -1; }
+.overtime-appearance-panel .overtime-style-group { margin: 0; }
+@container (max-width: 780px) {
+  .overtime-appearance-panel > .overtime-collapsible-body { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 450px) {
+  .overtime-display-fields, .overtime-manual-fields, .overtime-like-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+.overtime-split-controls { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--overtime-border); }
+.overtime-split-controls .overtime-hint { margin-bottom: 0; }
+.overtime-unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px 12px; }
+.overtime-unit-row, .overtime-unit-add { display: grid; align-items: center; gap: 4px; }
+.overtime-unit-row { grid-template-columns: minmax(0, 1fr) repeat(3, 26px); }
+.overtime-unit-add { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; max-width: 320px; margin-top: 12px; }
+.overtime-unit-row > button { min-height: 28px; padding: 0; font-size: 14px; }
+.overtime-console .overtime-unit-row .overtime-field input { height: 32px; }

@@ -1,0 +1,1 @@
+export const channel = Object.freeze({"product":"gugu-danmaku-toolbox","repo":"ppo325/Gugu_Tool_Douyin","publicKey":"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAYSJgCVH/98rUKA2i6EY+26y3cwsmh74rPRWz5e4/kVE=\n-----END PUBLIC KEY-----\n"});

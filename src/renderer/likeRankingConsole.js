@@ -1,0 +1,54 @@
+import {refreshFontPicker} from '../modules/danmaku/legacy/dist/renderer/assets/fontSearch.js';
+import {createLikeRankingUserTable} from './likeRankingUserTable.js';
+import {normalizeLikeRankingConfig,mergeLikeRankingConfig,resolveLikeRankingTextStyle,LIKE_RANKING_TEXT_PARTS} from '../likeRanking/likeRankingConfig.js';
+
+function field(label,key,type='number',min=0,max=3840,step=1){return `<label class="like-ranking-field"><span>${label}</span>${key.endsWith('.fontFamily')?`<select data-ranking-field="${key}" data-ranking-font aria-label="点赞榜字体"></select>`:`<input data-ranking-field="${key}" aria-label="${label}" type="${type}" ${['range','number'].includes(type)?`min="${min}" max="${max}" step="${step}"`:''}>`}</label>`;}
+const styleFields=prefix=>field('字体',prefix+'.fontFamily','text')+field('字号',prefix+'.fontSize','number',8,160)+field('文字颜色',prefix+'.color','color')+field('描边颜色',prefix+'.strokeColor','color')+field('描边粗细',prefix+'.strokeWidth','range',0,12,.5);
+export function createLikeRankingConsole(host,{save,action,users,onState=()=>{}}){
+ let config=normalizeLikeRankingConfig(),snapshot={},pending=0,tail=Promise.resolve(),error,collapseTail=Promise.resolve(),collapseError,disposed=false,fontsLoading=false,fontsLoaded=false;
+ const dirty=new Set(),collapseOverrides=new Map(),fonts=new Set(['Microsoft YaHei UI','Microsoft YaHei','SimHei','KaiTi','Arial','Impact']);
+ host.innerHTML=`<header class="module-workspace-header"><div><p class="eyebrow">点赞榜</p><h2>点赞榜</h2><p>前三名站上领奖台，其余用户显示昵称与点赞数。跨直播间累计，关闭软件后继续保留。</p></div></header><div class="module-workspace-body like-ranking-content"><article class="panel"><div class="like-ranking-heading"><h3>本轮点赞榜</h3><div class="like-ranking-buttons"><button type="button" data-ranking-action="test">榜单测试</button><button type="button" data-ranking-action="test-like">测试点赞 +66</button><button type="button" class="danger" data-ranking-action="clear">清空榜单</button></div></div><p class="like-ranking-stats" data-ranking-stats>暂无点赞</p><p class="muted">关闭模块后停止累计，已有数据保留。榜单测试会加入模拟用户；统一点赞测试使用“咕咕大王”。</p><p class="like-ranking-notice muted" data-ranking-notice role="status">点赞与样式自动保存；清空榜单才会归零。</p><div class="like-ranking-live-list" data-ranking-list></div></article><details class="panel like-ranking-settings" data-ranking-section="display"><summary>展示内容</summary><div class="like-ranking-switch-row"><span data-ranking-title-label>显示大标题</span><label class="apple-switch"><input type="checkbox" data-ranking-show-title aria-label="显示大标题"></label></div><div class="like-ranking-fields">${field('榜单标题','title','text')}${field('展示人数（包含前三名）','displayCount','number',3,50)}${field('领奖台不透明度（%）','podiumOpacity','range',0,100,1)}</div><p class="muted">不透明度越大，领奖台颜色越实；头像和文字保持清晰。不足三人时保留空领奖台；未上榜的观众也会累计，超过榜上用户后自动换位。</p></details><details class="panel like-ranking-settings" data-ranking-section="layout"><summary>尺寸与间距</summary><div class="like-ranking-fields">${field('榜单宽度','layout.width','number',240,3840)}${field('整体缩放','layout.scale','range',.1,5,.05)}${field('水平位置（%）','layout.x','number',-100,100,.1)}${field('垂直位置（%）','layout.y','number',0,100,.1)}${field('头像大小','spacing.avatarSize','range',24,180)}${field('冠军领奖台高度','spacing.podiumHeight','range',80,360)}${field('头像与昵称间距','spacing.identityGap','range',0,60)}${field('领奖台与下方榜单间距','spacing.sectionGap','range',0,160)}${field('下方榜单行高','spacing.rowHeight','range',30,180)}${field('下方榜单行间距','spacing.rowGap','range',0,100)}</div><p class="muted">水平位置支持负数，可移出画布左边界。也可在插件展示的编辑模式中拖动、调整宽度和整体大小；锁定、旋转与浏览器源同步。</p></details><details class="panel like-ranking-settings" data-ranking-section="style"><summary>文字样式</summary><p class="muted">每类文字可独立设置，修改后自动保存并同步到展示窗口和浏览器源。</p><details class="like-ranking-text-settings" data-ranking-section="style-base"><summary>默认文字样式</summary><div class="like-ranking-fields">${styleFields('textStyle')}</div><p class="muted">未单独修改的类别沿用这套样式及原有字号比例。</p></details>${LIKE_RANKING_TEXT_PARTS.map(part=>`<details class="like-ranking-text-settings" data-ranking-section="text-${part.key}"><summary>${part.label}</summary><div class="like-ranking-fields">${styleFields('textStyles.'+part.key)}</div></details>`).join('')}</details></div>`;
+ const $=s=>host.querySelector(s),notice=$('[data-ranking-notice]');
+ const userTable=users?createLikeRankingUserTable($('[data-ranking-list]'),{users,clearUser:id=>enqueue(()=>action('clear-user',id)),onError:report,isVisible:()=>!host.hidden}):null;
+ function report(message=''){notice.textContent=message?.message||String(message||'已自动保存');notice.classList.toggle('error',Boolean(message));}
+ function syncFonts(select,value,rebuild=false){const name=String(value||config.textStyle.fontFamily);if(rebuild||!select.options.length)select.replaceChildren(...[...new Set([name,...fonts])].map(f=>new Option(f === 'system-ui' ? '系统默认' : f, f)));else if(![...select.options].some(o=>o.value===name))select.prepend(new Option(name === 'system-ui' ? '系统默认' : name, name));select.value=name;refreshFontPicker(select);}
+ async function loadFonts(){if(fontsLoading||fontsLoaded||disposed)return;fontsLoading=true;
+  try{if(!window.zazale?.danmaku?.listFonts)throw Error('本机字体接口不可用');const result=await window.zazale.danmaku.listFonts();if(disposed)return;for(const font of Array.isArray(result)?result:result?.fonts||[]){const name=(typeof font==='string'?font:font?.name)?.trim();if(name&&!/[\u0000-\u001f\u007f]/.test(name))fonts.add(name);}fontsLoaded=true;for(const select of host.querySelectorAll('[data-ranking-font]'))syncFonts(select,select.value,true);}
+  catch(e){report('字体读取失败：'+(e.message||e)+'，请再次点击重试');}finally{fontsLoading=false;}
+ }
+ function enqueue(operation){pending++;tail=tail.catch(()=>{}).then(operation).then(next=>{error=null;report();if(next?.config){snapshot=next;if(pending===1){config=normalizeLikeRankingConfig(next.config.likeRanking);paint();}onState(next);}}).catch(e=>{error=e;report(e)}).finally(()=>pending--);return tail;}
+ function commit(input){const key=input.dataset.rankingField;if(!key)return;let value=input.value;
+  if(input.type==='number'||input.type==='range'){if(!value.trim()||!input.validity.valid){input.setCustomValidity('请填写范围内的数值');report('请先完成数值输入');return;}value=Number(value);}
+  if(key==='title'&&!value.trim()){input.setCustomValidity('请填写榜单标题');return;}
+  dirty.delete(input);if(key==='layout.x'||key==='layout.y')value/=100;const parts=key.split('.'),patch=parts.reduceRight((nested,part)=>({[part]:nested}),value);config=mergeLikeRankingConfig(config,patch);const captured=structuredClone(config);paint();void enqueue(()=>save({likeRanking:captured}));
+ }
+ for(const input of host.querySelectorAll('[data-ranking-field]')){
+  if(input.type==='range'){const output=document.createElement('output');input.parentElement.querySelector('span').append(output);}
+  if(input.hasAttribute('data-ranking-font'))for(const type of ['focus','pointerdown'])input.addEventListener(type,()=>void loadFonts());
+  input.addEventListener('input',()=>{dirty.add(input);input.setCustomValidity('');if(input.type==='range'){input.parentElement.querySelector('output').textContent=input.value;commit(input);}});
+  input.addEventListener('change',()=>commit(input));input.addEventListener('blur',()=>{if(dirty.has(input))commit(input)});input.addEventListener('keydown',e=>{if(e.key==='Enter'){commit(input);input.blur();}else if(e.key==='Escape'){dirty.delete(input);input.blur();paint();}});
+ }
+ $('[data-ranking-show-title]').onchange=event=>{config=mergeLikeRankingConfig(config,{showTitle:event.target.checked});const captured=structuredClone(config);paint();void enqueue(()=>save({likeRanking:captured}));};
+ let applyingCollapse=false;
+ for(const details of host.querySelectorAll('[data-ranking-section]'))details.ontoggle=()=>{
+  if(applyingCollapse)return;const key='likeRanking:'+details.dataset.rankingSection,open=details.open;if((collapseOverrides.get(key)??Boolean(snapshot.config?.uiState?.collapse?.[key]))===open)return;collapseOverrides.set(key,open);
+  collapseTail=collapseTail.catch(()=>{}).then(async()=>{const next=await save({uiState:{...snapshot.config?.uiState,collapse:{...snapshot.config?.uiState?.collapse,[key]:open}}});collapseError=null;if(next?.config){snapshot=next;if(collapseOverrides.get(key)===open)collapseOverrides.delete(key);onState(next);}}).catch(e=>{collapseError=e;report(e)});
+ };
+ function renderCounts(value){if(!value)return;snapshot={...snapshot,likeRanking:value};if(host.hidden)return;
+  const count=value.totalUsers||0,total=BigInt(value.totalLikes||'0').toLocaleString('en-US');$('[data-ranking-stats]').textContent=(value.enabled?'正在累计':'已停止累计')+' · '+count+' 位观众 · 共 '+total+' 赞';
+  if(userTable)userTable.update(value.revision);
+  else {const list=$('[data-ranking-list]'),rows=value.rows||[];while(list.children.length>rows.length)list.lastElementChild.remove();for(const [i,row]of rows.entries()){let node=list.children[i];if(!node){node=document.createElement('div');node.className='like-ranking-live-row';node.innerHTML='<span></span><span></span><b></b>';list.append(node);}node.children[0].textContent=row.rank||i+1;node.children[1].textContent=row.nickname;node.children[1].title=row.nickname;node.children[2].textContent=BigInt(row.count).toLocaleString('en-US');}
+  }
+  if(value.error)report(value.error);
+ }
+ function paint(){
+  $('[data-ranking-show-title]').checked=config.showTitle;
+  for(const input of host.querySelectorAll('[data-ranking-field]')){if(dirty.has(input)||document.activeElement===input)continue;const key=input.dataset.rankingField;const parts=key.split('.');let value=parts[0]==='textStyles'?resolveLikeRankingTextStyle(config,parts[1])[parts[2]]:parts.reduce((v,p)=>v?.[p],config);if(key==='layout.x'||key==='layout.y')value*=100;if(input.hasAttribute('data-ranking-font'))syncFonts(input,value);else input.value=value??'';const out=input.parentElement.querySelector('output');if(out)out.textContent=input.value;}
+  applyingCollapse=true;for(const details of host.querySelectorAll('[data-ranking-section]')){const key='likeRanking:'+details.dataset.rankingSection,open=collapseOverrides.get(key)??Boolean(snapshot.config?.uiState?.collapse?.[key]);if(details.open!==open)details.open=open;}applyingCollapse=false;renderCounts(snapshot.likeRanking);
+ }
+ for(const button of host.querySelectorAll('[data-ranking-action]'))button.onclick=()=>{
+  const kind=button.dataset.rankingAction;if(kind==='clear'&&!window.confirm('确定清空所有观众的点赞数吗？此操作不能撤销。'))return;
+  button.disabled=true;void enqueue(()=>action(kind)).finally(()=>button.disabled=false);
+ };
+ return {render(next){snapshot=next;if(!pending&&!dirty.size)config=normalizeLikeRankingConfig(next.config?.likeRanking);paint();},renderCounts,async flush(){for(const input of [...dirty])commit(input);await tail;await collapseTail;if(dirty.size)throw Error('点赞榜中有未完成或无效的输入');if(error)throw error;if(collapseError)throw collapseError;},dispose(){disposed=true;userTable?.dispose();}};
+}

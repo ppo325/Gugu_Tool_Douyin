@@ -1,0 +1,46 @@
+#gift-menuWorkspace{background:var(--app-surface,#17191e)}
+.gift-menu-content{display:grid;gap:16px;color:var(--app-text,#ececf0)}
+.gift-menu-content .panel{padding:20px;border:1px solid var(--app-border,#363941);border-radius:8px;background:var(--app-panel,#202228);min-width:0;overflow:visible}
+.gift-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gift-menu-heading h3,.gift-menu-heading h4{margin:0;font-size:15px;line-height:1.5}
+.gift-menu-content p{margin:8px 0;line-height:1.7;font-size:12px}
+.gift-menu-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gift-menu-buttons button{white-space:nowrap;min-height:32px}
+.gift-menu-rule{margin-top:14px;padding:18px;border:1px solid var(--app-border,#363941);border-radius:8px;background:var(--app-surface,#181a20);overflow:visible}
+.gift-menu-rule-summary{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:24px;cursor:pointer;font-size:15px;font-weight:650;list-style:none}
+.gift-menu-rule-summary::-webkit-details-marker{display:none}
+.gift-menu-rule-summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.gift-menu-rule[open]>.gift-menu-rule-summary::before{transform:translateY(-2px) rotate(45deg)}
+.gift-menu-rule-summary>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gift-menu-rule-summary [data-menu-summary-count],.gift-menu-rule-summary [data-menu-remaining]{max-width:clamp(65px,20vw,180px);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.gift-menu-rule-buttons{justify-content:flex-end;margin-top:12px}
+.gift-menu-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:16px}
+.gift-menu-field{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;color:var(--app-muted,#a7a9b2);font-size:13px}
+.gift-menu-field>span{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:20px}
+.gift-menu-field input:not([type=range]):not([type=checkbox]){box-sizing:border-box;width:100%;min-height:36px;min-width:0;border:1px solid var(--app-border,#363941);border-radius:5px;padding:8px 10px;background:var(--app-input,#15171b);color:var(--app-text,#ececf0);font:inherit;outline:none}
+.gift-menu-field input:focus{border-color:var(--accent,#f28a2e);box-shadow:0 0 0 2px #f28a2e18}
+.gift-menu-field select{box-sizing:border-box;width:100%;min-height:36px;min-width:0;border:1px solid var(--app-border,#363941);border-radius:5px;padding:8px 10px;background:var(--app-input,#15171b);color:var(--app-text,#ececf0);font:inherit;outline:none}
+.gift-menu-field select:focus{border-color:var(--accent,#f28a2e);box-shadow:0 0 0 2px #f28a2e18}
+.gift-menu-field input[type=color]{padding:3px;max-width:100%}
+.gift-menu-field input[type=range]{width:100%;margin:4px 0;accent-color:var(--accent,#f28a2e)}
+.gift-menu-field output{font-variant-numeric:tabular-nums;color:var(--accent,#f28a2e)}
+.gift-menu-actions{margin-top:16px}
+.gift-menu-clear-trigger{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-top:14px}
+.gift-menu-clear-trigger .gift-menu-field{flex:0 1 290px}
+.gift-menu-clear-trigger button{min-height:36px}
+.gift-menu-settings>summary,.gift-menu-rule-style>summary{cursor:pointer;padding:4px 0;line-height:1.8;font-size:14px;font-weight:600}
+.gift-menu-rule-style{margin-top:18px;padding-top:12px;border-top:1px solid var(--app-border,#363941)}
+.gift-menu-override{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;font-size:13px;color:var(--app-muted,#a7a9b2)}
+.gift-menu-override .apple-switch{margin:0;padding:0}
+.gift-menu-content [hidden]{display:none!important}
+.gift-menu-content .error{color:#ff8c8c}
+.gift-menu-notice{overflow-wrap:anywhere}
+.gift-menu-content .gift-menu-field .gift-picker>input{padding-left:39px}
+@media(max-width:850px){.gift-menu-fields{grid-template-columns:minmax(0,1fr)}.gift-menu-rule{padding:14px}}
+
+.menuTimerFields,.menuProgress{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.menuTimerFields{padding:12px 14px;margin-top:14px;border-radius:10px;background:var(--app-input,#15171b)}
+.menuTimerFields>.gift-menu-field{flex:0 1 158px}
+.menuTimerFields>.muted{flex:1 1 180px;line-height:1.6;margin:0;font-size:12px}
+.menuTimerFields input{font-variant-numeric:tabular-nums}
+.menuProgress{justify-content:flex-end}

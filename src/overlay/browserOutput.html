@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>插件展示</title>
+  <script>
+    document.documentElement.dataset.view = "overlay";
+    // Both outputs use the HTTP renderer: one stream, message snapshots and HTTP fonts.
+    const outputAddress = new URL(location.href);
+    outputAddress.searchParams.set("view", "browser-overlay");
+    history.replaceState(null, "", outputAddress);
+  </script>
+  <link rel="stylesheet" href="/browser-output.css?v=__OUTPUT_VERSION__">
+  <link rel="stylesheet" href="/overlay/bonk.css">
+  <link rel="stylesheet" href="/overlay/giftMenu.css?v=__OUTPUT_VERSION__">
+  <link rel="stylesheet" href="/overlay/likeRanking.css?v=__OUTPUT_VERSION__">
+  <link rel="stylesheet" href="/overlay/giftQueue.css?v=__OUTPUT_VERSION__">
+  <link rel="stylesheet" href="/overlay/overtime.css?v=__OUTPUT_VERSION__">
+  <link rel="stylesheet" href="/overlay/giftMedia.css?v=__OUTPUT_VERSION__">
+  <link rel="stylesheet" href="/overlay/giftMediaBanner.css?v=__OUTPUT_VERSION__">
+  <!-- Older releases cached the center-anchored module for a year. Changing the
+       module URLs bypass that still-fresh cache without clearing user data. -->
+  <script type="importmap">{"imports":{"/overtime/time.js":"/overtime/time.js?v=__OUTPUT_VERSION__","/overtime/decimal.js":"/overtime/decimal.js?v=__OUTPUT_VERSION__","/overlay/layoutSync.js":"/overlay/layoutSync.js?v=__OUTPUT_VERSION__","/shared/layoutPreview.js":"/shared/layoutPreview.js?v=__OUTPUT_VERSION__","/giftMenu/giftMenuConfig.js":"/giftMenu/giftMenuConfig.js?v=__OUTPUT_VERSION__","/giftQueue/giftQueueConfig.js":"/giftQueue/giftQueueConfig.js?v=__OUTPUT_VERSION__","/overlay/editorAppearance.js":"/overlay/editorAppearance.js?v=__OUTPUT_VERSION__","/overlay/overtime.js":"/overlay/overtime.js?v=__OUTPUT_VERSION__","/shared/giftIconRules.js":"/shared/giftIconRules.js?v=__OUTPUT_VERSION__","/overlay/overtimeGiftAnimation.js":"/overlay/overtimeGiftAnimation.js?v=__OUTPUT_VERSION__","/overlay/giftFlightRegion.js":"/overlay/giftFlightRegion.js?v=__OUTPUT_VERSION__","/overlay/likeRanking.js":"/overlay/likeRanking.js?v=__OUTPUT_VERSION__","/overlay/giftMenu.js":"/overlay/giftMenu.js?v=__OUTPUT_VERSION__","/overlay/giftQueue.js":"/overlay/giftQueue.js?v=__OUTPUT_VERSION__","/overlay/vote-prison.js":"/overlay/vote-prison.js?v=__OUTPUT_VERSION__","/overlay/prisonGiftAnimation.js":"/overlay/prisonGiftAnimation.js?v=__OUTPUT_VERSION__","/overlay/prisonInteractions.js":"/overlay/prisonInteractions.js?v=__OUTPUT_VERSION__","/overlay/votePrisonPresentation.js":"/overlay/votePrisonPresentation.js?v=__OUTPUT_VERSION__","/votePrison/prisonGiftAnimationTiming.js":"/votePrison/prisonGiftAnimationTiming.js?v=__OUTPUT_VERSION__","/overlay/giftMedia.js":"/overlay/giftMedia.js?v=__OUTPUT_VERSION__","/overlay/giftMediaBanner.js":"/overlay/giftMediaBanner.js?v=__OUTPUT_VERSION__","/overlay/mediaPlayback.js":"/overlay/mediaPlayback.js?v=__OUTPUT_VERSION__","/giftMedia/giftMediaLayout.js":"/giftMedia/giftMediaLayout.js?v=__OUTPUT_VERSION__","/giftMedia/giftMediaBanner.js":"/giftMedia/giftMediaBanner.js?v=__OUTPUT_VERSION__","/overlay/achievementOutput.js":"/overlay/achievementOutput.js?v=__OUTPUT_VERSION__","/overlay/achievementToasts.js":"/overlay/achievementToasts.js?v=__OUTPUT_VERSION__","/achievements/achievementPresentation.js":"/achievements/achievementPresentation.js?v=__OUTPUT_VERSION__","/shared/editorAngles.js":"/shared/editorAngles.js?v=__OUTPUT_VERSION__"}}</script>
+  <link rel="stylesheet" href="/overlay/giftFlightRegion.css?v=__OUTPUT_VERSION__">
+  <link rel="stylesheet" href="/overlay/giftFlight.css?v=__OUTPUT_VERSION__">
+</head>
+<body>
+  <div id="root" hidden></div>
+  <div id="achievementToasts" aria-live="polite"></div>
+  <div id="achievementOutline"><button type="button" class="browser-resize-handle south-west" aria-label="成就通知等比缩放"></button></div>
+  <div id="likeRankingHost" hidden></div>
+  <div id="giftMenuHost" hidden></div>
+  <div id="giftQueueHost" hidden></div>
+  <div id="overtimeHost" hidden></div>
+  <div id="overtimeOutline" aria-label="加班机位置与大小"><span>加班机 · 两侧调整宽度 / 右下等比缩放</span><button id="overtimeWidthResizeWest" class="overtime-width-resize" data-overtime-width="west" aria-label="加班机左侧调整宽度"></button><button id="overtimeWidthResizeEast" class="overtime-width-resize" data-overtime-width="east" aria-label="加班机右侧调整宽度"></button><button id="overtimeResize" aria-label="加班机等比缩放"></button></div>
+  <div id="overtimeTimeOutline" hidden><button type="button" class="overtime-width-resize" data-overtime-width="west" aria-label="倒计时左侧调整宽度"></button><button type="button" class="overtime-width-resize" data-overtime-width="east" aria-label="倒计时右侧调整宽度"></button><button type="button" class="browser-resize-handle" aria-label="倒计时等比缩放"></button></div>
+  <div id="votePrisonHost" hidden><template><link rel="stylesheet" href="/overlay/vote-prison.css?v=__OUTPUT_VERSION__"><link rel="stylesheet" href="/overlay/vote-prison-assets/unified.css?v=__OUTPUT_VERSION__"><style>:host{all:initial;display:block}#gift-vote-overlay{width:100%;height:100%;font-family:"Microsoft YaHei UI",sans-serif;color:#edf2f7}#gift-vote-overlay .vote-shell{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.stage{background:transparent}</style><div id="gift-vote-overlay">__VOTE_PRISON_MARKUP__</div></template></div>
+  <div id="votePrisonOutline" aria-label="投票监禁位置与大小"><span>投票监禁 · 拖动调整位置 / 右下调整大小</span><button id="votePrisonResize" aria-label="投票监禁等比缩放"></button></div>
+  <div id="danmakuMoveOutline" aria-label="弹幕姬位置"><span>弹幕姬</span><button class="browser-resize-handle north-west" data-direction="north-west" aria-label="左上缩放"></button><button class="browser-resize-handle north" data-direction="north" aria-label="上方缩放"></button><button class="browser-resize-handle north-east" data-direction="north-east" aria-label="右上缩放"></button><button class="browser-resize-handle east" data-direction="east" aria-label="右方缩放"></button><button class="browser-resize-handle south-east" data-direction="south-east" aria-label="右下缩放"></button><button class="browser-resize-handle south" data-direction="south" aria-label="下方缩放"></button><button class="browser-resize-handle south-west" data-direction="south-west" aria-label="左下缩放"></button><button class="browser-resize-handle west" data-direction="west" aria-label="左方缩放"></button></div>
+  <svg id="targetEditor" aria-label="砸砸乐被砸区域" viewBox="0 0 1000 1000" preserveAspectRatio="none"><polygon></polygon></svg>
+  <div id="targetHandles"></div>
+  <script>
+    window.__DANMAKU_URL__ = __DANMAKU_URL_VALUE__;
+    window.__OVERLAY_TOKEN__ = __OVERLAY_TOKEN_VALUE__;
+    window.__OUTPUT_ROLE__ = __OUTPUT_ROLE_VALUE__;
+    const params = new URLSearchParams(location.search);
+    const outputAddressFor = source => {
+      const url = new URL(source, location.href);
+      url.searchParams.set('role', window.__OUTPUT_ROLE__);
+      for (const kind of ['desktop', 'nativeOutput']) {
+        if (params.get(kind) === '1') url.searchParams.set(kind, '1');
+      }
+      return url;
+    };
+    window.__OUTPUT_REQUEST_ADDRESS__ = outputAddressFor;
+    const overlayStreams = new Map();
+    const OverlayEventSource = window.EventSource;
+    window.__OVERLAY_EVENT_SOURCE__ = function(source, options) {
+      const address = outputAddressFor(source).toString();
+      if (overlayStreams.has(address)) return overlayStreams.get(address);
+      const stream = new OverlayEventSource(address, options);
+      const latest = new Map();
+      const subscribe = stream.addEventListener.bind(stream);
+      // Share the one overlay connection without replaying one-shot effects.
+      for (const type of ['config', 'prison', 'overtime', 'gift-media', 'gift-menu', 'like-ranking', 'gift-queue', 'achievements']) subscribe(type, event => latest.set(type, event));
+      stream.addEventListener = (type, listener, options) => {
+        subscribe(type, listener, options);
+        if (latest.has(type)) queueMicrotask(() => listener(latest.get(type)));
+      };
+      overlayStreams.set(address, stream);
+      return stream;
+    };
+    window.__OUTPUT_MODULE_ENABLED__ = { danmaku: false, zazale: false };
+    const danmakuOrigin = window.__DANMAKU_URL__ ? new URL(window.__DANMAKU_URL__).origin : '';
+    const nativeFetch = window.fetch.bind(window);
+    window.fetch = (input, init) => {
+      const url = new URL(input instanceof Request ? input.url : input, location.href);
+      if (url.origin === location.origin && url.pathname === "/api/config" && danmakuOrigin) {
+        return nativeFetch(new URL(`${url.pathname}${url.search}`, danmakuOrigin), init);
+      }
+      if (url.origin === location.origin && url.pathname.startsWith('/control/')) {
+        const target = outputAddressFor(url);
+        return nativeFetch(input instanceof Request ? new Request(target, input) : target, init);
+      }
+      return nativeFetch(input, init);
+    };
+    let danmakuStream, danmakuReady;
+    let danmakuEnabled = false;
+    const danmakuSubscribers = new Set();
+    function syncDanmakuStream() {
+      if (!danmakuEnabled || !danmakuSubscribers.size) {
+        if (danmakuStream) {
+          danmakuStream.close();
+          danmakuStream = undefined;
+          for (const subscriber of danmakuSubscribers) subscriber.dispatchEvent(new MessageEvent('clear', { data: '{}' }));
+        }
+        return;
+      }
+      if (danmakuStream) return;
+      danmakuStream = new OverlayEventSource(new URL('/events', danmakuOrigin));
+      for (const type of ['config', 'status', 'message', 'snapshot', 'clear']) {
+        danmakuStream.addEventListener(type, event => {
+          for (const subscriber of danmakuSubscribers) {
+            subscriber.dispatchEvent(new MessageEvent(type, { data: event.data }));
+          }
+        });
+      }
+    }
+    class DanmakuSubscription extends EventTarget {
+      constructor() {
+        super();
+        danmakuSubscribers.add(this);
+        syncDanmakuStream();
+      }
+      close() {
+        danmakuSubscribers.delete(this);
+        syncDanmakuStream();
+      }
+    }
+    window.EventSource = function(source, options) {
+      const url = new URL(source, location.href);
+      return url.origin === location.origin && url.pathname === '/events'
+        ? new DanmakuSubscription()
+        : new OverlayEventSource(url, options);
+    };
+    window.EventSource.prototype = OverlayEventSource.prototype;
+    const subscribeDanmakuEvent = (type, listener) => {
+      const source = new window.EventSource("/events");
+      const handler = event => {
+        try { listener(JSON.parse(event.data)); } catch {}
+      };
+      source.addEventListener(type, handler);
+      return () => source.close();
+    };
+    const getDanmakuConfig = () => window.fetch("/api/config").then(response => response.json());
+    window.gugu = {
+      getConfig: getDanmakuConfig,
+      getCaptureStatus: () => Promise.resolve({}),
+      getBrowserCaptureUrl: () => Promise.resolve(window.__DANMAKU_URL__),
+      getBrowserCaptureStatus: () => Promise.resolve({}),
+      getSponsorMessages: () => Promise.resolve([]),
+      getOnlineUsageStatus: () => Promise.resolve({}),
+      listFonts: () => Promise.resolve([]),
+      saveConfig: config => Promise.resolve(config),
+      checkForUpdates: force => window.stageOverlay?.checkForUpdates(force),
+      getDouyinLoginStatus: () => window.stageOverlay?.getDouyinLoginStatus(),
+      onConfigChanged: listener => subscribeDanmakuEvent("config", listener),
+      onCaptureStatus: listener => subscribeDanmakuEvent("status", listener),
+      onLiveMessage: listener => subscribeDanmakuEvent("message", listener),
+      onClearDanmaku: listener => subscribeDanmakuEvent("clear", listener)
+    };
+    async function loadDanmaku() {
+      const stylesheet = document.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = new URL("/assets/index-C8sS55NA.css", danmakuOrigin).toString();
+      const cssReady = new Promise((resolve, reject) => { stylesheet.onload = resolve; stylesheet.onerror = reject; });
+      document.head.append(stylesheet);
+      await cssReady;
+      await import(new URL("/assets/index-MJn53pHc.js", danmakuOrigin).toString());
+      await new Promise(resolve => {
+        const timer = setTimeout(resolve, 100);
+        requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(timer); resolve(); }));
+      });
+    }
+    window.__SET_DANMAKU_ENABLED__ = enabled => {
+      danmakuEnabled = Boolean(enabled && danmakuOrigin);
+      syncDanmakuStream();
+      return danmakuEnabled ? (danmakuReady ??= loadDanmaku()) : Promise.resolve();
+    };
+    addEventListener('pagehide', () => {
+      danmakuEnabled = false;
+      danmakuSubscribers.clear();
+      syncDanmakuStream();
+    }, { once: true });
+  </script>
+  <script type="module" src="/browser-output.js?v=__OUTPUT_VERSION__"></script>
+</body>
+</html>

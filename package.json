@@ -1,0 +1,206 @@
+{
+  "name": "gugu-danmaku-toolbox",
+  "productName": "咕咕の百宝箱 6.7.6",
+  "version": "6.7.6",
+  "description": "咕咕の百宝箱直播工具箱，包含弹幕姬、砸砸乐、投票监禁、加班机、播报系统、按键音效、礼物媒体、礼物菜单和点赞榜模块。",
+  "author": "Oni_Soup",
+  "private": true,
+  "type": "module",
+  "main": "src/outputBootstrap.js",
+  "scripts": {
+    "start": "electron .",
+    "package:single": "electron-builder --win --dir && node scripts/packageStartupLauncher.mjs && node scripts/verifyCurrentPackage.mjs",
+    "release:sign": "node scripts/signRelease.mjs",
+    "test": "node --test tests/headRing.test.js tests/release.test.js tests/updateController.test.js tests/vtsOrbitRuntime.test.js tests/vtsInteractionRuntime576.test.js tests/dycastRichEmoji.test.js",
+    "build:audio": "node scripts/buildNativeAudioHost.js",
+    "build:video": "node scripts/buildNativeVideoOutput.mjs"
+  },
+  "dependencies": {
+    "electron-store": "^10.0.1",
+    "ffmpeg-static": "^5.3.0",
+    "semver": "^7.8.5",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.6.0",
+    "@electron-forge/maker-squirrel": "^7.6.0",
+    "electron": "43.4.0",
+    "electron-builder": "^26.15.3",
+    "pngjs": "^7.0.0",
+    "terser": "5.50.0",
+    "yauzl": "^3.4.0"
+  },
+  "build": {
+    "appId": "com.oni.gugu.toolbox",
+    "productName": "咕咕の百宝箱 6.7.6",
+    "directories": {
+      "output": "out-single-build-676"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "afterPack": "scripts/prepareOutputHostsForPackage.mjs",
+    "files": [
+      "package.json",
+      "src/**/*",
+      "resources/**/*",
+      "licenses/**/*",
+      "!out-portable/**/*",
+      "!out-single*/**/*",
+      "!build-*.stdout.log",
+      "!build-*.stderr.log",
+      "!tests/**/*",
+      "!docs/**/*",
+      "!superpowers/**/*",
+      "!appInfo.js",
+      "!*.md",
+      "!integrations/**/*",
+      "!resources/legacy-danmaku/**/*",
+      "!src/modules/danmaku/legacy/dist/main/capture/dycastGiftClient.js",
+      "!src/modules/danmaku/legacy/dist/main/capture/dycastProxyServer.js",
+      "!src/modules/danmaku/legacy/dist/main/capture/liveSocketClient.js",
+      "!resources/emojis/**/*",
+      "!native-audio-host/**/*",
+      "!resources/native-audio-host/**/*",
+      "!src/capture/browserCaptureServer.js",
+      "!src/capture/browserPageLifecycle.js",
+      "!src/capture/browserProcessLifecycle.js",
+      "!src/live/LiveHub.js",
+      "!src/live/liveStatus.js",
+      "!src/modules/moduleRegistry.js",
+      "!src/shared/sessionGate.js",
+      "!src/overlay/startupVisibility.js",
+      "!src/toolbox/configStore.js",
+      "!src/assets/Oni_Soup-4.2.0.ico",
+      "!src/assets/Oni_Soup-4.2.0.png",
+      "!src/assets/app.manifest",
+      "!src/modules/danmaku/legacy/dist/main/windows/createDonateWindow.js",
+      "!src/modules/danmaku/legacy/dist/main/windows/createThemeStudioWindow.js",
+      "!node_modules/ffmpeg-static/install.js",
+      "!node_modules/ffmpeg-static/example.js",
+      "!src/modules/outputStage/index.html",
+      "!src/modules/outputStage/stage.js",
+      "!src/modules/outputStage/stage.css",
+      "!**/*.map",
+      "!src/capture/dycastGiftClient.js",
+      "!src/capture/dycastProxyServer.js",
+      "!src/capture/dycastProxyAddress.js",
+      "!src/capture/douyinCookieVault.js",
+      "!src/modules/danmaku/legacy/dist/main/capture/douyinCookieVault.js",
+      "!node_modules/@derhuerst/**/*",
+      "!node_modules/@types/**/*",
+      "!node_modules/agent-base/**/*",
+      "!node_modules/buffer-from/**/*",
+      "!node_modules/caseless/**/*",
+      "!node_modules/concat-stream/**/*",
+      "!node_modules/debug/**/*",
+      "!node_modules/http-response-object/**/*",
+      "!node_modules/https-proxy-agent/**/*",
+      "!node_modules/inherits/**/*",
+      "!node_modules/ms/**/*",
+      "!node_modules/parse-cache-control/**/*",
+      "!node_modules/progress/**/*",
+      "!node_modules/readable-stream/**/*",
+      "!node_modules/safe-buffer/**/*",
+      "!node_modules/string_decoder/**/*",
+      "!node_modules/type-fest/**/*",
+      "!node_modules/typedarray/**/*",
+      "!node_modules/util-deprecate/**/*",
+      "!node_modules/json-schema-typed/**/*",
+      "!node_modules/ffmpeg-static/node_modules/**/*",
+      "!node_modules/ajv/.runkit_example.js",
+      "!node_modules/ajv/lib/**/*",
+      "!node_modules/ajv-formats/src/**/*",
+      "!node_modules/fast-uri/benchmark/**/*",
+      "!node_modules/fast-uri/test/**/*",
+      "!**/*.d.ts",
+      "!src/modules/danmaku/legacy/dist/main/parsers/**/*",
+      "!src/modules/danmaku/legacy/dist/shared/douyinEmoji*.js",
+      "!src/runtime/appResourceDirectory.js",
+      "!resources/app-icon.ico",
+      "!resources/native-video-output/**/*",
+      "!src/**/*.js",
+      "!src/**/*.mjs",
+      "!src/**/*.cjs",
+      {
+        "from": ".release-code",
+        "to": "src",
+        "filter": [
+          "**/*",
+          "!modules/danmaku/legacy/dist/main/capture/dycastGiftClient.js",
+          "!modules/danmaku/legacy/dist/main/capture/dycastProxyServer.js",
+          "!modules/danmaku/legacy/dist/main/capture/liveSocketClient.js",
+          "!capture/browserCaptureServer.js",
+          "!capture/browserPageLifecycle.js",
+          "!capture/browserProcessLifecycle.js",
+          "!live/LiveHub.js",
+          "!live/liveStatus.js",
+          "!modules/moduleRegistry.js",
+          "!shared/sessionGate.js",
+          "!overlay/startupVisibility.js",
+          "!toolbox/configStore.js",
+          "!assets/Oni_Soup-4.2.0.ico",
+          "!assets/Oni_Soup-4.2.0.png",
+          "!assets/app.manifest",
+          "!modules/danmaku/legacy/dist/main/windows/createDonateWindow.js",
+          "!modules/danmaku/legacy/dist/main/windows/createThemeStudioWindow.js",
+          "!modules/outputStage/index.html",
+          "!modules/outputStage/stage.js",
+          "!modules/outputStage/stage.css",
+          "!capture/dycastGiftClient.js",
+          "!capture/dycastProxyServer.js",
+          "!capture/dycastProxyAddress.js",
+          "!capture/douyinCookieVault.js",
+          "!modules/danmaku/legacy/dist/main/capture/douyinCookieVault.js",
+          "!modules/danmaku/legacy/dist/main/parsers/**/*",
+          "!modules/danmaku/legacy/dist/shared/douyinEmoji*.js",
+          "!runtime/appResourceDirectory.js"
+        ]
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "resources/emojis",
+        "to": "resources/emojis"
+      },
+      {
+        "from": "resources/native-audio-host",
+        "to": "resources/native-audio-host"
+      },
+      {
+        "from": "resources/native-video-output",
+        "to": "resources/native-video-output",
+        "filter": [
+          "*.node"
+        ]
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**/*"
+    ],
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/assets/Oni_Soup.ico",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "portable": {
+      "artifactName": "咕咕の百宝箱 6.7.6.exe",
+      "requestExecutionLevel": "admin"
+    },
+    "beforePack": "scripts/prepareReleaseCode.mjs"
+  },
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ppo325/Gugu_Tool_Douyin.git"
+  }
+}

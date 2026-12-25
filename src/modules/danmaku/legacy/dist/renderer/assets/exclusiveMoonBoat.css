@@ -1,0 +1,10 @@
+:is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveMoonBoat{overflow:visible;}
+:is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveMoonBoat>.exclusiveMoonBoat{
+ --exclusive-moon-boat-hover-rise:4px;
+ position:absolute;right:-112px;top:-85px;scale:.6;width:180px;height:168px;
+ z-index:2;pointer-events:none;
+}
+.exclusiveMoonBoat>svg{display:block;width:100%;height:100%;overflow:visible}
+.exclusiveMoonBoat svg g{transform-box:view-box}
+/* Let the fox, boat and moon finish before the card itself fades. */
+:is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveMoonBoat.isExiting{opacity:1;transform:translate3d(0,0,0) scale(1);animation-delay:1s!important}

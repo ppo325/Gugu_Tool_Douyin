@@ -1,0 +1,15 @@
+import {spawnSync} from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+const root=process.cwd();
+const vs=spawnSync('C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe',['-latest','-products','*','-requires','Microsoft.VisualStudio.Component.VC.Tools.x86.x64','-property','installationPath'],{encoding:'utf8'}).stdout?.trim();
+if(!vs)throw Error('MSVC x64 Build Tools required');
+const out=path.join(root,'resources/native-video-output');fs.mkdirSync(out,{recursive:true});
+const build=path.join(root,'outputs/native-output-562/build');fs.mkdirSync(build,{recursive:true});
+const sources=['bridge',...['SpoutDX','SpoutCopy','SpoutDirectX','SpoutFrameCount','SpoutSenderNames','SpoutSharedMemory','SpoutUtils'].map(x=>'vendor/spout/'+x)].map(x=>`"${root}/native-video-output/${x}.cpp"`);
+sources.push(`"${root}/native-video-output/vendor/node/win_delay_load_hook.cc"`);
+const cmd=`@call "${vs}/VC/Auxiliary/Build/vcvars64.bat" >nul\r\n@cl /nologo /O2 /MT /EHsc /std:c++17 /LD /DSPOUT_BUILD_STATIC /D_CRT_SECURE_NO_WARNINGS /DNAPI_VERSION=8 /I"${root}/native-video-output/vendor/node" /I"${root}/native-video-output/vendor/spout" /I"${root}/native-video-output/vendor/ndi" ${sources.join(' ')} /link /DELAYLOAD:node.exe delayimp.lib /OUT:"${out}/video-output.node" "${root}/native-video-output/vendor/node/node.lib" d3d11.lib dxgi.lib d3dcompiler.lib Shlwapi.lib winmm.lib version.lib user32.lib gdi32.lib\r\n`;
+fs.writeFileSync(path.join(build,'build.cmd'),cmd);
+const result=spawnSync('cmd.exe',['/d','/c',path.join(build,'build.cmd')],{cwd:build,stdio:'inherit'});
+if(result.status)process.exit(result.status);
+console.log(fs.statSync(path.join(out,'video-output.node')).size,'bytes');

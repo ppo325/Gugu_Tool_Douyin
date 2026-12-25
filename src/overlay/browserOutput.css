@@ -1,0 +1,98 @@
+:root { color-scheme: normal; background: rgba(0, 0, 0, 0) !important; background-color: rgba(0, 0, 0, 0) !important; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: rgba(0, 0, 0, 0) !important; background-color: rgba(0, 0, 0, 0) !important; user-select: none; -webkit-user-select: none; }
+body { position: relative; }
+body.is-desktop-output.is-editing { background-color: rgba(0, 0, 0, .035) !important; }
+html.show-desktop-boundary::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  box-sizing: border-box;
+  border: 2px solid #f28a2e;
+  box-shadow: inset 0 0 0 1px rgba(20, 12, 4, .8);
+  pointer-events: none;
+}
+#root { position: absolute; inset: auto; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: transparent !important; background-color: rgba(0, 0, 0, 0) !important; pointer-events: none; }
+#root[hidden] { display: none; }
+#votePrisonHost { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; pointer-events: none; isolation: isolate; }
+#votePrisonHost[hidden] { display:none; }
+#votePrisonOutline { display:none; position:fixed; z-index:43; border:2px solid #f28a2e; background:rgba(242,138,46,.06); cursor:move; touch-action:none; }
+#votePrisonOutline span { position:absolute; top:-25px; left:0; padding:3px 8px; color:#fff0dd; background:#352519; font:700 12px "Microsoft YaHei UI",sans-serif; white-space:nowrap; }
+body.is-editing.is-vote-prison-visible #votePrisonOutline { display:block; }
+#votePrisonResize { position:fixed;width:20px;height:20px;border:2px solid #fff0dd;border-radius:4px;background:#f28a2e;cursor:nwse-resize;touch-action:none; }
+html[data-view="overlay"] .bottomInfoDock, html[data-view="browser-overlay"] .bottomInfoDock { display: none !important; }
+html[data-view="overlay"] .overlayRoot, html[data-view="overlay"] #root, html[data-view="overlay"] body { background: transparent !important; background-color: rgba(0, 0, 0, 0) !important; background-image: none !important; }
+html[data-view="overlay"] .overlayRoot { min-height: 0 !important; width: 100%; height: 100%; }
+.bonk { z-index: var(--zazale-layer, 10); }
+#danmakuMoveOutline { position: fixed; z-index: 40; display: none; border: 2px solid #f28a2e; background: rgba(242, 138, 46, .06); box-shadow: 0 0 18px rgba(242, 138, 46, .5), inset 0 0 0 1px rgba(20, 12, 4, .8); pointer-events: none; }
+#danmakuMoveOutline > span { position: absolute; top: 8px; left: 8px; padding: 4px 9px; border: 1px solid #f28a2e; border-radius: 4px; color: #fff0dd; background: rgba(42, 25, 10, .9); font: 700 13px/1.2 "Microsoft YaHei UI", sans-serif; }
+.browser-resize-handle { position: absolute; width: 15px; height: 15px; padding: 0; border: 2px solid #1a1c22; border-radius: 50%; background: #ffe0b8; box-shadow: 0 0 0 2px #f28a2e; pointer-events: auto; cursor: grab; transform: translate(-50%, -50%); }
+.browser-target-handle { position: fixed; width: 15px; height: 15px; padding: 0; border: 2px solid #1a1c22; border-radius: 50%; background: #ffe0b8; box-shadow: 0 0 0 2px #f28a2e; pointer-events: auto; cursor: grab; transform: translate(-50%, -50%); }
+.browser-resize-handle.north-west { top: 0; left: 0; cursor: nwse-resize; }.browser-resize-handle.north { top: 0; left: 50%; cursor: ns-resize; }.browser-resize-handle.north-east { top: 0; left: 100%; cursor: nesw-resize; }.browser-resize-handle.east { top: 50%; left: 100%; cursor: ew-resize; }.browser-resize-handle.south-east { top: 100%; left: 100%; cursor: nwse-resize; }.browser-resize-handle.south { top: 100%; left: 50%; cursor: ns-resize; }.browser-resize-handle.south-west { top: 100%; left: 0; cursor: nesw-resize; }.browser-resize-handle.west { top: 50%; left: 0; cursor: ew-resize; }
+#targetEditor { position: fixed; inset: 0; z-index: 41; width: 100%; height: 100%; display: none; overflow: visible; pointer-events: none; }
+#targetEditor polygon { fill: rgba(242, 138, 46, .12); stroke: rgba(242, 138, 46, .98); stroke-width: 3; stroke-dasharray: 13 9; vector-effect: non-scaling-stroke; pointer-events: auto; cursor: move; }
+#targetHandles { position: fixed; inset: 0; z-index: 42; display: none; pointer-events: none; }
+.browser-target-handle { pointer-events: auto; }
+body.is-editing.has-danmaku-rect.is-danmaku-visible #danmakuMoveOutline, body.is-editing.is-zazale-visible #targetEditor, body.is-editing.is-zazale-visible #targetHandles { display: block; }
+body.is-editing.is-danmaku-visible #danmakuMoveOutline { pointer-events: auto; }
+
+/* One decoration system for every editor, including dynamically created media. */
+.output-editor-frame { box-sizing:border-box; border:2px solid #f28a2e !important; background:rgba(242,138,46,.06) !important; box-shadow:0 0 0 1px rgba(20,12,4,.65) !important; color:#fff0dd; cursor:move; touch-action:none; }
+.output-editor-frame > .output-editor-label { position:absolute !important; top:6px !important; left:6px !important; padding:4px 8px !important; border:1px solid #f28a2e !important; border-radius:4px !important; color:#fff0dd !important; background:rgba(42,25,10,.92) !important; font:700 12px/18px "Microsoft YaHei UI",sans-serif !important; white-space:nowrap; pointer-events:none; }
+.output-editor-lock { position:absolute; top:6px; right:6px; z-index:3; min-width:42px; height:28px; padding:2px 6px; border:1px solid #f28a2e; border-radius:4px; background:#2a190a; color:#fff0dd; font:700 12px/18px "Microsoft YaHei UI",sans-serif; cursor:pointer; pointer-events:auto !important; touch-action:manipulation; }
+.output-editor-frame:not(.output-editor-active), .output-editor-frame:not(.output-editor-active) .output-editor-lock { display:none !important; }
+.output-editor-frame .browser-resize-handle, .browser-target-handle, #votePrisonResize, #overtimeResize, .overtime-width-resize, [data-guard="scale"], [data-saw="scale"] { box-sizing:border-box; width:16px !important; height:16px !important; padding:0 !important; border:2px solid #1a1c22 !important; border-radius:4px !important; background:#ffe0b8 !important; box-shadow:0 0 0 2px #f28a2e !important; color:transparent !important; touch-action:none; }
+#targetCaption { position:fixed; z-index:10001; width:130px; height:38px; display:none; pointer-events:none; }
+body.is-editing.is-zazale-visible #targetCaption { display:block; }
+.output-editor-caption { border:0 !important; background:transparent !important; box-shadow:none !important; }
+.output-editor-caption > .output-editor-label { left:0 !important; }
+.output-editor-locked, .output-editor-locked * { pointer-events:none !important; cursor:default !important; }
+.output-editor-frame.output-editor-locked { border-color:transparent !important; background:transparent !important; box-shadow:none !important; }
+.output-editor-locked > .output-editor-label, #targetEditor.output-editor-locked polygon, #targetHandles.output-editor-locked > *, [data-guard="hit"].output-editor-locked { visibility:hidden !important; }
+.output-editor-locked .output-editor-lock { pointer-events:auto !important; cursor:pointer !important; }
+.output-editor-locked .browser-resize-handle, .output-editor-locked #votePrisonResize, .output-editor-locked #overtimeResize, .output-editor-locked .overtime-width-resize, .output-editor-locked [data-guard="scale"], .output-editor-locked [data-saw="scale"] { display:none !important; }
+/* OBS-style rotation stem: only the circular handle receives pointer input. */
+.output-editor-angle{position:absolute;left:50%;top:-44px;width:28px;height:44px;transform:translateX(-50%);z-index:5;pointer-events:none}
+.output-editor-angle::after{content:'';position:absolute;left:13px;top:23px;width:2px;height:21px;background:#f28a2e;box-shadow:0 0 0 1px #1a1c22;pointer-events:none}
+.output-editor-rotate{position:absolute;left:2px;top:0;width:24px;height:24px;padding:0;box-sizing:border-box;border:2px solid #1a1c22;border-radius:50%;background:#ffe0b8;box-shadow:0 0 0 2px #f28a2e;color:#382312;font:700 18px/20px sans-serif;cursor:grab;pointer-events:auto;touch-action:none}
+.output-editor-rotate:focus-visible{outline:2px solid white;outline-offset:4px}
+.is-rotating .output-editor-rotate{cursor:grabbing;background:#fff0dd}
+.output-editor-angle output{display:none;position:absolute;left:34px;top:-2px;padding:2px 7px;border:1px solid #f28a2e;border-radius:4px;background:#2a190a;color:#fff0dd;white-space:nowrap;font:12px/22px sans-serif}
+.output-editor-angle:hover output,.output-editor-angle:focus-within output,.output-editor-angle.is-rotating output,.output-editor-angle[data-error] output{display:block}
+.output-editor-angle.rotation-inside{top:0}
+.output-editor-angle.rotation-inside::after{top:0;height:21px}
+.output-editor-angle.rotation-inside .output-editor-rotate{top:21px}
+.output-editor-angle.rotation-inside output{top:19px}
+.output-editor-locked .output-editor-angle{display:none!important}
+
+/* Bonk is rendered inside VTS; legacy target data stays import-compatible. */
+#targetEditor,#targetHandles,#targetCaption {display:none!important;pointer-events:none!important;}
+#achievementToasts, #achievementOutline {
+  --achievement-width: min(calc(320px * var(--achievement-scale, 1)), 100vw, 100vh);
+  --achievement-height: calc(var(--achievement-width) / 5);
+  position: fixed;
+  top: 0;
+  width: var(--achievement-width);
+}
+#achievementToasts {
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+#achievementOutline {
+  height: var(--achievement-height);
+  z-index: 48;
+  pointer-events: auto;
+}
+#achievementOutline .browser-resize-handle {
+  pointer-events: auto;
+}
+#achievementToasts canvas {
+  position: absolute;
+  right: 0;
+  width: 100%;
+  height: var(--achievement-height);
+  image-rendering: pixelated;
+  transform: translateX(100%);
+}

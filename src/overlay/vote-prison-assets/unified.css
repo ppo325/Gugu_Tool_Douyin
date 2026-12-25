@@ -1,0 +1,43 @@
+.unified-workspace{display:block}
+.unified-workspace>aside{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.unified-workspace>aside>#prison-vote{grid-row:span 4}
+@media(max-width:1050px){.unified-workspace>aside{grid-template-columns:1fr}}
+#gift-vote-overlay .stage{position:relative}
+#gift-vote-overlay .vote-shell{position:relative;z-index:1100;background:transparent}
+#gift-vote-overlay .vote-options::before{content:"VS"}
+#gift-vote-overlay #prison-stage{position:absolute;inset:0;width:100%;height:100%;z-index:1000;pointer-events:none;isolation:isolate;overflow:hidden}
+#gift-vote-overlay #prison-stage .message-card{position:absolute;left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-2deg);text-align:center}
+#gift-vote-overlay #prison-stage .bars{position:absolute;z-index:1001;left:50%;top:50%;width:max(124%,2380.8px);height:max(124%,1339.2px);translate:-50% -50%;display:flex;justify-content:space-around;opacity:0;transform:translateY(-110%) scale(var(--bars-scale,1));transform-origin:center bottom;background:transparent;filter:drop-shadow(0 10px 10px rgba(12,16,22,.55));overflow:hidden}
+#gift-vote-overlay #prison-stage .message-card{z-index:1002}
+#gift-vote-overlay #prison-stage.active .message-card{opacity:1!important;animation:message-in calc(620ms / var(--speed)) cubic-bezier(.2,1.5,.35,1) 360ms both}
+#gift-vote-overlay #prison-stage.freed .message-card,#gift-vote-overlay #prison-stage.rescuing .message-card{opacity:1!important}
+#gift-vote-overlay #prison-stage .bars i{display:block;height:112%;filter:none;width:11px;border-radius:999px;background:linear-gradient(90deg,#252b32 0%,#68737f 22%,#e8edf2 42%,#aeb8c2 53%,#5a6570 72%,#20262c 88%,#cbd3db 100%);border:1px solid rgba(240,245,250,.62);box-shadow:inset 2px 0 2px rgba(255,255,255,.68),inset -3px 0 4px rgba(0,0,0,.72),0 0 8px rgba(170,184,198,.34);opacity:.78}
+#gift-vote-overlay #prison-stage.active .bars{animation:anime-bars-drop calc(720ms / var(--speed)) cubic-bezier(.18,.95,.26,1.15) both}
+#gift-vote-overlay #prison-stage.locked:not(.active) .bars{opacity:1;transform:translateY(0) scale(var(--bars-scale,1));animation:none}
+#gift-vote-overlay #prison-stage.locked .message-card{opacity:0}
+#gift-vote-overlay #prison-stage.pending .bars{opacity:0!important;transform:translateY(-110%) scale(var(--bars-scale,1));animation:none!important}
+#gift-vote-overlay #prison-stage.pending .message-card{opacity:0!important;animation:none!important}
+#gift-vote-overlay #prison-stage.rescuing .bars{opacity:1;animation:anime-bars-release calc(700ms / var(--speed)) cubic-bezier(.35,.1,.2,1) both}
+#gift-vote-overlay #prison-stage.rescuing .message-card{opacity:1;animation:message-in calc(620ms / var(--speed)) cubic-bezier(.2,1.5,.35,1) 360ms both}
+#gift-vote-overlay #prison-stage.freed .message-card,#gift-vote-overlay #prison-stage.rescuing .message-card{animation:message-in calc(620ms / var(--speed)) cubic-bezier(.2,1.5,.35,1) 360ms both}
+#gift-vote-overlay #prison-stage .message-card.fading-out{opacity:0!important;animation:result-fade-out 320ms ease-in both}
+#gift-vote-overlay #prison-stage .result-content{position:absolute;inset:0;transform:scale(var(--result-scale,1));transform-origin:center}
+@keyframes message-in{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-2deg)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(1deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes anime-bars-drop{0%{opacity:0;transform:translateY(-125%) scale(1.08);filter:drop-shadow(0 0 28px #e6edf3) brightness(1.7)}62%{opacity:1;transform:translateY(4%) scale(1.01)}82%{transform:translateY(-1.4%) scale(1)}100%{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 14px 12px rgba(12,16,22,.65)) brightness(1)}}
+@keyframes anime-bars-release{0%{opacity:1;transform:translateY(0);filter:drop-shadow(0 10px 10px rgba(12,16,22,.55))}100%{opacity:0;transform:translateY(-125%);filter:drop-shadow(0 0 22px #e1e7ec)}}
+#gift-vote-overlay #prison-stage .bars{transform:translateY(-110%) scale(var(--bars-scale,1));transform-origin:center bottom}
+#gift-vote-overlay #prison-stage.locked:not(.active) .bars{transform:translateY(0) scale(var(--bars-scale,1))}
+@keyframes anime-bars-drop{0%{opacity:0;transform:translateY(-125%) scale(var(--bars-scale,1));filter:drop-shadow(0 0 28px #e6edf3) brightness(1.7)}62%{opacity:1;transform:translateY(4%) scale(var(--bars-scale,1))}82%{transform:translateY(-1.4%) scale(var(--bars-scale,1))}100%{opacity:1;transform:translateY(0) scale(var(--bars-scale,1));filter:drop-shadow(0 14px 12px rgba(12,16,22,.65)) brightness(1)}}
+@keyframes anime-bars-release{0%{opacity:1;transform:translateY(0) scale(var(--bars-scale,1));filter:drop-shadow(0 10px 10px rgba(12,16,22,.55))}100%{opacity:0;transform:translateY(-125%) scale(var(--bars-scale,1));filter:drop-shadow(0 0 22px #e1e7ec)}}
+
+/* User-adjustable overlay transparency. Animation opacity remains independent so bars never flash at the wrong level. */
+#gift-vote-overlay .pk-track{opacity:1!important;background-color:transparent!important;background-image:none!important}
+#gift-vote-overlay .pk-track::before{inset:0;border:0;border-radius:inherit;background:linear-gradient(180deg,rgb(29 43 63 / calc(.72 * var(--pk-background-opacity,1))),rgb(8 15 27 / calc(.46 * var(--pk-background-opacity,1))))}
+#gift-vote-overlay .pk-fill,#gift-vote-overlay .pk-vs{opacity:1!important}
+#gift-vote-overlay .pk-label-row{transform:none}
+#gift-vote-overlay .pk-vs{transform:translate(-50%,-50%) skewX(-14deg) rotate(-7deg) scale(var(--vs-scale,1))}
+#gift-vote-overlay .pk-label-row,#gift-vote-overlay .pk-vs,#gift-vote-overlay .arrest-card{opacity:var(--font-opacity,1)}
+#gift-vote-overlay #prison-stage.locked:not(.active) .bars{opacity:var(--bar-opacity,1)}
+#gift-vote-overlay #prison-stage.rescuing .bars{animation-duration:var(--release-duration,1488ms)}
+@keyframes anime-bars-drop{0%{opacity:0;transform:translateY(-125%) scale(var(--bars-scale,1));filter:drop-shadow(0 0 28px #e6edf3) brightness(1.7)}62%{opacity:var(--bar-opacity,1);transform:translateY(4%) scale(var(--bars-scale,1))}82%{transform:translateY(-1.4%) scale(var(--bars-scale,1))}100%{opacity:var(--bar-opacity,1);transform:translateY(0) scale(var(--bars-scale,1));filter:drop-shadow(0 14px 12px rgba(12,16,22,.65)) brightness(1)}}
+@keyframes anime-bars-release{0%{opacity:var(--bar-opacity,1);transform:translateY(0) scale(var(--bars-scale,1));filter:drop-shadow(0 10px 10px rgba(12,16,22,.55))}100%{opacity:0;transform:translateY(-125%) scale(var(--bars-scale,1));filter:drop-shadow(0 0 22px #e1e7ec)}}

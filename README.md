@@ -1,0 +1,35 @@
+# 咕咕の百宝箱 · 抖音版
+
+Windows x64 直播互动工具箱。当前公开源码版本为 **6.7.6**，自有代码采用 [GPL-3.0-only](LICENSE)。
+
+## 功能与目录
+
+| 模块 | 源码位置 |
+| --- | --- |
+| 控制台、前景与后景输出 | src/renderer、src/modules/outputStage |
+| 弹幕与互动 | src/modules/danmaku、src/giftMenu、src/giftQueue、src/overtime |
+| 头环、礼物砸头与环绕 | src/headRing、native-head-ring、src/vtsInteraction、src/vtsOrbit |
+| 签名更新 | src/updates、scripts/signRelease.mjs |
+
+## 本地测试
+
+使用 Node.js 24 和 npm 11，在项目根目录执行
+
+~~~sh
+npm ci --omit=dev --ignore-scripts
+npm test
+~~~
+
+## 构建范围
+
+仓库提供可公开的客户端代码和独立测试。桌面版的部分素材、字体、图标、音频、平台采集依赖和运行库未附带，完整构建前请按 [外部文件清单](EXTERNAL-FILES.txt) 准备合法授权的文件或替换实现。详见 [构建与发布说明](BUILD.txt) 和 [第三方声明](NOTICE)。
+
+公开版使用空白配置。后台服务、个人预设、登录信息与签名私钥均未收录。在线服务地址为 service.invalid，需配置自己的服务。语音朗读需自行提供有权使用的服务配置或替换适配器。
+
+## 更新机制
+
+官方客户端启动时及每 6 小时检查本仓库稳定版 Releases。只有签名清单及文件校验通过、直播间断开且用户确认后才会切换，保留旧版本。提交代码不会触发客户端更新。独立发行请使用自己的更新渠道。
+
+## 本次变动
+
+信息头环默认放大预览，咕咕主题改为黑白狐耳造型。头环和砸头环绕设置跨两套场景共享。实时模式复用最近生成的纹理，保留 GIF 兼容挂件。

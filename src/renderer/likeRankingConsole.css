@@ -1,0 +1,27 @@
+#like-rankingWorkspace{background:var(--app-surface,#17191e)}
+.like-ranking-content{display:grid;gap:16px;color:var(--app-text,#ececf0)}
+.like-ranking-content .panel{padding:20px;border:1px solid var(--app-border,#363941);border-radius:8px;background:var(--app-panel,#202228);min-width:0}
+.like-ranking-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.like-ranking-heading h3{margin:0;font-size:15px;line-height:1.5}
+.like-ranking-content p{margin:8px 0;line-height:1.7;font-size:12px}.like-ranking-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.like-ranking-buttons button{white-space:nowrap;min-height:32px}
+.like-ranking-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:16px}
+.like-ranking-field{display:flex;flex-direction:column;gap:8px;min-width:0;color:var(--app-muted,#a7a9b2);font-size:13px}.like-ranking-field>span{display:flex;justify-content:space-between;gap:8px;min-height:20px;align-items:center}
+.like-ranking-field input:not([type=range]),.like-ranking-field select{box-sizing:border-box;width:100%;min-height:36px;min-width:0;border:1px solid var(--app-border,#363941);border-radius:5px;padding:8px 10px;background:var(--app-input,#15171b);color:var(--app-text,#ececf0);font:inherit;outline:none}
+.like-ranking-field input:focus,.like-ranking-field select:focus{border-color:var(--accent,#f28a2e);box-shadow:0 0 0 2px #f28a2e18}.like-ranking-field input[type=color]{padding:3px}.like-ranking-field input[type=range]{width:100%;margin:4px 0;accent-color:var(--accent,#f28a2e)}.like-ranking-field output{font-variant-numeric:tabular-nums;color:var(--accent,#f28a2e)}
+.like-ranking-settings>summary{cursor:pointer;padding:4px 0;line-height:1.8;font-size:14px;font-weight:600}
+.like-ranking-live-list{margin-top:16px;max-height:340px;overflow:auto;border-top:1px solid var(--app-border,#363941)}.like-ranking-live-row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(70px,30%);align-items:center;gap:12px;padding:11px 6px;border-bottom:1px solid var(--app-border,#363941);font-size:13px}.like-ranking-live-row span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.like-ranking-live-row b{text-align:right;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}.like-ranking-live-row span:first-child{color:var(--app-muted,#a7a9b2)}
+.like-ranking-stats{font-variant-numeric:tabular-nums}.like-ranking-content .error{color:#ff8c8c}.like-ranking-content [hidden]{display:none!important}.like-ranking-notice{overflow-wrap:anywhere}
+.like-ranking-switch-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:10px 0;font-size:13px}
+.like-ranking-text-settings{margin-top:16px;padding:14px 16px;border:1px solid var(--app-border,#363941);border-radius:8px;min-width:0}
+.like-ranking-text-settings>summary{cursor:pointer;line-height:1.8;font-size:13px;font-weight:600}
+@media(max-width:850px){.like-ranking-fields{grid-template-columns:minmax(0,1fr)}}
+.like-ranking-live-list.like-ranking-user-list{max-height:none;overflow:visible;padding-top:16px}
+.like-ranking-user-toolbar,.like-ranking-user-pages{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.like-ranking-user-toolbar label{display:flex;align-items:center;gap:12px;font-size:13px;flex:1;min-width:240px}
+.like-ranking-user-toolbar input{flex:1;min-width:120px;max-width:400px;padding:9px 12px;border-radius:5px;border:1px solid var(--app-border,#363941);background:var(--app-input,#15171b);color:var(--app-text,#ececf0);font:inherit}
+.like-ranking-table-scroll{overflow:auto;max-height:440px;margin:12px 0}
+.like-ranking-user-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+.like-ranking-user-table th,.like-ranking-user-table td{padding:12px;border-bottom:1px solid var(--app-border,#363941);vertical-align:middle}
+.like-ranking-user-table th{position:sticky;top:0;background:var(--app-panel,#202228);color:var(--app-muted,#a7a9b2);font-weight:500}
+.like-ranking-user-table th:nth-child(3),.like-ranking-user-table td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.like-ranking-user-table td:nth-child(2){overflow-wrap:anywhere}.like-ranking-user-table td:nth-child(2) span{display:block}.like-ranking-user-table small{display:block;color:var(--app-muted,#a7a9b2);font-size:11px;margin-top:5px}
+.like-ranking-user-table button{white-space:nowrap}.like-ranking-user-pages{justify-content:flex-end;font-size:12px}

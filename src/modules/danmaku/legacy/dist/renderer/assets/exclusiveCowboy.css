@@ -1,0 +1,8 @@
+:is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveCowboy{overflow:visible!important}
+:is(.fullscreenRandomCard,.themeEffectCard)>.exclusiveCowboy{position:absolute;inset:0;pointer-events:none;z-index:20!important;overflow:visible;opacity:1!important;filter:none!important;mix-blend-mode:normal}
+.exclusiveCowboy>svg{position:absolute;display:block;overflow:visible}
+.exclusiveCowboy [data-cowboy-part=hat-position],.exclusiveCowboy [data-cowboy-part=gun-position]{transform-box:view-box;transform-origin:0 0}
+/* SVG transforms share one lifecycle clock in CowboyEffect. */
+:is(.fullscreenRandomCard,.themeEffectCard).hasCowboyVisual{border-color:transparent!important;outline:none!important}
+:is(.fullscreenRandomCard,.themeEffectCard).hasCowboyVisual::before,:is(.fullscreenRandomCard,.themeEffectCard).hasCowboyVisual::after{content:none!important}
+:is(.fullscreenRandomCard,.danmakuCard).hasExclusiveCowboy.isExiting{animation-delay:1s!important;animation-duration:.56s!important;animation-fill-mode:both!important}

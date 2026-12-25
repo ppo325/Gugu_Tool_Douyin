@@ -1,0 +1,31 @@
+:is(.fullscreenRandomCard,.themeEffectCard).hasExclusiveDualForm{overflow:visible}
+:is(.fullscreenRandomCard,.themeEffectCard)>.exclusiveDualForm{position:absolute;inset:0;pointer-events:none;z-index:1;--wing-scale:1;--glow:.85;--motion-seconds:3.8s}
+.exclusiveDualForm>svg{position:absolute;overflow:visible;display:block}
+.exclusiveDualForm .dual-form-particles{position:absolute;inset:0;pointer-events:none}
+.exclusiveDualForm .form-art:not(.active) *{animation-play-state:paused}
+.exclusiveDualForm.is-transforming .form-art *{animation-play-state:running}
+.exclusiveDualForm.is-transforming .wing-flap{animation-play-state:paused}
+.exclusiveDualForm .dual-form-top-position,.exclusiveDualForm .dual-form-trident-position{transform-box:view-box}
+.exclusiveDualForm .form-art{opacity:0}.exclusiveDualForm .form-art.active{opacity:1}.exclusiveDualForm .wing-scale{scale:var(--wing-scale);transform-origin:0 0}.exclusiveDualForm .wing-fold,.exclusiveDualForm .wing-flap{transform-origin:0 0;transform-box:view-box}.exclusiveDualForm .wing-flap{animation:dual-wing-breathe var(--motion-seconds) ease-in-out infinite}.exclusiveDualForm .devil-wing .wing-flap{animation-name:dual-demon-breathe;animation-duration:var(--motion-seconds)}.exclusiveDualForm .pearl-glint{animation:dual-feather-glint 5.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.29s)}.exclusiveDualForm .halo-float{animation:dual-halo-float 4.7s ease-in-out infinite;transform-origin:550px 174px}.exclusiveDualForm .halo-orbit{transform-origin:550px 174px;animation:dual-halo-tilt 8s ease-in-out infinite}.exclusiveDualForm .halo-starlight{animation:dual-star-twinkle 3.8s ease-in-out infinite}.exclusiveDualForm .crown-float{animation:dual-crown-float 4.2s ease-in-out infinite;transform-origin:550px 180px}.exclusiveDualForm .ruby-glow{animation:dual-ruby-breathe 3s ease-in-out infinite}.exclusiveDualForm .trident-float{animation:dual-trident-float 5s ease-in-out infinite;transform-origin:860px 280px}.exclusiveDualForm .vein-light{stroke-dasharray:32 300;animation:dual-vein-flow 5s linear infinite;opacity:.6}.exclusiveDualForm .infernal-line{stroke-dasharray:110 1250;animation:dual-rim-flow 7s linear infinite}.exclusiveDualForm .frame-shimmer{stroke-dasharray:100 1300;animation:dual-rim-flow 9s linear infinite}.exclusiveDualForm .ornament-glow{opacity:var(--glow)}.exclusiveDualForm .twinkle{transform-box:fill-box;transform-origin:center;animation:dual-star-twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--delay,0s)}.exclusiveDualForm .float-mote{animation:dual-mote-float var(--d,5s) ease-in-out infinite;animation-delay:var(--delay,0s)}.exclusiveDualForm .infernal-mote{animation:dual-ember-rise var(--d,4s) ease-in-out infinite;animation-delay:var(--delay,0s)}.exclusiveDualForm .transition-fx{opacity:0}.exclusiveDualForm .transition-particle{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--particle-color);box-shadow:0 0 6px var(--particle-color);pointer-events:none;z-index:6}.exclusiveDualForm .transition-particle.feather{width:5px;height:13px;border-radius:90% 0 90% 0}.exclusiveDualForm.is-paused *{animation-play-state:paused!important}.exclusiveDualForm.is-transforming .wing-flap{animation-play-state:paused}.exclusiveDualForm .dual-frame-svg{position:absolute;z-index:3}.exclusiveDualForm .decor-svg{position:absolute;z-index:1}.exclusiveDualForm .halo-decoration,.exclusiveDualForm .crown-decoration{pointer-events:none}
+
+@keyframes dual-wing-breathe{0%,100%{transform:rotate(-10deg) scaleX(.98)}27%{transform:rotate(26deg) scaleX(.9)}58%{transform:rotate(-32deg) scaleX(.86)}82%{transform:rotate(-15deg) scaleX(.98)}}
+@keyframes dual-demon-breathe{0%,100%{transform:rotate(-8deg) scaleX(.98)}27%{transform:rotate(25deg) scaleX(.88)}58%{transform:rotate(-31deg) scaleX(.84)}82%{transform:rotate(-12deg) scaleX(.97)}}
+@keyframes dual-feather-glint{0%,65%,100%{opacity:.15}38%{opacity:.85}}
+@keyframes dual-halo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dual-halo-tilt{0%,100%{transform:rotate(-3deg) scaleX(1)}50%{transform:rotate(3deg) scaleX(.96)}}
+@keyframes dual-crown-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes dual-ruby-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes dual-trident-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+@keyframes dual-star-twinkle{0%,100%{opacity:.2;scale:.7}50%{opacity:.95;scale:1.1}}
+@keyframes dual-mote-float{0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:.7;transform:translateY(-13px)}}
+@keyframes dual-ember-rise{0%{opacity:0;transform:translate(0,10px) scale(.4)}30%{opacity:.8}100%{opacity:0;transform:translate(8px,-25px) scale(.1)}}
+@keyframes dual-vein-flow{to{stroke-dashoffset:-332}}
+@keyframes dual-rim-flow{to{stroke-dashoffset:-1400}}
+
+.exclusiveDualForm.is-paused *{animation-play-state:paused!important}
+
+:is(.fullscreenRandomCard,.themeEffectCard).hasDualFormVisual{border-color:transparent!important;outline:none!important}
+:is(.fullscreenRandomCard,.themeEffectCard).hasDualFormVisual::before,:is(.fullscreenRandomCard,.themeEffectCard).hasDualFormVisual::after{content:none!important}
+.exclusiveDualForm .feather{transform-box:view-box;transform-origin:var(--feather-root);animation:dual-feather-follow var(--motion-seconds) ease-in-out infinite;animation-delay:var(--feather-delay)}
+.exclusiveDualForm.is-transforming .wing-flap *{animation-play-state:paused}
+@keyframes dual-feather-follow{0%,100%{transform:rotate(-1deg)}30%{transform:rotate(4deg)}63%{transform:rotate(-5deg)}84%{transform:rotate(1deg)}}

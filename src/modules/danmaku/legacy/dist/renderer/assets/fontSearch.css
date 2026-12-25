@@ -1,0 +1,15 @@
+select[data-font-picker-source] { display: none !important; }
+input.font-search-input { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.font-search-results {
+  position: fixed; inset: auto; margin: 0; box-sizing: border-box; padding: 3px;
+  overflow: auto; overscroll-behavior: contain; border: 1px solid var(--accent, #f28a2e);
+  background: var(--app-panel, #333); color: var(--app-text, #eee);
+  border-radius: 6px; box-shadow: 0 8px 20px #0005; font: 13px/1.35 system-ui, sans-serif;
+}
+.font-search-results [role="option"], .font-search-empty {
+  padding: 7px 9px; border-radius: 4px; overflow-wrap: anywhere;
+}
+.font-search-results [role="option"] { cursor: pointer; }
+.font-search-results [role="option"]:hover,
+.font-search-results [role="option"][aria-selected="true"] { background: var(--accent-deep, #644326); }
+.font-search-empty { color: var(--app-muted, #bbb); }

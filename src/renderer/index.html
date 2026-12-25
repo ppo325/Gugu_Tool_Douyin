@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN" data-control-skin>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>咕咕の百宝箱 6.7.6</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="achievementConsole.css">
+  <link rel="stylesheet" href="announcementConsole.css">
+  <link rel="stylesheet" href="overtimeConsole.css">
+  <link rel="stylesheet" href="giftLibrary.css">
+  <link rel="stylesheet" href="../modules/danmaku/legacy/dist/renderer/assets/fontSearch.css">
+  <link rel="stylesheet" href="./giftMediaConsole.css">
+  <link rel="stylesheet" href="./giftMenuConsole.css">
+  <link rel="stylesheet" href="./giftQueueConsole.css">
+  <link rel="stylesheet" href="./likeRankingConsole.css">
+  <link rel="stylesheet" href="./backgroundMusicConsole.css">
+  <link rel="stylesheet" href="./controlStyles.css">
+  <link rel="stylesheet" href="./videoOutputConsole.css">
+  <link rel="stylesheet" href="./vtsOrbitConsole.css">
+  <link rel="stylesheet" href="./readDanmakuLayout.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="headRingConsole.css">
+</head>
+<body data-view="home">
+  <script>document.addEventListener("DOMContentLoaded",()=>{document.title="咕咕の百宝箱 6.7.6";const version=document.querySelector(".brand h1 span");if(version)version.textContent="v6.7.6";});</script>
+  <main>
+    <header class="topbar">
+      <div class="brand"><img src="../assets/Oni_Soup.ico" alt=""><div><h1>咕咕の百宝箱 <span>v6.7.6</span></h1><p>Oni_Soup · GPL-3.0</p></div></div>
+      <div class="studio-bar">
+        <button id="goRoom" data-icon="radio" title="返回直播工作台" type="button"><span>未连接直播间</span></button>
+        <button id="findSetting" type="button" data-icon="search" aria-haspopup="dialog">搜索模块和设置<kbd>Ctrl K</kbd></button>
+        <button id="sectionList" type="button" data-icon="gift-queue" aria-haspopup="dialog" title="本页目录">本页目录</button>
+        <button id="eventTestToggle" type="button" class="quiet" popovertarget="eventTestPopover" aria-haspopup="dialog">功能测试</button>
+        <button id="audioButton" type="button" data-icon="audio" popovertarget="soundMenu" title="声音输出" aria-label="声音输出"></button>
+        <button id="openDonate" class="donate-button" title="投喂留言"><span class="donate-button-label">投喂留言</span></button>
+      </div>
+    </header>
+    <div id="soundMenu" popover="auto"><label class="global-sound-output" title="控制整个软件的声音输出"><span>声音输出</span><select id="globalSoundOutput"><option value="default">系统默认输出</option></select><button id="pickSoundOutput" type="button" class="sound-output-picker" title="选择声音输出设备">选择</button></label></div>
+    <div id="eventTestPopover" class="event-test-popover" popover="auto" role="dialog" aria-label="功能测试"><div class="event-test-heading"><h3>功能测试</h3><button type="button" class="quiet control-icon-button" popovertarget="eventTestPopover" popovertargetaction="hide" aria-label="关闭功能测试"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="muted">以“咕咕大王”模拟，联动已开启模块，礼物按小心心模拟，匹配的礼物和点赞规则计入本轮。</p><div class="event-test-buttons"><button type="button" data-test-event="chat">弹幕测试</button><button type="button" data-test-event="gift">礼物测试</button><button type="button" data-test-event="enter">进房测试</button><button type="button" data-test-event="like">点赞测试</button><button type="button" data-test-event="follow">关注测试</button><button type="button" id="eventTestClearDanmaku" title="清空当前弹幕，不重置模块计数与配置">清空弹幕</button></div><p id="eventTestStatus" class="muted" role="status" aria-live="polite"></p></div>
+      
+    <section class="desk-heading"><h2>直播工作台</h2><span id="onlineUsage" class="online-usage" title="百宝箱及旧版客户端在线人数">-- 人在线</span></section>
+    <section class="connection panel">
+      <div class="section-heading"><div><p class="eyebrow" data-icon="radio">直播间连接</p><h2 id="room">未连接直播间</h2><p id="detail">输入抖音号、直播间分享链接或房间号开始采集。</p></div><div class="connection-actions"><p id="extraInfoStatus" class="extra-info-status">采集服务：未启动</p><div class="login-actions"><button id="login" class="login">登录抖音号</button><button id="switchAccount" class="quiet" title="断开直播间并清理抖音登录状态，重新扫码切换账号">切换账号</button></div></div></div>
+      <div class="connect-row"><label class="capture-mode-field"><span>采集线路</span><select id="captureMode"><option value="official-page">当前线路</option><option value="legacy-466">4.6.6 备用</option></select></label><label class="room-input"><span>直播间</span><input id="roomInput" placeholder="抖音号 / 分享链接 / 房间号" autocomplete="off"></label><button id="connect" class="primary">开始连接</button><button id="disconnect" class="quiet">取消连接</button></div>
+    </section>
+
+    <section id="windowLayoutsControl" class="window-layouts panel">
+      <div class="window-layouts-heading"><div class="output-heading-row"><h2 data-icon="monitor">输出窗口</h2></div>
+      <div id="nativeVideoOutput" class="output-control-rows">
+        <div class="output-window-actions" data-output-window-role="foreground" role="group" aria-label="前景窗口控制">
+          <strong>前景</strong>
+          <button type="button" class="module-window-icon" data-output-window-action="toggle" aria-pressed="false"><span class="window-icon window-icon-display" aria-hidden="true"></span><span>显示窗口</span></button>
+          <button type="button" class="module-window-icon" data-output-window-action="mouse-through" aria-pressed="false"><span class="window-icon window-icon-mouse" aria-hidden="true"></span><span>鼠标穿透</span></button>
+          <button type="button" class="module-window-icon" data-output-window-action="move" aria-pressed="false"><span class="window-icon window-icon-move" aria-hidden="true"></span><span>调整位置</span></button>
+          <div class="output-window-native" role="group" aria-label="前景原生视频输出">
+            <div class="native-output-toggle"><span>Spout</span><label class="apple-switch"><input type="checkbox" data-native-toggle="spout" data-native-role="foreground" aria-label="前景 Spout 输出"></label></div>
+            <div class="native-output-toggle"><span>NDI</span><label class="apple-switch"><input type="checkbox" data-native-toggle="ndi" data-native-role="foreground" aria-label="前景 NDI 输出"></label></div>
+          </div>
+        </div>
+        <div class="output-window-actions" data-output-window-role="background" role="group" aria-label="后景窗口控制">
+          <strong>后景</strong>
+          <button type="button" class="module-window-icon" data-output-window-action="toggle" aria-pressed="false"><span class="window-icon window-icon-display" aria-hidden="true"></span><span>显示窗口</span></button>
+          <button type="button" class="module-window-icon" data-output-window-action="mouse-through" aria-pressed="false"><span class="window-icon window-icon-mouse" aria-hidden="true"></span><span>鼠标穿透</span></button>
+          <button type="button" class="module-window-icon" data-output-window-action="move" aria-pressed="false"><span class="window-icon window-icon-move" aria-hidden="true"></span><span>调整位置</span></button>
+          <div class="output-window-native" role="group" aria-label="后景原生视频输出">
+            <div class="native-output-toggle"><span>Spout</span><label class="apple-switch"><input type="checkbox" data-native-toggle="spout" data-native-role="background" aria-label="后景 Spout 输出"></label></div>
+            <div class="native-output-toggle"><span>NDI</span><label class="apple-switch"><input type="checkbox" data-native-toggle="ndi" data-native-role="background" aria-label="后景 NDI 输出"></label></div>
+          </div>
+        </div>
+        <div class="output-size-native-row">
+          <form id="outputSizeForm" class="output-size-form"><span>画布尺寸 (px)</span><div class="output-size-entry"><label><span>宽</span><input id="outputWidth" type="number" min="640" max="8192" step="1" required aria-label="输出窗口宽度" value="1280"></label><span aria-hidden="true">×</span><label><span>高</span><input id="outputHeight" type="number" min="360" max="8192" step="1" required aria-label="输出窗口高度" value="720"></label><button id="outputSizeApply" type="submit" class="quiet">应用</button></div><small id="outputSizeStatus" role="status" aria-live="polite"></small></form>
+          <div class="native-output-toolbar">
+            <button type="button" class="quiet control-icon-button" data-native-settings title="Spout / NDI 设置" aria-label="Spout / NDI 设置"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="19.961,12.784 21.569,14.903 20.819,16.714 18.184,17.075 17.075,18.184 16.714,20.819 14.903,21.569 12.784,19.961 11.216,19.961 9.097,21.569 7.286,20.819 6.925,18.184 5.816,17.075 3.181,16.714 2.431,14.903 4.039,12.784 4.039,11.216 2.431,9.097 3.181,7.286 5.816,6.925 6.925,5.816 7.286,3.181 9.097,2.431 11.216,4.039 12.784,4.039 14.903,2.431 16.714,3.181 17.075,5.816 18.184,6.925 20.819,7.286 21.569,9.097 19.961,11.216"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+            <small data-native-summary role="status"></small>
+          </div>
+        </div>
+        <small id="outputControlsStatus" class="muted" role="status"></small>
+      </div>
+      </div>
+      <section class="output-browser-sources" aria-label="浏览器源">
+        <h3 data-icon="web">浏览器源</h3>
+        <div class="output-browser-source-row">
+          <div class="browser-source-heading">
+            <label for="browserSource-foreground">前景地址</label>
+            <label class="check-row browser-source-toggle"><input type="checkbox" data-browser-source-toggle="foreground" aria-label="前景网页源输出" checked><span>网页源输出</span></label>
+          </div>
+          <span class="url-box"><input id="browserSource-foreground" data-browser-source-url="foreground" readonly><button type="button" data-browser-source-copy="foreground" title="复制前景浏览器源地址">复制</button></span>
+          <small data-browser-source-status="foreground" role="status"></small>
+        </div>
+        <div class="output-browser-source-row">
+          <div class="browser-source-heading">
+            <label for="browserSource-background">后景地址</label>
+            <label class="check-row browser-source-toggle"><input type="checkbox" data-browser-source-toggle="background" aria-label="后景网页源输出" checked><span>网页源输出</span></label>
+          </div>
+          <span class="url-box"><input id="browserSource-background" data-browser-source-url="background" readonly><button type="button" data-browser-source-copy="background" title="复制后景浏览器源地址">复制</button></span>
+          <small data-browser-source-status="background" role="status"></small>
+        </div>
+      </section>
+      <section class="configuration-presets" aria-label="配置方案"><div class="plan-title"><h3 data-icon="layers">配置方案</h3><button id="openConfigurationFolder" class="quiet" title="打开 gugu-live-toolbox 配置文件夹">打开配置文件夹</button></div><p class="muted">切换方案时保留直播连接。</p><div class="preset-slots"><section class="window-layout-quick" role="group" aria-label="配置一"><div class="preset-slot-heading"><h3>配置一</h3><small data-window-layout-status="landscape">尚未保存</small></div><div class="window-layout-actions"><button class="quiet" data-window-layout-save="landscape" title="保存当前全部设置到配置一" aria-label="保存配置一">保存当前设置</button><button class="quiet" data-window-layout-use="landscape" title="应用配置一" aria-label="应用配置一" disabled>应用此方案</button><button type="button" class="quiet" data-preset-rename aria-label="重命名配置一">重命名</button></div></section><section class="window-layout-quick" role="group" aria-label="配置二"><div class="preset-slot-heading"><h3>配置二</h3><small data-window-layout-status="portrait">尚未保存</small></div><div class="window-layout-actions"><button class="quiet" data-window-layout-save="portrait" title="保存当前全部设置到配置二" aria-label="保存配置二">保存当前设置</button><button class="quiet" data-window-layout-use="portrait" title="应用配置二" aria-label="应用配置二" disabled>应用此方案</button><button type="button" class="quiet" data-preset-rename aria-label="重命名配置二">重命名</button></div></section></div><div class="configuration-transfer" role="group" aria-label="配置文件"><button type="button" class="quiet" data-configuration-transfer="import">导入配置</button><button type="button" class="quiet" data-configuration-transfer="export">导出配置</button></div><p class="muted">方案不含登录凭据、播放队列和实时票数。旧布局可重新保存为完整方案。</p><p id="configurationPresetNotice" class="muted" role="status" aria-live="polite" aria-atomic="true"></p></section>
+    </section>
+
+    <aside class="module-sidebar" aria-label="模块与共享礼物库">
+    <button id="studioHome" data-icon="home" type="button" aria-current="page">直播工作台</button>
+    <nav id="moduleNav" class="module-nav" aria-label="功能模块">
+      <section class="module-nav-group" aria-labelledby="moduleGroup-foreground">
+        <h3 id="moduleGroup-foreground">前景图层</h3>
+        <div class="module-nav-list" data-output-layer-group="foreground">
+          <section class="module-nav-item" data-module-controls="gift-media" data-output-layer-item="gift-media"><button type="button" class="layer-drag-handle" data-layer-drag-handle="gift-media" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整礼物媒体图层"><span aria-hidden="true"></span></button><button data-module="gift-media" class="module-select">礼物媒体</button><label class="apple-switch module-broadcast-switch" title="开启或关闭礼物媒体"><input data-output-module-switch="gift-media" type="checkbox" aria-label="开启礼物媒体"></label></section>
+          <section class="module-nav-item" data-module-controls="danmaku" data-output-layer-item="danmaku">
+        <button type="button" class="layer-drag-handle" data-layer-drag-handle="danmaku" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整弹幕姬图层"><span aria-hidden="true"></span></button>
+        <button data-module="danmaku" class="module-select">弹幕姬</button>
+        <label class="apple-switch module-broadcast-switch" title="启用或隐藏弹幕姬输出"><input data-output-module-switch="danmaku" type="checkbox" aria-label="启用弹幕姬输出"></label>
+      </section>
+          <section class="module-nav-item" data-module-controls="overtime" data-output-layer-item="overtime">
+        <button type="button" class="layer-drag-handle" data-layer-drag-handle="overtime" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整加班机图层"><span aria-hidden="true"></span></button>
+        <button data-module="overtime" class="module-select">加班机</button>
+        <label class="apple-switch module-broadcast-switch" title="启用或暂停加班机输出"><input data-output-module-switch="overtime" type="checkbox" aria-label="启用加班机输出"></label>
+      </section>
+          <section class="module-nav-item" data-module-controls="vote-prison" data-output-layer-item="vote-prison">
+        <button type="button" class="layer-drag-handle" data-layer-drag-handle="vote-prison" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整投票监禁图层"><span aria-hidden="true"></span></button>
+        <button data-module="vote-prison" class="module-select">投票监禁</button>
+        <label class="apple-switch module-broadcast-switch" title="启用或隐藏投票监禁输出"><input data-output-module-switch="vote-prison" type="checkbox" aria-label="启用投票监禁输出"></label>
+      </section>
+          <section class="module-nav-item" data-module-controls="gift-menu" data-output-layer-item="gift-menu"><button type="button" class="layer-drag-handle" data-layer-drag-handle="gift-menu" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整礼物菜单图层"><span aria-hidden="true"></span></button><button data-module="gift-menu" class="module-select">礼物菜单</button><label class="apple-switch module-broadcast-switch" title="启用礼物菜单"><input data-output-module-switch="gift-menu" type="checkbox" aria-label="启用礼物菜单"></label></section>
+          <section class="module-nav-item" data-module-controls="gift-queue" data-output-layer-item="gift-queue"><button type="button" class="layer-drag-handle" data-layer-drag-handle="gift-queue" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整礼物排队图层"><span aria-hidden="true"></span></button><button data-module="gift-queue" class="module-select">礼物排队</button><label class="apple-switch module-broadcast-switch" title="启用或停止礼物排队"><input data-output-module-switch="gift-queue" type="checkbox" aria-label="启用礼物排队"></label></section>
+        </div>
+      </section>
+      <section class="module-nav-group" aria-labelledby="moduleGroup-background">
+        <h3 id="moduleGroup-background">后景图层</h3>
+        <div class="module-nav-list" data-output-layer-group="background">
+          <section class="module-nav-item" data-module-controls="achievements" data-output-layer-item="achievements"><button type="button" class="layer-drag-handle" data-layer-drag-handle="achievements" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整成就系统图层"><span aria-hidden="true"></span></button><button data-module="achievements" class="module-select">成就系统</button><label class="apple-switch module-broadcast-switch"><input data-achievements-switch type="checkbox" aria-label="启用成就系统"></label></section>
+          <section class="module-nav-item" data-module-controls="like-ranking" data-output-layer-item="like-ranking"><button type="button" class="layer-drag-handle" data-layer-drag-handle="like-ranking" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整点赞榜图层"><span aria-hidden="true"></span></button><button data-module="like-ranking" class="module-select">点赞榜</button><label class="apple-switch module-broadcast-switch" title="启用点赞榜"><input data-output-module-switch="like-ranking" type="checkbox" aria-label="启用点赞榜"></label></section>
+        </div>
+      </section>
+      <section class="module-nav-group" aria-labelledby="moduleGroup-audio">
+        <h3 id="moduleGroup-audio">音频 / VTS</h3>
+        <div class="module-nav-list">
+          <section class="module-nav-item" data-module-controls="zazale">
+        <button data-module="zazale" class="module-select">砸砸乐</button>
+        <label class="apple-switch module-broadcast-switch" title="启用或关闭 VTS 砸砸乐"><input data-output-module-switch="zazale" type="checkbox" aria-label="启用 VTS 砸砸乐"></label>
+      </section>
+          <section class="module-nav-item" data-module-controls="head-ring"><button data-module="head-ring" class="module-select">信息头环</button><label class="apple-switch module-broadcast-switch"><input data-ring-toggle type="checkbox" aria-label="启用信息头环"></label></section>
+          <section class="module-nav-item" data-module-controls="vts-orbit"><button data-module="vts-orbit" class="module-select">礼物砸头&amp;环绕</button><label class="apple-switch module-broadcast-switch" title="启用 礼物砸头&amp;环绕"><input data-interaction-sidebar-switch type="checkbox" aria-label="启用 礼物砸头&amp;环绕"></label></section>
+          <section class="module-nav-item" data-module-controls="read-danmaku"><button data-module="read-danmaku" class="module-select">播报系统</button><label class="apple-switch module-broadcast-switch" title="启用或暂停弹幕与礼物播报"><input id="readDanmakuEnabled" type="checkbox" aria-label="启用弹幕与礼物播报"></label></section>
+          <section class="module-nav-item" data-module-controls="key-sound"><button data-module="key-sound" class="module-select">按键音效</button></section>
+        </div>
+      </section>
+      <small id="outputLayerNotice" role="status"></small>
+    </nav>
+    <section id="giftLibraryCard" class="gift-library-card" aria-label="共享礼物库">
+      <div class="gift-library-heading"><h3 data-icon="gift">共享礼物库</h3><button id="giftLibrarySync" type="button">同步礼物</button></div>
+      <p id="giftLibraryCount">0 个礼物</p><p id="giftLibraryUpdatedAt">当前直播间尚未同步</p>
+      <p id="giftLibraryError" class="error" role="status" hidden></p>
+    </section>
+    </aside>
+
+    <section id="head-ringWorkspace" class="module-workspace" hidden></section>
+    <section id="vts-orbitWorkspace" class="module-workspace" hidden></section>
+    <section id="like-rankingWorkspace" class="module-workspace" hidden></section>
+    <section id="gift-menuWorkspace" class="module-workspace gift-menu-workspace" hidden></section>
+    <section id="gift-queueWorkspace" class="module-workspace gift-queue-workspace" hidden></section>
+    <section id="achievementsWorkspace" class="module-workspace" hidden></section>
+    <section id="gift-mediaWorkspace" class="module-workspace gift-media-workspace" hidden></section>
+    <section id="zazaleWorkspace" class="module-workspace zazale-workspace" hidden>
+      <header class="module-workspace-header"><div><p class="eyebrow">砸砸乐</p><h2>礼物互动控制台</h2><p>调节砸击效果、命中音效和 VTS 受击动作。</p></div></header>
+      <div class="module-workspace-body workspace zazale-content">
+        <div id="vtsBonkCalibration"></div>
+        <article class="panel zazale-settings-panel"><div class="card-heading"><h2>礼物效果</h2></div>
+          <label class="parameter-line"><span>砸击次数模式</span><select id="hitCountMode"><option value="amount">金额倍率</option><option value="fixed">固定倍率 · 每个礼物固定次数</option></select></label>
+          <label class="parameter-line" id="amountHitField"><span>金额倍率</span><input id="multiplier" type="number" min="0.001" max="999" step="0.001" value="0.2"></label>
+          <label class="parameter-line" id="fixedHitField" hidden><span>每个礼物砸几次</span><input id="fixedHitCount" type="number" min="1" max="512" step="1" value="1"></label>
+          <p class="muted" id="hitCountHelp">金额倍率按单价 × 新增礼物数量 × 倍率计算次数。</p>
+          <label class="range-line"><span>礼物大小 <output id="sizeOut">100%</output></span><input id="size" type="range" min="0" max="200" value="100"></label>
+          <label class="range-line"><span>砸来速度 <output id="flightSpeedOut">1.0×</output></span><input id="flightSpeed" type="range" min="10" max="1000" value="100"></label>
+          <label class="range-line"><span>落下速度 <output id="fallSpeedOut">1.0×</output></span><input id="fallSpeed" type="range" min="10" max="1000" value="100"></label>
+        </article>
+        <article class="panel zazale-test-panel"><div class="card-heading"><h2>即时测试</h2></div>
+          <div class="test-content"><label class="number-input"><span>测试数量</span><input id="count" type="number" min="1" max="999" step="1" value="1"></label><button id="test" class="primary">测试小心心</button></div>
+          <p class="muted">请先连接 VTS、授权图片并保存当前模型的头顶标定。测试与真实礼物使用同一规则。</p>
+        </article>
+        <article class="panel zazale-sound-panel"><div class="card-heading"><h2>命中音效</h2></div>
+          <div class="sound-actions"><button id="soundFile" class="quiet">选择音频</button><button id="soundFolder" class="quiet">选择文件夹</button><button id="soundDefault" class="quiet">使用默认音效</button><button id="soundOff" class="quiet">关闭音效</button></div>
+          <p id="soundPath" class="muted">默认音效：被砸（随机）</p>
+          <label class="range-line"><span>命中音量 <output id="hitSoundVolumeOut">80%</output></span><input id="hitSoundVolume" type="range" min="0" max="100" step="1" value="80"></label>
+          <p class="muted">随机文件夹每次选取音频；声音输出跟随顶部总输出。</p>
+        </article>
+        <article class="panel zazale-impact-panel"><div class="card-heading"><h2>模型受击动作</h2></div>
+          <label class="range-line"><span>受击动作幅度 <output id="vtsRatioOut">100%</output></span><input id="vtsRatio" type="range" min="0" max="500" value="100"></label>
+          <div class="check-row"><label><input id="vtsReverseX" type="checkbox"> 左右反向</label><label><input id="vtsReverseY" type="checkbox"> 上下反向</label></div>
+          <label class="parameter-line"><span>横向参数（逗号分隔）</span><input id="vtsHorizontalParameters" autocomplete="off"></label>
+          <label class="parameter-line"><span>纵向参数（逗号分隔）</span><input id="vtsVerticalParameters" autocomplete="off"></label>
+          <p class="muted">默认使用 FaceAngleX、FaceAngleZ、FacePositionX、FaceAngleY；修改后会立即同步到 VTube Studio。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="vote-prisonWorkspace" class="module-workspace vote-prison-workspace" hidden>
+      <header class="module-workspace-header"><div><p class="eyebrow">投票监禁</p><h2>礼物与弹幕投票控制台</h2><p>收到百宝箱共享的弹幕和礼物后，按规则累计票数并显示结果。</p></div></header>
+      <div class="module-workspace-body vote-prison-content">
+        <article class="panel vote-prison-panel">
+          <div class="card-heading"><div><p class="eyebrow">当前轮次</p><h2 id="votePrisonStatus" role="status">未开始</h2></div><span class="muted">任一选项达到上限即触发结果</span></div>
+          <div class="vote-prison-counts" aria-label="当前票数">
+            <div><span id="votePrisonFreeLabelView">放过</span><strong id="votePrisonFreeVotes">0</strong><small> / <span id="votePrisonFreeLimitView">100</span> 票</small></div>
+            <div><span id="votePrisonJailLabelView">关进监狱</span><strong id="votePrisonJailVotes">0</strong><small> / <span id="votePrisonJailLimitView">100</span> 票</small></div>
+          </div>
+          <div id="votePrisonRescueProgress" class="vote-prison-rescue-progress" role="status" aria-live="polite" hidden><strong id="votePrisonRescueStatus"></strong><span id="votePrisonRescueLikesView"></span><span id="votePrisonRescueGiftsView" class="rescue-gift-view"><img id="votePrisonRescueGiftIcon" alt="" hidden><span id="votePrisonRescueGiftCountView"></span></span></div>
+          <p id="votePrisonEnableHint" class="muted">请先打开导航中的投票监禁开关，再开始投票或测试。</p>
+          <div class="vote-prison-actions"><button id="votePrisonStart" data-vote-prison-action="start" class="primary" disabled>开始投票</button><button id="votePrisonEnd" data-vote-prison-action="end" class="quiet" disabled>结束投票</button><button id="votePrisonReset" data-vote-prison-action="reset" class="quiet">重置数据</button><button id="votePrisonSaw" data-vote-prison-action="saw" class="quiet" disabled>使用锯子</button><button id="votePrisonRelease" data-vote-prison-action="release" class="quiet" disabled>手动解救</button></div>
+          <div class="vote-prison-actions vote-prison-tests" aria-label="结果动画测试"><span>即时测试</span><button id="votePrisonTestFree" data-vote-prison-action="trigger" data-vote-prison-value="free" class="quiet" disabled>测试放过</button><button id="votePrisonTestJail" data-vote-prison-action="trigger" data-vote-prison-value="imprisoned" class="quiet" disabled>测试监禁</button><small>测试会直接触发本轮结果。</small></div>
+          <p id="votePrisonNotice" class="muted vote-prison-notice" role="status" aria-live="polite">设置会在修改后自动保存。</p>
+          <label class="check-row"><input id="votePrisonLinkOvertime" data-vote-prison-field="linkOvertime" type="checkbox"><span>联动加班机 · 入狱期间停止倒计时</span></label>
+          <p class="muted">按下 Z 锯一下，长按每秒约 5 下；切到其他软件也能使用。出狱后自动恢复倒计时。</p>
+          <div class="vote-prison-options">
+            <section class="vote-prison-choice"><p class="eyebrow">选项一</p><h3>放过设置</h3>
+              <label class="parameter-line"><span>选项名称</span><input id="votePrisonFreeLabel" data-vote-prison-field="freeLabel" value="放过" maxlength="20" required></label>
+              <label class="parameter-line"><span>对应礼物名称</span><input id="votePrisonFreeGiftName" data-vote-prison-field="freeGiftName" placeholder="例如：玫瑰"></label>
+              <label class="parameter-line"><span>每个礼物票数（倍率）</span><input id="votePrisonFreeGiftVotes" data-vote-prison-field="freeGiftVotes" type="number" min="1" max="10000" step="1" value="1" required></label>
+              <label class="parameter-line"><span>票数上限</span><input id="votePrisonFreeLimit" data-vote-prison-field="freeLimit" type="number" min="1" max="1000000" step="1" value="100" required></label>
+            </section>
+            <section class="vote-prison-choice"><p class="eyebrow">选项二</p><h3>监禁设置</h3>
+              <label class="parameter-line"><span>选项名称</span><input id="votePrisonJailLabel" data-vote-prison-field="jailLabel" value="关进监狱" maxlength="20" required></label>
+              <label class="parameter-line"><span>对应礼物名称</span><input id="votePrisonJailGiftName" data-vote-prison-field="jailGiftName" placeholder="例如：火箭"></label>
+              <label class="parameter-line"><span>每个礼物票数（倍率）</span><input id="votePrisonJailGiftVotes" data-vote-prison-field="jailGiftVotes" type="number" min="1" max="10000" step="1" value="1" required></label>
+              <label class="parameter-line"><span>票数上限</span><input id="votePrisonJailLimit" data-vote-prison-field="jailLimit" type="number" min="1" max="1000000" step="1" value="100" required></label>
+            </section>
+          </div>
+          <section class="vote-prison-rescue"><h3>解救设置</h3><p class="muted">仅统计本次监禁期间新增的点赞和指定礼物，任一启用目标达成即可解救；也可手动解救。成功显示 3 秒后自动开始下一轮，不会超时释放。</p>
+            <div class="vote-prison-rescue-channels">
+              <div><label class="check-row"><input id="votePrisonRescueGiftEnabled" data-vote-prison-field="rescueGiftEnabled" type="checkbox" checked><span>启用礼物解救</span></label><label class="parameter-line"><span>解救礼物名称</span><input id="votePrisonRescueGiftName" data-vote-prison-field="rescueGiftName" value="比心兔兔" placeholder="例如：比心兔兔"></label><label class="parameter-line"><span>礼物数量目标</span><input id="votePrisonRescueGiftCount" data-vote-prison-field="rescueGiftCount" type="number" min="1" max="1000000" step="1" value="1" required></label></div>
+              <div><label class="check-row"><input id="votePrisonRescueLikesEnabled" data-vote-prison-field="rescueLikesEnabled" type="checkbox" checked><span>启用点赞越狱</span></label><label class="parameter-line"><span>新增点赞目标</span><input id="votePrisonRescueLikeTarget" data-vote-prison-field="rescueLikeTarget" type="number" min="1" max="1000000000" step="1" value="10000" required></label><label class="parameter-line"><span>每次锯子增加点赞进度</span><input id="votePrisonSawProgress" data-vote-prison-field="sawProgress" type="number" min="1" max="1000000000" step="1" value="1" required></label></div>
+            </div>
+            <p class="muted">监禁结果提示会自动隐藏，栏杆会保留到解救。</p>
+          </section>
+          <details class="vote-prison-display" data-collapse-id="votePrisonGuard"><summary>呼叫狱警</summary>
+            <p class="muted">仅在监禁期间累计指定礼物，达到数量目标后呼叫狱警，保留余数；连续呼叫会合并。狱警命中时清空解救进度，挥击前仍可使用锯子。</p>
+            <label class="check-row"><input id="votePrisonGuardEnabled" data-vote-prison-field="guardEnabled" type="checkbox"><span>启用呼叫狱警</span></label>
+            <div class="vote-prison-display-grid">
+              <label class="parameter-line"><span>狱警礼物名称</span><input id="votePrisonGuardGiftName" data-vote-prison-field="guardGiftName" placeholder="选择礼物"></label>
+              <label class="parameter-line"><span>每次呼叫礼物数量</span><input id="votePrisonGuardGiftCount" data-vote-prison-field="guardGiftCount" type="number" min="1" max="1000000" step="1" value="1" required></label>
+              <p id="votePrisonGuardGiftProgress" class="muted" role="status" aria-live="polite">当前礼物余数：0 / 1</p>
+              <label class="check-row"><input id="votePrisonGuardVtsEnabled" data-vote-prison-field="guardVtsEnabled" type="checkbox" checked><span>启用狱警模型晃动</span></label>
+              <label class="range-line"><span>模型晃动强度 <output id="votePrisonGuardVtsStrengthOut">100%</output></span><input id="votePrisonGuardVtsStrength" data-vote-prison-field="guardVtsStrength" data-unit="percent" type="range" min="0" max="3" step="0.05" value="1"></label>
+              <label class="range-line"><span>狱警音效音量 <output id="votePrisonGuardSoundVolumeOut">80%</output></span><input id="votePrisonGuardSoundVolume" data-vote-prison-field="guardSoundVolume" data-unit="percent" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+            </div>
+            <p class="muted">使用当前模型连接，独立于砸砸乐的模型晃动与命中音效。</p>
+            <div class="vote-prison-actions"><button id="votePrisonGuardSoundChoose" type="button" class="quiet">选择狱警音效</button><button id="votePrisonGuardSoundClear" type="button" class="quiet">使用默认音效</button></div>
+            <p id="votePrisonGuardSoundPath" class="muted vote-prison-guard-sound-path">内置默认：咚.mp3</p>
+            <details class="vote-prison-display" data-collapse-id="votePrisonGuardPlacement"><summary>狱警位置、大小与命中点</summary>
+              <p class="muted">位置和命中点均按输出画面宽高计算。</p><div class="vote-prison-display-grid">
+              <label class="range-line"><span>狱警水平位置 <output id="votePrisonGuardXOut">75%</output></span><input id="votePrisonGuardX" data-vote-prison-field="guardX" data-unit="percent" type="range" min="0" max="1" step="0.01" value="0.75"></label>
+              <label class="range-line"><span>狱警垂直位置 <output id="votePrisonGuardYOut">65%</output></span><input id="votePrisonGuardY" data-vote-prison-field="guardY" data-unit="percent" type="range" min="0" max="1" step="0.01" value="0.65"></label>
+              <label class="range-line"><span>狱警缩放 <output id="votePrisonGuardScaleOut">100%</output></span><input id="votePrisonGuardScale" data-vote-prison-field="guardScale" data-unit="percent" type="range" min="0.25" max="3" step="0.05" value="1"></label>
+              <label class="range-line"><span>命中点水平位置 <output id="votePrisonGuardHitXOut">50%</output></span><input id="votePrisonGuardHitX" data-vote-prison-field="guardHitX" data-unit="percent" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+              <label class="range-line"><span>命中点垂直位置 <output id="votePrisonGuardHitYOut">35%</output></span><input id="votePrisonGuardHitY" data-vote-prison-field="guardHitY" data-unit="percent" type="range" min="0" max="1" step="0.01" value="0.35"></label>
+            </div></details>
+          </details>
+          <details class="vote-prison-display" data-collapse-id="votePrisonSawPlacement"><summary>锯子位置与大小</summary>
+            <label class="range-line"><span>锯铁音效音量 <output id="votePrisonSawSoundVolumeOut">55%</output></span><input id="votePrisonSawSoundVolume" data-vote-prison-field="sawSoundVolume" data-unit="percent" type="range" min="0" max="1" step=".01" value=".55"></label>
+            <p class="muted">位置按输出画面宽高计算。</p><div class="vote-prison-display-grid">
+              <label class="range-line"><span>锯子水平位置 <output id="votePrisonSawXOut">52%</output></span><input id="votePrisonSawX" data-vote-prison-field="sawX" data-unit="percent" type="range" min="0" max="1" step=".01" value=".52"></label>
+              <label class="range-line"><span>锯子垂直位置 <output id="votePrisonSawYOut">54%</output></span><input id="votePrisonSawY" data-vote-prison-field="sawY" data-unit="percent" type="range" min="0" max="1" step=".01" value=".54"></label>
+              <label class="range-line"><span>锯子缩放 <output id="votePrisonSawScaleOut">100%</output></span><input id="votePrisonSawScale" data-vote-prison-field="sawScale" data-unit="percent" type="range" min=".25" max="20" step=".05" value="1"></label>
+            </div></details>
+          <details class="vote-prison-display" data-collapse-id="votePrisonGiftAnimation"><summary>礼物图腾动画</summary>
+            <div id="votePrisonGiftTotemSettings"></div>
+            <p class="muted">礼物撞击对应的进度条时计数。呼叫狱警达到门槛后，狱警会在礼物动画结束后出现。</p>
+          </details>
+          <details class="vote-prison-display" data-collapse-id="votePrisonDoorSound"><summary>铁门音效 · 关门与开门</summary><div class="vote-prison-display-grid">
+            <label class="range-line"><span>关进去 · 铁门关门声音量 <output id="votePrisonJailSoundVolumeOut">100%</output></span><input id="votePrisonJailSoundVolume" data-vote-prison-field="jailSoundVolume" data-unit="percent" type="range" min="0" max="1" step="0.01" value="1"></label>
+            <label class="range-line"><span>放出来 · 铁门开门声音量 <output id="votePrisonReleaseSoundVolumeOut">100%</output></span><input id="votePrisonReleaseSoundVolume" data-vote-prison-field="releaseSoundVolume" data-unit="percent" type="range" min="0" max="1" step="0.01" value="1"></label>
+          </div><p class="muted">开门声用于手动释放和解救成功；设为 0 即静音。设置自动保存。</p></details>
+          <details class="vote-prison-display" data-collapse-id="votePrisonDisplay"><summary>展示设置 · 缩放与透明度</summary><div class="vote-prison-display-grid">
+            <label class="range-line"><span>投票区域缩放 <output id="votePrisonVoteAreaScaleOut">100%</output></span><input id="votePrisonVoteAreaScale" data-vote-prison-field="voteAreaScale" data-unit="percent" type="range" min="0.5" max="3" step="0.05" value="1"></label>
+            <label class="range-line"><span>VS 图标缩放 <output id="votePrisonVoteScaleOut">100%</output></span><input id="votePrisonVoteScale" data-vote-prison-field="voteScale" data-unit="percent" type="range" min="0.5" max="5" step="0.05" value="1"></label>
+            <label class="range-line"><span>结果提示缩放 <output id="votePrisonResultScaleOut">100%</output></span><input id="votePrisonResultScale" data-vote-prison-field="resultScale" data-unit="percent" type="range" min="0.5" max="2" step="0.05" value="1"></label>
+            <label class="range-line"><span>监狱栏杆缩放 <output id="votePrisonBarsScaleOut">100%</output></span><input id="votePrisonBarsScale" data-vote-prison-field="barsScale" data-unit="percent" type="range" min="0.5" max="3" step="0.05" value="1"></label>
+            <label class="range-line"><span>礼物图标大小 <output id="votePrisonRescueGiftIconScaleOut">100%</output></span><input id="votePrisonRescueGiftIconScale" data-vote-prison-field="rescueGiftIconScale" data-unit="percent" type="range" min="0.5" max="3" step="0.05" value="1"></label>
+            <label class="range-line"><span>投票礼物图标大小 <output id="votePrisonVoteGiftIconScaleOut">100%</output></span><input id="votePrisonVoteGiftIconScale" data-vote-prison-field="voteGiftIconScale" data-unit="percent" type="range" min="0.5" max="3" step="0.05" value="1"></label>
+            <label class="range-line"><span>文字不透明度 <output id="votePrisonFontOpacityOut">100%</output></span><input id="votePrisonFontOpacity" data-vote-prison-field="fontOpacity" data-unit="percent" type="range" min="0" max="1" step="0.01" value="1"></label>
+            <label class="range-line"><span>PK 血条背景不透明度 <output id="votePrisonPkBackgroundOpacityOut">100%</output></span><input id="votePrisonPkBackgroundOpacity" data-vote-prison-field="pkBackgroundOpacity" data-unit="percent" type="range" min="0" max="1" step="0.01" value="1"></label>
+          </div></details>
+          <details class="vote-prison-display" data-collapse-id="votePrisonTypography"><summary>文字设置 · 字体、位置与描边</summary><div class="vote-prison-display-grid">
+            <label class="parameter-line"><span>字体</span><select id="votePrisonFontFamily" data-vote-prison-field="fontFamily"><option>Microsoft YaHei UI</option><option>Microsoft YaHei</option><option>SimHei</option><option>KaiTi</option><option>Arial</option><option>Impact</option></select></label>
+            <label class="parameter-line"><span>字体颜色</span><input id="votePrisonFontColor" data-vote-prison-field="fontColor" type="color" value="#ffffff"></label>
+            <label class="range-line"><span>字号 <output id="votePrisonFontSizeOut">32px</output></span><input id="votePrisonFontSize" data-vote-prison-field="fontSize" data-unit="px" type="range" min="1" max="500" step="1" value="32"></label>
+            <label class="parameter-line"><span>文字位置</span><select id="votePrisonFontPosition" data-vote-prison-field="fontPosition"><option value="below">血条下方</option><option value="above">血条上方</option><option value="center">血条中央</option></select></label>
+            <label class="check-row"><input id="votePrisonFontOutline" data-vote-prison-field="fontOutline" type="checkbox" checked><span>启用外描边</span></label>
+            <label class="range-line"><span>描边宽度 <output id="votePrisonFontOutlineWidthOut">2px</output></span><input id="votePrisonFontOutlineWidth" data-vote-prison-field="fontOutlineWidth" data-unit="px" type="range" min="0" max="8" step="1" value="2"></label>
+            <label class="parameter-line"><span>外描边颜色</span><input id="votePrisonFontOutlineColor" data-vote-prison-field="fontOutlineColor" type="color" value="#17202b"></label>
+            <label class="parameter-line"><span>外部阴影颜色</span><input id="votePrisonFontShadowColor" data-vote-prison-field="fontShadowColor" type="color" value="#000000"></label>
+          </div><p id="votePrisonFontNotice" class="muted" role="status"></p></details>
+          <details class="vote-prison-display" data-collapse-id="votePrisonAdvanced"><summary>高级设置 · 动画</summary><div class="vote-prison-display-grid">
+            <label class="parameter-line"><span>结果显示时长（毫秒）</span><input id="votePrisonDurationMs" data-vote-prison-field="durationMs" type="number" min="1" max="3600000" step="1" value="5000" required></label>
+            <label class="parameter-line"><span>动画速度（倍率）</span><input id="votePrisonAnimationSpeed" data-vote-prison-field="animationSpeed" type="number" min="0.25" max="4" step="0.05" value="1" required></label>
+          </div></details>
+        </article>
+      </div>
+    </section>
+
+    <section id="overtimeWorkspace" class="module-workspace overtime-workspace" hidden></section>
+    <section id="danmakuWorkspace" class="module-workspace danmaku-workspace" hidden>
+      <header class="module-workspace-header"><div><p class="eyebrow">弹幕姬</p><h2>弹幕展示控制台</h2><p>管理弹幕样式，并将当前效果同步到浏览器源。</p></div></header>
+      <div class="module-workspace-body danmaku-content"><iframe id="danmakuFrame" class="danmaku-frame" title="弹幕姬配置"></iframe></div>
+    </section>
+
+    <section id="read-danmakuWorkspace" class="module-workspace read-danmaku-workspace" hidden>
+      <header class="module-workspace-header read-danmaku-header"><div><p class="eyebrow">播报系统</p><h2>语音播报控制台</h2><p id="readDanmakuStatus">等待弹幕</p></div></header>
+      <div class="module-workspace-body read-danmaku-content speech-layout">
+        <article class="panel speech-card speech-content-card"><div class="speech-card-title"><span>01</span><div><h3>播报内容</h3><p>选择需要语音播报的直播事件</p></div></div><div id="readDanmakuTypes" class="read-danmaku-types" aria-label="播报内容"><label class="read-danmaku-type"><input id="readDanmakuTypeChat" data-read-danmaku-type="chat" type="checkbox" aria-label="播报弹幕"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><b>弹幕</b><small>文字与表情</small></span><svg class="read-danmaku-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label><label class="read-danmaku-type"><input id="readDanmakuTypeGift" data-read-danmaku-type="gift" type="checkbox" aria-label="播报礼物"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span><b>礼物</b><small>礼物、会员开通、星守护开通</small></span><svg class="read-danmaku-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label><label class="read-danmaku-type"><input id="readDanmakuTypeEnter" data-read-danmaku-type="enter" type="checkbox" aria-label="播报进房"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg><span><b>进房</b><small>观众进入直播间</small></span><svg class="read-danmaku-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label><label class="read-danmaku-type"><input id="readDanmakuTypeLike" data-read-danmaku-type="like" type="checkbox" aria-label="播报点赞"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span><b>点赞</b><small>点赞提醒</small></span><svg class="read-danmaku-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label><label class="read-danmaku-type"><input id="readDanmakuTypeFollow" data-read-danmaku-type="follow" type="checkbox" aria-label="播报关注"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg><span><b>关注</b><small>关注提醒</small></span><svg class="read-danmaku-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></label></div></article>
+        <article class="panel speech-card speech-voice-card"><div class="speech-card-title"><span>02</span><div><h3>声音设置</h3><p>统一设置当前音色与播放效果</p></div></div><label class="parameter-line"><span>选择声音</span><select id="readDanmakuVoice"></select></label><div class="read-danmaku-ranges"><label class="range-line"><span>语速 <output id="readDanmakuRateOut">0%</output></span><input id="readDanmakuRate" type="range" min="-50" max="100" value="0"></label><label class="range-line"><span>音量 <output id="readDanmakuVolumeOut">100%</output></span><input id="readDanmakuVolume" type="range" min="0" max="100" value="100"></label></div></article>
+        <article class="panel speech-card speech-test-card"><div class="speech-card-title"><span>03</span><div><h3>功能测试</h3><p>修改后试听当前声音</p></div></div><button id="readDanmakuPreview" class="primary">试听当前声音</button><p class="muted">试听沿用当前音色、语速、音量与顶部声音输出。播报开关位于左侧模块列表。</p></article>
+        <details class="panel speech-card speech-template-card" data-collapse-id="speechTemplates" open><summary>04　播报模板</summary><div class="read-danmaku-template-grid"><label class="parameter-line"><span>弹幕模板</span><input data-read-danmaku-template="chat" value="{user}喵喵到：{text}"></label><label class="parameter-line"><span>礼物模板</span><input data-read-danmaku-template="gift" value="{user}投喂了{count}个{gift}"></label><label class="parameter-line"><span>进房模板</span><input data-read-danmaku-template="enter" value="{user}蹦蹦跳跳的进入直播间"></label><label class="parameter-line"><span>点赞模板</span><input data-read-danmaku-template="like" value="{user}点了一个巨大的赞"></label><label class="parameter-line"><span>关注模板</span><input data-read-danmaku-template="follow" value="{user}关注了一个小可爱"></label></div><p class="muted template-variables">使用下方变量组合内容；设置修改后自动保存。</p></details>
+        <details class="panel speech-card speech-exclusive-card" data-collapse-id="speechExclusive"><summary>05　用户专属模板</summary><section class="user-template-section"><div class="user-template-heading"><div><p class="eyebrow">专属播报</p><h3>自定义用户专属模板</h3></div><button id="readDanmakuAddUserTemplate" class="quiet">添加用户</button></div><div id="readDanmakuUserTemplates" class="user-template-list"></div><p class="muted template-variables">可用变量：<span><code>{user}</code> 用户昵称</span><span><code>{text}</code> 弹幕内容</span><span><code>{gift}</code> 礼物名称</span><span><code>{count}</code> 礼物数量</span></p></section></details>
+      </div>
+    </section>
+
+    <section id="key-soundWorkspace" class="module-workspace key-sound-workspace" hidden>
+      <header class="module-workspace-header"><div><p class="eyebrow">按键音效</p><h2>全局快捷键音频库</h2><p>绑定快捷键后可在任意软件前台触发；同一时刻只播放一条音频。</p></div></header>
+      <div id="keySoundDetail" class="module-workspace-body key-sound-content">
+        <article class="panel key-sound-global-panel"><section class="key-sound-global-controls"><div class="key-sound-global-heading"><div><p class="eyebrow">作用于整个音频库</p><h2>全局播放控制</h2></div><button id="keySoundStop" class="danger">停止播放</button></div><label class="key-sound-volume"><span>全局音量 <output id="keySoundVolumeOut">100%</output></span><input id="keySoundVolume" type="range" min="0" max="100" value="100"></label><div class="key-sound-stop-hotkey"><label class="parameter-line"><span>停止快捷键</span><input id="keySoundStopHotkey" readonly placeholder="点击后按下组合键" aria-label="录制停止快捷键"></label><div class="key-sound-stop-hotkey-actions"><p id="keySoundStopHotkeyHint" class="muted">未设置时仍可使用停止按钮。</p></div></div><p id="keySoundGlobalOutputHint" class="muted key-sound-output-hint">声音输出跟随百宝箱顶部总输出。</p></section></article>
+        <div id="keySoundWorkspaceGrid" class="key-sound-workspace-grid">
+          <article id="keySoundLibraryPanel" class="panel key-sound-library-panel"><div class="card-heading"><div><p class="eyebrow">单击编辑 · 双击播放</p><h2>音频库</h2></div><span id="keySoundBindingCount" class="key-sound-count">0 项</span><div class="module-workspace-actions key-sound-header-actions"><button id="keySoundAddFile" class="primary">添加音频</button><button id="keySoundAddFolder" class="quiet">添加随机文件夹</button></div></div><div id="keySoundBindings" class="key-sound-bindings" aria-label="按键音效快捷键库"></div><p class="muted key-sound-library-empty">音频库为空，请添加音频或随机文件夹。</p><p class="muted">单击编辑，双击播放。重复或被系统占用的快捷键不会保存。</p></article>
+          <article class="panel key-sound-detail">
+            
+            <p class="muted key-sound-editor-empty">添加音频后可设置来源、触发快捷键与播放方式。</p><div id="keySoundEditor" hidden><div class="card-heading"><div><p class="eyebrow">当前音频</p><h2 id="keySoundDetailTitle">未选择</h2></div></div><section class="key-sound-detail-section"><p class="eyebrow">来源</p><dl class="key-sound-source-info"><div><dt>类型</dt><dd id="keySoundSourceMode">--</dd></div><div><dt>路径</dt><dd id="keySoundSourcePath">--</dd></div></dl><div class="key-sound-replace"><button id="keySoundReplaceFile" class="quiet">更换音频文件</button><button id="keySoundReplaceFolder" class="quiet">更换随机文件夹</button></div></section><section class="key-sound-detail-section"><p class="eyebrow">快捷键</p><label class="parameter-line"><span>录制快捷键</span><input id="keySoundRecordHotkey" readonly placeholder="点击后按下组合键" aria-label="录制快捷键"></label><p id="keySoundHotkeyHint" class="muted">录制后自动保存。支持组合键、F1–F24、方向键和小键盘。</p></section><section class="key-sound-detail-section"><p class="eyebrow">播放方式</p><label class="apple-switch" title="循环播放直到停止或切换"><span>循环播放</span><input id="keySoundLoop" type="checkbox" aria-label="循环播放"></label></section><section class="key-sound-detail-section"><p class="eyebrow">单个音频音量</p><p class="muted">与总音量相乘；同一文件的所有按键共用，0% 为静音。</p><div id="keySoundFileVolumes"></div><p id="keySoundFileVolumeHint" class="muted"></p></section><div class="key-sound-detail-actions"><button id="keySoundPlay" class="quiet">播放 / 重新播放</button></div><div class="key-sound-delete-actions"><button id="keySoundDelete" class="danger">删除音频</button></div></div>
+          </article>
+        </div>
+      </div>
+      <footer class="key-sound-statusbar"><span>状态</span><strong id="keySoundStatus" aria-live="polite">按键音效待命</strong></footer>
+    </section>
+    <aside id="toolboxSponsorTicker" class="toolbox-sponsor-ticker" aria-live="polite" hidden>
+      <span class="toolbox-sponsor-label">投喂留言</span>
+      <strong id="toolboxSponsorName"></strong>
+      <span id="toolboxSponsorMessage"></span>
+    </aside>
+  </main>
+
+  <dialog id="finder" closedby="any" aria-label="搜索模块和设置">
+    <div class="find-field" data-icon="search"><input id="findInput" placeholder="搜索模块和设置，如「灯牌」「图腾」" aria-label="搜索模块和设置" autocomplete="off" autofocus><button type="button" id="exitFinder" aria-label="关闭搜索">Esc</button></div>
+    <div id="findResults"></div>
+    <footer>↑ ↓ 选择　 Enter 打开　 Esc 关闭</footer>
+  </dialog>
+  <div id="studioNotice" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+<dialog id="nativeVideoOutputSettings" class="native-output-dialog" aria-labelledby="nativeOutputTitle"><header><h2 id="nativeOutputTitle">Spout / NDI 输出</h2><button type="button" class="quiet control-icon-button" data-native-close aria-label="关闭输出设置"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><p>Spout 用于同机 OBS；NDI 用于局域网传输。两路画面独立、保留透明背景，不含编辑框和声音。成功启动后隐藏对应桌面窗口，可随时通过窗口按钮重新显示或编辑。</p><section class="native-output-source"><h3>前景</h3><div class="native-output-fields"><label>输出源名称<input data-native-name="foreground" maxlength="100" autocomplete="off"></label><label>帧率<select data-native-fps="foreground"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label></div><div class="native-output-protocols"><div class="native-output-toggle"><span>Spout</span><label class="apple-switch"><input type="checkbox" data-native-protocol="spout" data-native-role="foreground" aria-label="前景 Spout"></label></div><div class="native-output-toggle"><span>NDI</span><label class="apple-switch"><input type="checkbox" data-native-protocol="ndi" data-native-role="foreground" aria-label="前景 NDI"></label></div></div><small data-native-status="foreground" role="status">已关闭</small></section><section class="native-output-source"><h3>后景</h3><div class="native-output-fields"><label>输出源名称<input data-native-name="background" maxlength="100" autocomplete="off"></label><label>帧率<select data-native-fps="background"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></label></div><div class="native-output-protocols"><div class="native-output-toggle"><span>Spout</span><label class="apple-switch"><input type="checkbox" data-native-protocol="spout" data-native-role="background" aria-label="后景 Spout"></label></div><div class="native-output-toggle"><span>NDI</span><label class="apple-switch"><input type="checkbox" data-native-protocol="ndi" data-native-role="background" aria-label="后景 NDI"></label></div></div><small data-native-status="background" role="status">已关闭</small></section><small class="native-runtime-status" data-ndi-runtime></small><div class="native-runtime-actions"><button type="button" class="quiet" data-ndi-install>下载 NDI 官方运行库</button><button type="button" class="quiet" data-ndi-probe>重新检测运行库</button></div><p>前景和后景共用画布尺寸。关闭输出后可手动显示桌面窗口；同时打开预览或浏览器源会增加绘制开销。标准 NDI 仍会使用 CPU 编码和网络带宽。</p><p data-native-notice role="status"></p></dialog>
+</body>
+</html>
+
+
+
+

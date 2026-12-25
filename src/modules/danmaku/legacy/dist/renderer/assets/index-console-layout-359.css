@@ -1,0 +1,396 @@
+.simpleLayout {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.82fr);
+  grid-template-areas:
+    "capture capture"
+    "output theme"
+    "advanced advanced";
+  gap: 14px;
+}
+
+.danmakuWorkspaceMain,
+.danmakuWorkspaceSide {
+  display: contents;
+}
+
+.captureCard { grid-area: capture; }
+.outputCard { grid-area: output; }
+.themeCard { grid-area: theme; }
+.advancedSettingsBox { grid-area: advanced; }
+
+.captureCard .simpleCaptureGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.simpleCard,
+.advancedSettingsBox {
+  border-radius: 8px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+}
+
+.outputCard,
+.themeCard {
+  min-width: 0;
+}
+
+.outputCard .copyField,
+.outputCard input {
+  min-width: 0;
+}
+
+.outputCard .windowTools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.outputCard .windowTools button {
+  min-width: 0;
+}
+
+.simpleCardTitle {
+  min-height: 54px;
+  align-items: center;
+}
+
+.simpleCardTitle > span {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: #07131b;
+  background: linear-gradient(145deg, #5eead4, #c9f7ef);
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.simpleCardTitle h2 {
+  font-size: 15px;
+}
+
+.simpleCardTitle p {
+  line-height: 1.45;
+}
+
+.contentCard .simpleCaptureGrid button {
+  min-height: 64px;
+  border-radius: 8px;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.contentCard .simpleCaptureGrid button.selected {
+  border-color: rgba(94, 234, 212, 0.62);
+  background: linear-gradient(145deg, rgba(15, 143, 130, 0.62), rgba(10, 43, 56, 0.92));
+}
+
+.appearanceCard .simpleSkinGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.appearanceCard .simpleSkinGrid button {
+  min-height: 42px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.appearanceCard .fontSelectRow {
+  margin-top: 10px;
+  border: 1px solid rgba(130, 154, 190, 0.16);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(6, 11, 19, 0.45);
+}
+
+.appearanceCard .fontSelectRow select,
+.appearanceCard .fontSelectRow button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 0;
+}
+
+.appearanceCard .textStylesPanel {
+  margin-top: 10px;
+}
+
+.themeLayoutPanel .simpleSliderStack,
+.appearanceFineTuning .simpleSliderStack {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.themeLayoutPanel[open] > .simpleSliderStack {
+  padding-top: 4px;
+}
+
+.layoutFineTuning {
+  grid-column: 1 / -1;
+  border: 1px solid rgba(130, 154, 190, 0.16);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(6, 11, 19, 0.48);
+}
+
+.layoutFineTuning > summary {
+  min-height: 42px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  color: #dce7f6;
+  font-size: 12px;
+  font-weight: 850;
+  cursor: pointer;
+  list-style: none;
+}
+
+.layoutFineTuning > summary::-webkit-details-marker {
+  display: none;
+}
+
+.layoutFineTuning > summary::after {
+  content: "+";
+  margin-left: auto;
+  color: #5eead4;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.layoutFineTuning[open] > summary {
+  background: rgba(15, 143, 130, 0.14);
+}
+
+.layoutFineTuning[open] > summary::after {
+  content: "-";
+}
+
+.layoutFineTuning > .simpleSliderStack {
+  padding: 9px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(130, 154, 190, 0.14);
+}
+
+.themeLayoutPanel .simpleSlider,
+.appearanceFineTuning .simpleSlider {
+  border-radius: 8px;
+}
+
+.themeLayoutPanel .simpleSlider > div,
+.appearanceFineTuning .simpleSlider > div {
+  grid-template-columns: minmax(0, 1fr) 68px;
+}
+
+.simpleNumberControl {
+  grid-template-columns: 1fr !important;
+}
+
+.simpleNumberControl .visualNumber {
+  text-align: left;
+}
+
+.layoutDurationControl {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+}
+
+.layoutDurationControl .durationToggle {
+  min-height: 66px;
+  border-radius: 8px;
+}
+
+.layoutDurationControl .durationSlider {
+  margin-top: 0;
+}
+
+.appearanceFineTuning,
+.themeLayoutPanel {
+  margin-top: 10px;
+  border: 1px solid rgba(130, 154, 190, 0.16);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(6, 11, 19, 0.48);
+}
+
+.appearanceFineTuning > summary,
+.themeLayoutPanel > summary {
+  min-height: 42px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  color: #dce7f6;
+  font-size: 12px;
+  font-weight: 850;
+  cursor: pointer;
+  list-style: none;
+}
+
+.appearanceFineTuning > summary::-webkit-details-marker,
+.themeLayoutPanel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.appearanceFineTuning > summary::after,
+.themeLayoutPanel > summary::after {
+  content: "+";
+  margin-left: auto;
+  color: #5eead4;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.appearanceFineTuning[open] > summary,
+.themeLayoutPanel[open] > summary {
+  background: rgba(15, 143, 130, 0.14);
+}
+
+.appearanceFineTuning[open] > summary::after,
+.themeLayoutPanel[open] > summary::after {
+  content: "-";
+}
+
+.appearanceFineTuning > .simpleSliderStack,
+.themeLayoutPanel > .simpleSliderStack {
+  padding: 9px;
+  border-top: 1px solid rgba(130, 154, 190, 0.14);
+}
+
+.textStylesToolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0;
+  color: #9fb2ca;
+  font-size: 12px;
+}
+
+.textStylesToolbar button {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+}
+
+.textStyleSelect,
+.textStyleFontSize {
+  display: grid;
+  gap: 5px;
+}
+
+.textStyleSelect span,
+.textStyleFontSize span {
+  color: #b7c6d9;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.textStyleSelect select,
+.textStyleFontSize input {
+  min-height: 36px;
+  width: 100%;
+  border: 1px solid rgba(130, 154, 190, 0.22);
+  border-radius: 7px;
+  background: rgba(6, 11, 19, 0.55);
+  color: #edf5ff;
+}
+
+.advancedSettingsBox {
+  padding: 0;
+  margin-bottom: 0;
+  overflow: hidden;
+}
+
+/* Object settings use compact disclosures so the console opens in a quiet state. */
+.simpleLayout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "capture" "output" "theme" "advanced";
+}
+
+.objectSettingsGrid,
+.advancedSettingsBox .advancedStack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.objectSettingsGrid { margin-top: 14px; }
+.objectSettingsGroup {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  border-radius: 8px;
+  background: rgba(6, 11, 19, 0.48);
+}
+.objectSettingsGroup > summary,
+.objectSettingsGroup h3,
+.textStyleEditor h4 { margin: 0 0 10px; color: #f5ba65; font-size: 14px; }
+.objectSettingsHint,
+.currentThemeHint { overflow-wrap: anywhere; line-height: 1.6; }
+.objectSettingsHint { margin: 0 0 10px; color: #b7c6d9; font-size: 12px; }
+.objectSettingsFields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.objectSettingsFields > .textStyleEditor { grid-column: 1 / -1; margin: 0; min-width: 0; padding: 10px; }
+.objectSettingsFields .textStyleEditorBody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; }
+.objectSettingsFields .textStyleToggles { grid-column: 1 / -1; }
+.objectSettingsFields .simpleSlider { min-width: 0; }
+.objectSettingsFields .simpleSlider > div { grid-template-columns: minmax(0, 1fr) 68px; }
+.advancedSettingsSummary { min-height: 84px; grid-template-columns: 36px minmax(0, 1fr) 18px; gap: 14px; margin: 0; padding: 20px 24px; cursor: pointer; list-style: none; }
+.advancedSettingsSummary::-webkit-details-marker { display: none; }
+.advancedSettingsSummary::after { content: "＋"; color: #5eead4; font-weight: 900; justify-self: end; }
+.advancedSettingsBox[open] > .advancedSettingsSummary { margin-bottom: 14px; border-bottom: 1px solid rgba(130, 154, 190, 0.16); }
+.advancedSettingsBox[open] > .advancedSettingsSummary::after { content: "－"; }
+.advancedSettingsBox .advancedStack { padding: 0 24px 28px; gap: 16px; }
+.advancedSettingsBox .advancedStack > .panel { min-width: 0; }
+.controlScaleField > span b { overflow-wrap: anywhere; }
+.softwareInterfaceSettings { margin-top: 12px; }
+
+@media (max-width: 780px) {
+  .objectSettingsGrid,
+  .advancedSettingsBox .advancedStack { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1080px) {
+  .simpleLayout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "capture"
+      "output"
+      "theme"
+      "advanced";
+  }
+
+  .appearanceCard .simpleSkinGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .themeLayoutPanel .simpleSliderStack,
+  .appearanceFineTuning .simpleSliderStack,
+  .layoutFineTuning > .simpleSliderStack {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .captureCard .simpleCaptureGrid,
+  .appearanceCard .simpleSkinGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.danmaku-appearance-details > summary { cursor: pointer; list-style: none; }
+.danmaku-appearance-details > summary::-webkit-details-marker { display: none; }
+.danmaku-appearance-details > summary::after { float: right; content: "＋"; color: #f5ba65; }
+.danmaku-appearance-details[open] > summary::after { content: "－"; }
+
+.ornamentSettingsPanel > summary { cursor: pointer; list-style: none; margin-bottom: 0; gap: 12px; min-height: 36px; }
+.ornamentSettingsPanel > summary h2 { flex-shrink: 0; }
+.ornamentSettingsPanel > summary .panelHint { color: #8ca0bb; font-size: 12px; font-weight: 400; line-height: 1.4; }
+.ornamentSettingsPanel > summary::-webkit-details-marker { display: none; }
+.ornamentSettingsPanel > summary::after { content: "＋"; color: #f5ba65; margin-left: auto; }
+.ornamentSettingsPanel[open] > summary { margin-bottom: 16px; }
+.ornamentSettingsPanel[open] > summary::after { content: "－"; }
+
+.specialUserEntryMedia { grid-column:1 / -1; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr)); align-items:end; gap:10px; margin-top:2px; padding-top:9px; border-top:1px solid var(--app-panel-border, #3b3c40); }
+.specialUserEntryMedia > label:first-child { display:grid; min-width:0; gap:5px; }
+.specialUserEntryMedia select { width:100%; min-width:0; }
+.specialUserEntryMedia .simpleSlider { margin:0; }

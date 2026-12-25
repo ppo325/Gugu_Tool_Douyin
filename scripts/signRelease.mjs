@@ -1,0 +1,18 @@
+import {readFile,writeFile,stat,copyFile,mkdir} from 'node:fs/promises';
+import {join} from 'node:path';
+import {createPrivateKey,createPublicKey,sign} from 'node:crypto';
+import {channel} from '../src/updates/channel.js';
+import {hashFile,signedFields} from '../src/updates/release.js';
+const pkg=JSON.parse(await readFile('package.json','utf8'));
+const product=pkg.name,version=pkg.version;
+if(!process.env.GUGU_SIGNING_KEY_FILE)throw Error('请设置 GUGU_SIGNING_KEY_FILE 指向仓库外的 Ed25519 私钥文件');
+const key=createPrivateKey(await readFile(process.env.GUGU_SIGNING_KEY_FILE));
+if(key.asymmetricKeyType!=='ed25519'||!channel.repo||product!==channel.product||!createPublicKey(key).equals(createPublicKey(channel.publicKey)))throw Error('请核对仓库、平台与更新公钥');
+const folder=join(pkg.build.directories.output,'release');
+await mkdir(folder,{recursive:true});
+const file=join(folder,product+'-'+version+'.exe');
+await copyFile(join(pkg.build.directories.output,pkg.build.portable.artifactName),file);
+const data={product,version,sha256:await hashFile(file),size:(await stat(file)).size};
+data.signature=sign(null,signedFields(data),key).toString('base64');
+await writeFile(join(folder,product+'.json'),JSON.stringify(data));
+console.log(folder);

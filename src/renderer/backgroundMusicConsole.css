@@ -1,0 +1,14 @@
+.background-music-settings{border:1px solid var(--line,#424247);border-radius:10px;background:var(--panel,#242529);margin-bottom:16px}
+.background-music-settings>summary{padding:14px 18px;cursor:pointer;font-weight:700}
+.background-music-settings summary small{font-weight:400;color:var(--muted,#a0a6ad);margin-left:10px}
+.background-music-body{padding:4px 18px 18px;display:flex;flex-direction:column;gap:16px}
+.background-music-body .muted{margin:0;line-height:1.65}
+.background-music-switch{display:flex;align-items:center;gap:10px}
+.background-music-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.background-music-player{border:1px solid var(--line,#424247);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.background-music-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.background-music-buttons [data-music-record]{min-width:150px;overflow-wrap:anywhere}
+.background-music-delay{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.background-music-delay input{width:100px;min-height:36px;padding:6px 10px;border:1px solid var(--app-border,#424247);border-radius:6px;background:var(--app-surface,#242528);color:inherit;font:inherit}
+.background-music-status{min-height:20px}
+@media(max-width:900px){.background-music-players{grid-template-columns:1fr}}
