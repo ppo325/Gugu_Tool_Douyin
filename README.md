@@ -55,7 +55,9 @@
 
 ### 让虚拟形象参与互动
 
-**信息头环**可以写上欢迎语、直播主题或当天目标。连接 VTube Studio 后点选锚点，调整环带尺寸、旋转速度和俯仰角度。可用兼容挂件，也可按[实时头环插件说明](native-head-ring/README.md)配置连续俯仰跟随。
+**信息头环**新增「SL.浅笑专用」猫条主题，正面显示自定义文字，背面是鱼和爪印。使用实时模式时，请将 [GuguHeadRing.dll](https://github.com/ppo325/Gugu_Tool_Douyin/releases/download/v6.7.10/GuguHeadRing.dll) 更新到 1.1.0 并重启 VTS。兼容挂件无需插件。
+
+头环上可以写上欢迎语、直播主题或当天目标。连接 VTube Studio 后点选锚点，调整环带尺寸、旋转速度和俯仰角度。可用兼容挂件，也可按[实时头环插件说明](native-head-ring/README.md)配置连续俯仰跟随。
 
 ![信息头环控制台和锚点设置](docs/images/halo.png)
 
@@ -86,7 +88,7 @@
 
 ## 版本与源码
 
-当前公开源码为 **6.7.9**，上图取自该版本。Windows 正式版以 [Releases](https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest) 为准，部分截图中的新主题会随下一次正式发布提供。
+当前公开源码为 **6.7.10**，页面截图来自 6.7.9。Windows 正式版请前往 [Releases](https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest) 下载。
 
 从 6.7.6 起，点击控制台左上角的版本号即可检查更新。客户端也会在启动时和每 6 小时检查一次。新版下载到系统下载目录下的 `GuguToolbox` 文件夹，校验通过后，断开直播间并确认即可切换，旧版会保留。
 

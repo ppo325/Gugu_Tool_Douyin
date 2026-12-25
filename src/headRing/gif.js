@@ -1,4 +1,4 @@
-// GIF89a for indexed 8/16-colour ring strips. One global palette and one
+// GIF89a for indexed 8/16/32-colour ring strips. One global palette and one
 // reusable prefix table per layer. Each entry is (prefix << bits) | colour.
 export function ringGif(box,palette,fps){
   const bits=Math.log2(palette.length),clear=palette.length;

@@ -1,7 +1,7 @@
 {
   "name": "gugu-danmaku-toolbox",
-  "productName": "咕咕の百宝箱 6.7.9",
-  "version": "6.7.9",
+  "productName": "咕咕の百宝箱 6.7.10",
+  "version": "6.7.10",
   "description": "咕咕の百宝箱直播工具箱，包含弹幕姬、砸砸乐、投票监禁、加班机、播报系统、按键音效、礼物媒体、礼物菜单和点赞榜模块。",
   "author": "Oni_Soup",
   "private": true,
@@ -32,9 +32,9 @@
   },
   "build": {
     "appId": "com.oni.gugu.toolbox",
-    "productName": "咕咕の百宝箱 6.7.9",
+    "productName": "咕咕の百宝箱 6.7.10",
     "directories": {
-      "output": "out-single-build-679"
+      "output": "out-single-build-6710"
     },
     "electronDist": "node_modules/electron/dist",
     "afterPack": "scripts/prepareOutputHostsForPackage.mjs",
@@ -193,7 +193,7 @@
       "requestedExecutionLevel": "requireAdministrator"
     },
     "portable": {
-      "artifactName": "咕咕の百宝箱 6.7.9.exe",
+      "artifactName": "咕咕の百宝箱 6.7.10.exe",
       "requestExecutionLevel": "admin"
     },
     "beforePack": "scripts/prepareReleaseCode.mjs"

@@ -63,7 +63,7 @@ namespace Gugu.HeadRing {
     #pragma warning disable 0649 // Unity JSON fields
     [Serializable]
     internal class Pose {
-        public string model,front,back,png;
+        public string model,front,back,png,backPng;
         public int copies;
         public float width,x,y,thickness,depth,angle,tilt,range,speed;
         public bool reverse;
@@ -152,12 +152,12 @@ namespace Gugu.HeadRing {
         }
     }
 
-    [BepInPlugin("cn.oni.gugu.headring","Gugu Head Ring","1.0.0")]
+    [BepInPlugin("cn.oni.gugu.headring","Gugu Head Ring","1.1.0")]
     [DefaultExecutionOrder(30000)]
     public sealed class RendererPlugin:BaseUnityPlugin {
         Link link;
         Pose pose;
-        Texture2D texture;
+        Texture2D texture,inside;
         Wall front,back;
         VTubeStudioModel model;
         CubismParameter angleY;
@@ -168,7 +168,8 @@ namespace Gugu.HeadRing {
             if(front!=null)front.Dispose();
             if(back!=null)back.Dispose();
             if(texture!=null)Destroy(texture);
-            front=back=null;texture=null;pose=null;model=null;angleY=null;
+            if(inside!=null)Destroy(inside);
+            front=back=null;texture=inside=null;pose=null;model=null;angleY=null;
             link.State="idle";
         }
         void OnDestroy(){if(link!=null){Clear();link.Dispose();}}
@@ -186,6 +187,17 @@ namespace Gugu.HeadRing {
         }
         static int Dimension(byte[] image,int offset){
             return (image[offset]<<24)|(image[offset+1]<<16)|(image[offset+2]<<8)|image[offset+3];
+        }
+        static Texture2D Decode(string png){
+            var bytes=Convert.FromBase64String(png);
+            if(bytes.Length<32||bytes[0]!=137||bytes[1]!=80||bytes[2]!=78||bytes[3]!=71||
+                Dimension(bytes,16)<1||Dimension(bytes,16)>8192||Dimension(bytes,20)<1||Dimension(bytes,20)>512)
+                throw new InvalidDataException("Invalid strip");
+            var tex=new Texture2D(2,2,TextureFormat.RGBA32,true);
+            if(!tex.LoadImage(bytes,true)){Destroy(tex);throw new InvalidDataException("Invalid texture");}
+            tex.wrapModeU=TextureWrapMode.Repeat;tex.wrapModeV=TextureWrapMode.Clamp;
+            tex.filterMode=FilterMode.Trilinear;tex.anisoLevel=4;
+            return tex;
         }
         void Apply(Pose next){
             if(next==null||String.IsNullOrEmpty(next.front)){Clear();return;}
@@ -208,20 +220,16 @@ namespace Gugu.HeadRing {
                 Logger.LogInfo("Ring anchors attached, source: "+(angleY!=null?"model":"face"));
             }
             if(!String.IsNullOrEmpty(next.png)){
-                var bytes=Convert.FromBase64String(next.png);
-                if(bytes.Length<32||bytes[0]!=137||bytes[1]!=80||bytes[2]!=78||bytes[3]!=71||
-                    Dimension(bytes,16)<1||Dimension(bytes,16)>8192||Dimension(bytes,20)<1||Dimension(bytes,20)>512)
-                    throw new InvalidDataException("Invalid strip");
                 if(texture!=null)Destroy(texture);
-                texture=new Texture2D(2,2,TextureFormat.RGBA32,true);
-                if(!texture.LoadImage(bytes,true))throw new InvalidDataException("Invalid texture");
-                texture.wrapModeU=TextureWrapMode.Repeat;texture.wrapModeV=TextureWrapMode.Clamp;
-                texture.filterMode=FilterMode.Trilinear;texture.anisoLevel=4;
-                next.png=null;
+                if(inside!=null)Destroy(inside);
+                texture=inside=null;
+                texture=Decode(next.png);
+                if(!String.IsNullOrEmpty(next.backPng))inside=Decode(next.backPng);
+                next.png=next.backPng=null;
             }
             if(texture==null)throw new InvalidDataException("Missing strip");
             pose=next;
-            front.Configure(pose,texture);back.Configure(pose,texture);
+            front.Configure(pose,texture);back.Configure(pose,inside!=null?inside:texture);
         }
         float PitchInput(){
             if(angleY!=null){

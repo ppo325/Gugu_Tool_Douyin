@@ -1,4 +1,5 @@
 import {ringThemes,selectTheme} from '../headRing/themes.js';
+import {treatTile,loadStickers} from '../headRing/catTreat.js';
 import {paintBand} from '../headRing/band.js';
 import {createPainter,stripCache} from '../headRing/draw.js';
 import {normalizeHeadRing,textureKey,stripKey,forModel,offsetLimit,repositionRing} from '../headRing/config.js';
@@ -60,7 +61,7 @@ export function createHeadRingConsole(host,api,render){
       pose=forModel(config,modelID);poseKey=textureKey(pose);
       const c={...pose,x:0,lift:0},tilt=pitch?.key===poseKey?pitch.pitch:c.tilt;
       const key=textureKey({...c,size:0,angle:0});
-      if(key!==renderedKey){painter=createPainter(c,432,tilt);renderedKey=key;}
+      if(key!==renderedKey){painter=createPainter(c,c.theme==='slSmile'?860:432,tilt);renderedKey=key;}
       else painter.setPitch(tilt);
       if(c.followPitch)pitchReading(pose,poseKey);
       dirty=false;
@@ -105,9 +106,9 @@ export function createHeadRingConsole(host,api,render){
       const id=stripKey(c);
       if(!force&&assetKey===id)return;
       try{
-        const {copies,png}=await getStrip(id,c);
+        const {copies,png,backPng}=await getStrip(id,c);
         if(ticket!==generation)return;
-        const ok=await api.ringAction('strip',{key:id,copies,png});
+        const ok=await api.ringAction('strip',{key:id,copies,png,backPng});
         if(ticket!==generation)return;
         if(ok){assetKey=id;return;}
       }catch{if(ticket!==generation)return;}
@@ -153,7 +154,14 @@ export function createHeadRingConsole(host,api,render){
     button.type='button';button.dataset.ringTheme=theme;
     const tile=document.createElement('canvas');tile.width=380;tile.height=100;
     tile.setAttribute('aria-hidden','true');
-    paintBand(tile.getContext('2d'),{...style,theme},380,100);
+    if(theme==='slSmile'){
+      const paint=()=>treatTile(tile.getContext('2d'),style);
+      paint();
+      loadStickers()?.then(()=>{
+        paint();
+        if(config?.theme===theme){renderedKey='';preview();}
+      }).catch(()=>report('猫条贴图未加载，请重新打开百宝箱'));
+    }else paintBand(tile.getContext('2d'),{...style,theme},380,100);
     const name=document.createElement('span');name.textContent=style.name;name.style.color=style.ink;
     button.append(tile,name);button.onclick=()=>switchTheme(theme);themes.append(button);
   }

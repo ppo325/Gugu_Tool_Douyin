@@ -1,4 +1,5 @@
 import {stripHeight,bandRatio} from './themes.js';
+import {paintTreat,treatCopies,loadStickers} from './catTreat.js';
 import {paintBand} from './band.js';
 import {cycleBudget,ringGeometry,diameter,ringCenter,pitchExtent,projectedDepth} from './config.js';
 // Fit the current pose in reference-head coordinates. Reserve the full pitch
@@ -32,13 +33,21 @@ export function paintStrip(c,radius=214,h=stripHeight(c),density=3) {
   const baseline=(h+metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)/2;
   const seconds=cycleBudget(c.speed);
   const spacing=1.16;
-  const natural=Math.floor(strip.width/(measured+bandHeight*spacing));
+  const treat=c.theme==='slSmile';
+  const natural=treat?treatCopies(428*Math.PI*bandRatio(c.theme)/stripHeight(c),measured*.91/bandHeight):Math.floor(strip.width/(measured+bandHeight*spacing));
   const repeats=measured+bandHeight*spacing<=strip.width*.60?2:1;
-  const copies=Math.min(8,Math.max(Math.ceil(seconds*60/1024),natural,repeats));
+  const copies=Math.min(8,Math.max(Math.ceil(seconds*60/1024),natural,treat?1:repeats));
   const frames=Math.ceil(seconds*60/copies),period=Math.round(strip.width/copies);
   // Sample subpixels even when a revolution lasts thirty seconds.
   strip.width=density>1?period*density:Math.max(frames,period*2);
   strip.height=h*density;b.scale(strip.width/period,density);
+  if(treat){
+    const inside=new OffscreenCanvas(strip.width,strip.height);
+    const inner=inside.getContext('2d');inner.scale(strip.width/period,density);
+    paintTreat(b,c,period,h,false);
+    paintTreat(inner,c,period,h,true);
+    return {strip,inside,copies,frames};
+  }
   const inset=paintBand(b,c,period,h);
   b.font=font;b.fillStyle=c.ink;b.textAlign='center';b.textBaseline='alphabetic';
   b.fillText(text,(period+inset)/2,baseline,Math.max(1,period-inset-6));
@@ -49,8 +58,10 @@ export function stripCache(){
   const recent=new Map();
   return async (key,c)=>{
     if(recent.has(key))return recent.get(key);
-    const {strip,copies}=paintStrip(c);
-    const pending=strip.convertToBlob().then(blob=>blob.arrayBuffer()).then(bytes=>({copies,png:new Uint8Array(bytes)}));
+    if(c.theme==='slSmile')await loadStickers();
+    const {strip,inside,copies}=paintStrip(c);
+    const pngBytes=async canvas=>new Uint8Array(await (await canvas.convertToBlob()).arrayBuffer());
+    const pending=Promise.all([pngBytes(strip),inside&&pngBytes(inside)]).then(([png,backPng])=>({copies,png,backPng}));
     recent.set(key,pending);
     if(recent.size>4)recent.delete(recent.keys().next().value);
     try{return await pending;}catch(error){
@@ -62,8 +73,7 @@ export function stripCache(){
 // Project a seamless text strip onto the far and near walls of a cylinder.
 export function createPainter(c,resolution=432,tilt=c.tilt) {
   const {dx,dy,width,height,radius,h}=ringGeometry(c,resolution,true);
-  const {strip,copies,frames}=paintStrip(c,radius,h,1);
-  const b=strip.getContext('2d');
+  const {strip,inside,copies,frames}=paintStrip(c,radius,h,1);
   const curve=Float64Array.from({length:2*radius},(_,i)=>Math.sqrt(1-((i+.5)/radius-1)**2));
   const columnTop=(rise,x)=>Math.round(height/2-dy+rise*curve[x]-h/2);
   function project(pitch){
@@ -87,13 +97,18 @@ export function createPainter(c,resolution=432,tilt=c.tilt) {
   // of single-column canvas calls into a single draw per wall.
   let layers,previewPitch=tilt;
   function previewLayers(){
-    const pixels=new Uint32Array(b.getImageData(0,0,strip.width,h).data.buffer);
-    const source=new Uint32Array(pixels.length);
-    for(let i=0;i<pixels.length;i++)source[(i%strip.width)*h+Math.floor(i/strip.width)]=pixels[i];
+    function columns(canvas){
+      const pixels=new Uint32Array(canvas.getContext('2d').getImageData(0,0,strip.width,h).data.buffer);
+      const source=new Uint32Array(pixels.length);
+      for(let i=0;i<pixels.length;i++)source[(i%strip.width)*h+Math.floor(i/strip.width)]=pixels[i];
+      return source;
+    }
+    const front=columns(strip),rear=inside?columns(inside):front;
     // Reuse the strip and both image buffers as pitch changes. Only the
     // starting row of each column moves, never its horizontal texture phase.
     return walls.map(wall=>{
       const {back,offsets,w}=wall,rows=c.followPitch?height:wall.rows,first=c.followPitch?0:wall.first;
+      const source=back?rear:front;
       const starts=c.followPitch?new Int32Array(w):wall.starts;
       let lastPitch=c.followPitch?undefined:tilt;
       const canvas=new OffscreenCanvas(w,rows),layer=canvas.getContext('2d');
@@ -114,7 +129,7 @@ export function createPainter(c,resolution=432,tilt=c.tilt) {
       }};
     });
   }
-  return {strip,width,height,period:strip.width,h,walls,project,copies,frames,
+  return {strip,inside,width,height,period:strip.width,h,walls,project,copies,frames,
     setPitch(angle){if(c.followPitch)previewPitch=angle;},
     draw(ctx,phase,angle,size,pose=c,detail=false,magnification=1){
     const rad=angle*Math.PI/180;
@@ -125,7 +140,7 @@ export function createPainter(c,resolution=432,tilt=c.tilt) {
       const a=Math.abs(Math.sin(rad)),b=Math.abs(Math.cos(rad)),z=projectedDepth(c,pitchExtent(c));
       const k=Math.min(550/(radius*Math.hypot(b,z*a)+a*h/2),230/(radius*Math.hypot(a,z*b)+b*h/2));
       ctx.save();ctx.translate(600,250);ctx.rotate(rad);ctx.scale(k,k);
-      for(const {back,draw} of layers){ctx.globalAlpha=back ? .66 : 1;draw(ctx,offset);}
+      for(const {back,draw} of layers){ctx.globalAlpha=back&&!inside ? .66 : 1;draw(ctx,offset);}
       ctx.restore();return;
     }
     const {zoom,cx,cy,anchorX,anchorY,scale}=previewGeometry(pose,angle,size,magnification);
@@ -138,8 +153,8 @@ export function createPainter(c,resolution=432,tilt=c.tilt) {
         ctx.restore();
       }
       ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
-      ctx.rotate(rad);ctx.scale(zoom,zoom);
-      ctx.globalAlpha=back ? .66 : 1;
+      ctx.rotate(rad);ctx.scale(zoom*214/radius,zoom*214/radius);
+      ctx.globalAlpha=back&&!inside ? .66 : 1;
       draw(ctx,offset);
       ctx.restore();
     }

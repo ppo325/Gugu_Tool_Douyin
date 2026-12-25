@@ -149,10 +149,21 @@ test('the deepest projection and extreme offsets fit without clipping or shrinki
 });
 test('each designed danmaku card has a ring with its own texture, excluding transparent and random',()=>{
   const themes=ringThemes;assert.ok(!Object.hasOwn(themes,'classic'));
-  assert.deepEqual(Object.keys(themes).sort(),Object.keys(redesignedThemeCss).sort());
-  assert.equal(new Set(Object.keys(ringThemes).map(theme=>textureKey({...config,theme}))).size,12);
+  assert.deepEqual(Object.keys(themes).sort(),[...Object.keys(redesignedThemeCss),'slSmile'].sort());
+  assert.equal(new Set(Object.keys(ringThemes).map(theme=>textureKey({...config,theme}))).size,13);
   for(const theme of ['classic','transparent','fullscreenRandom','toString','__proto__',null]){
     assert.equal(normalizeHeadRing({theme}).theme,'tier');
+  }
+});
+test('private cat treat label never becomes the ring message',()=>{
+  assert.equal(ringThemes.slSmile.name,'SL.浅笑专用');
+  for(const text of ['', '欢迎来到直播间', '自定义内容'.repeat(16)]){
+    const original=normalizeHeadRing({text,font:'SimHei',angle:7});
+    const switched=normalizeHeadRing({...original,...selectTheme(original,'slSmile')});
+    assert.equal(switched.text,text);
+    assert.equal(switched.font,original.font);
+    assert.equal(switched.angle,original.angle);
+    assert.equal(JSON.parse(JSON.stringify(switched)).theme,'slSmile');
   }
 });
 test('per-theme color memory and reset preserve custom colors, text and pin coordinates',()=>{

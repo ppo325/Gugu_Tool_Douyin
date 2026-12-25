@@ -1175,11 +1175,18 @@ ipcMain.handle('head-ring:action',async(event,action,value)=>{
   if(action==='probe')return headRing.probe();
   if(action==='strip'){
     if(!c.enabled||!headRing.link.ready||value?.key!==stripKey(c))return false;
-    if(!(value.png instanceof Uint8Array)||value.png.length<32||value.png.length>1500000||
-      !Number.isInteger(value.copies)||value.copies<1||value.copies>8)throw Error('无效的实时头环纹理');
-    const buf=Buffer.from(value.png.buffer,value.png.byteOffset,value.png.byteLength);
-    if(buf.readUInt32BE()!==0x89504e47||buf.readUInt32BE(16)>8192||buf.readUInt32BE(20)>512)throw Error('实时头环纹理尺寸无效');
-    const asset={live:true,key:value.key,copies:value.copies,png:buf.toString('base64')};
+    const encodeStrip=bytes=>{
+      if(!(bytes instanceof Uint8Array)||bytes.length<32||bytes.length>1500000)throw Error('无效的实时头环纹理');
+      const buf=Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+      if(buf.readUInt32BE()!==0x89504e47||buf.readUInt32BE(16)>8192||buf.readUInt32BE(20)>512)throw Error('实时头环纹理尺寸无效');
+      return buf.toString('base64');
+    };
+    if(!Number.isInteger(value.copies)||value.copies<1||value.copies>8)throw Error('无效的头环重复次数');
+    const asset={live:true,key:value.key,copies:value.copies,png:encodeStrip(value.png)};
+    if(c.theme==='slSmile'){
+      asset.backPng=encodeStrip(value.backPng);
+      if(value.png.length+value.backPng.length>1500000)throw Error('头环纹理过大');
+    }
     await headRing.sync(c,asset);
     return headRing.pair?.asset===asset;
   }

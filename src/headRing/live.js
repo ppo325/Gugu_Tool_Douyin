@@ -79,7 +79,7 @@ export class RingLink {
     const changed=pair.asset!==this.asset;
     this.follow=c.followPitch;this.model=pair.id;this.key=textureKey(c);
     if(!changed&&signature===this.signature)return;
-    if(changed)pose.png=pair.asset.png;
+    if(changed){pose.png=pair.asset.png;pose.backPng=pair.asset.backPng;}
     this.asset=pair.asset;this.signature=signature;this.last='';
     if(changed)this.confirmed=false;
     this.active=true;this.sentAt=Date.now();

@@ -267,3 +267,6 @@ src/overlay/vote-prison-assets/images/gift-heart.png
 src/overlay/vote-prison-assets/images/praise-character.png
 src/overlay/vote-prison-assets/images/rescued-character.png
 src/renderer/studio-wave.svg
+
+src/headRing/catArtwork.js（可选）
+公开源码保留通用鱼和爪印装饰。桌面版猫条插画未作为开源素材提供。可用自有透明 WebP 图替换该文件的 stickerSheet 空字符串，值为不带前缀的 Base64。画布为 440 × 338 像素，左上角 298 × 338 为果汁杯，从 x=298、y=0 起的 141 × 172 为猫头。

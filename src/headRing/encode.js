@@ -1,3 +1,4 @@
+import {loadStickers} from './catTreat.js';
 import {ringGif} from './gif.js';
 import {ringGeometry,pitchAngles,minimumResolution,maximumResolution,decodedBudget} from './config.js';
 import {createPainter} from './draw.js';
@@ -12,6 +13,11 @@ function paletteFor(c){
   const {edge,accent,detail}=ringThemes[c.theme];
   const extras=[edge,accent,detail,'#ffffff'].map(rgb);
   palette.push(...extras,mix(band,extras[0],.25),mix(band,extras[2],.45),mix(band,extras[3],.13),mix(band,[0,0,0],.09));
+  if(c.theme==='slSmile'){
+    // Preserve the ink outlines, cream label, skin tones and lime garnish in GIF mode.
+    palette.push(...['#19182d','#343341','#584b94','#7155bd','#8f83ef','#a4a6f7','#c9c1fb','#dddafa',
+      '#ffe6dc','#c4f2ff','#9ad4ff','#99af3f','#e4aa60','#bb85ed','#2d2664','#fffdf2'].map(rgb));
+  }
   return palette;
 }
 function closest(palette,p,i){
@@ -28,7 +34,7 @@ function encode(c,resolution){
   const box=ringGeometry(c,resolution);
   if(box.pinSize>1||Math.max(box.width,box.height)>2048)return 'offsetLimit';
   const colors=paletteFor(c);
-  const {strip,period,h,width:baseWidth,height:baseHeight,walls,project,copies,frames:budgetFrames}=createPainter({...c,x:0,lift:0},resolution);
+  const {strip,inside,period,h,width:baseWidth,height:baseHeight,walls,project,copies,frames:budgetFrames}=createPainter({...c,x:0,lift:0},resolution);
   // Use actual decoded canvas cost, not a second limit based on uncropped
   // source bounds. Spare playback frames are spent before any detail.
   const angles=pitchAngles(c,copies),count=angles.length;
@@ -40,19 +46,24 @@ function encode(c,resolution){
   const clips=angles.map(a=>a===c.tilt?walls:project(a));
   const left=(box.width-baseWidth)/2+box.dx,top=(box.height-baseHeight)/2-box.dy;
   const origins=[];
-  const pixels=strip.getContext('2d').getImageData(0,0,period,h).data;
-  // Store indexed columns once. Project both walls without reading back a canvas per frame.
-  const source=new Uint8Array(period*h);
-  for(let x=0;x<period;x++)for(let y=0;y<h;y++){
-    const i=(y*period+x)*4;
-    if(pixels[i+3]>=115)source[x*h+y]=closest(colors,pixels,i);
+  // Index each distinct texture once, reusing it for all poses and frames.
+  function indexStrip(canvas){
+    const pixels=canvas.getContext('2d').getImageData(0,0,period,h).data;
+    const source=new Uint8Array(period*h);
+    for(let x=0;x<period;x++)for(let y=0;y<h;y++){
+      const i=(y*period+x)*4;
+      if(pixels[i+3]>=115)source[x*h+y]=closest(colors,pixels,i);
+    }
+    return source;
   }
+  const outside=indexStrip(strip),rear=inside?indexStrip(inside):outside;
   const fps=frames*copies/c.speed;
   // Transparent regions around motifs can move. Only retain unchanged pixels
   // between frames when the entire source strip is opaque.
-  const keep=!source.includes(0);
+
   function wall(far){
-    const gif=ringGif(box,far?colors.map(rgb=>rgb.map(v=>Math.round(v*.66))):colors,fps);
+    const source=far?rear:outside,keep=!source.includes(0);
+    const gif=ringGif(box,far&&!inside?colors.map(rgb=>rgb.map(v=>Math.round(v*.66))):colors,fps);
     for(const clip of clips){
       const {w:stride,rows,offsets,starts,left:x0,first}=clip[far?0:1];
       const indices=new Uint8Array(stride*rows);
@@ -85,8 +96,9 @@ function encode(c,resolution){
   return {front,back,fps,frames:frames*count,copies,origins,trimmed:frames<budgetFrames,width:box.width,height:box.height,resolution};
 }
 
-self.onmessage=({data:c})=>{
+self.onmessage=async({data:c})=>{
   try{
+    if(c.theme==='slSmile')await loadStickers();
     const floor=minimumResolution(c.size);
     const ceiling=maximumResolution(c.size);
     const tiers=[400,368,336,304,280,256,240,224,208,192,168,144,128,112,96,80,64,56,48,40,32,24,18,14,10];
