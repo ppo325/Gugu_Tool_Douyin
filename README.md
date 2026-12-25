@@ -1,45 +1,129 @@
-# 咕咕の百宝箱 · 抖音版
+![咕咕の百宝箱 · 抖音直播互动工具，Windows x64，作者 Oni_Soup](docs/images/cover.png)
 
-Windows x64 直播互动工具箱。当前公开源码版本为 **6.7.8**，自有代码采用 [GPL-3.0-only](LICENSE)。
+<p align="center">
+  <a href="https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest"><strong>下载 Windows 版</strong></a>　·　
+  <a href="#start">快速上手</a>　·　
+  <a href="#features">功能一览</a>　·　
+  <a href="#groups">加入交流群</a>　·　
+  <a href="#support">投喂作者</a>
+</p>
 
-## 下载 Windows 版
+**咕咕の百宝箱** 是 Oni_Soup 为抖音主播制作的 Windows 直播互动工具。观众发来一句弹幕，可以带着专属挂件出现在画面上。送出一份礼物，可以给直播加时、加入排队列表，或绕着你的虚拟形象转一圈。
 
-**[获取最新稳定版](https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest)** · [下载 6.7.7 单文件 EXE](https://github.com/ppo325/Gugu_Tool_Douyin/releases/download/v6.7.7/gugu-danmaku-toolbox-6.7.7.exe)
+把弹幕放在人物前面，把成就通知放在人物后面。拖动模块就能调整前后景和叠放顺序，横屏、竖屏各存一套布局。
 
-首次使用或从 6.7.5 及更早版本升级，请下载发行页中的 `.exe` 文件。更新清单 `.json` 由客户端自动读取，无需手动下载。安装了 VTS 实时头环插件的用户可以保留现有插件。
+<a id="start"></a>
+## 第一次使用
 
-从 6.7.6 起，点击控制台左上角的版本号即可检查更新。新版下载到系统下载目录中的 `GuguToolbox` 文件夹。请在断开直播间后确认切换。
+1. **下载软件**　打开 [最新稳定版](https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest)，在 Assets 中下载 `.exe`。旁边的 `.json` 供自动更新使用。
+2. **连接直播间**　在「直播工作台」登录抖音，填入直播间链接或房间号，点击「开始连接」。
+3. **试一条弹幕**　开启「弹幕姬」，选择主题。点击顶部「功能测试」，检查文字大小、位置和动画。
+4. **把画面放进直播**　在工作台选择展示窗口、浏览器源、Spout 或 NDI。使用双层浏览器源时，在直播软件里从上到下依次放置前景、人物和后景。
 
-## 功能与目录
+![直播工作台，可分别设置前景与后景输出、复制浏览器源地址、切换配置方案](docs/images/studio.png)
+
+<a id="features"></a>
+## 直播间可以怎么玩
+
+### 给常来的观众配一套专属弹幕
+
+选择要显示的弹幕、礼物、进房、点赞和关注消息。可以隐藏昵称或限制字数，按灯牌等级设置外圈，也能为指定观众搭配天使、恶魔、牛仔外框和动态挂件。
+
+| 弹幕主题与显示设置 | 圣诞主题效果 |
+| :---: | :---: |
+| [![弹幕姬主题选择界面](docs/images/danmaku.png)](docs/images/danmaku.png) | [![透明弹幕叠加飘雪、冬青和糖果杖](docs/images/snow.png)](docs/images/snow.png) |
+| 每个主题分别保存外观 | 沿用全屏随机布局，默认透明底 |
+
+### 把礼物变成直播玩法
+
+| 模块 | 在直播间里做什么 |
+| --- | --- |
+| **礼物菜单** | 同一份礼物可以累计次数、增加倒计时，或只播放动画。还能指定礼物清零、翻倍或减半。 |
+| **加班机** | 按礼物和点赞增减直播时间，支持随机加减、随机倍率。倒计时可以从菜单里分离出来单独摆放。 |
+| **礼物排队** | 按指定礼物的累计价值排名，同一位观众合并显示。礼物飞入后，队列跟着更新。 |
+| **投票监禁** | 让观众通过投票和礼物参与关押、解救，配合铁门音效和礼物动画。 |
+| **礼物媒体** | 按规则触发图片、视频或音频。可设置专属用户进场媒体和冷却时间。 |
+| **成就系统** | 用首条弹幕、累计点赞或送礼数量触发成就通知，显示达成者昵称。 |
+| **点赞榜** | 展示观众点赞排名，可单独清空某位观众的记录。 |
+
+<details>
+<summary>查看礼物菜单的计数、倒计时和测试按钮</summary>
+
+![礼物菜单规则编辑界面](docs/images/menu.png)
+
+</details>
+
+### 让虚拟形象参与互动
+
+**信息头环**可以写上欢迎语、直播主题或当天目标。连接 VTube Studio 后点选锚点，调整环带尺寸、旋转速度和俯仰角度。可用兼容挂件，也可按[实时头环插件说明](native-head-ring/README.md)配置连续俯仰跟随。
+
+![信息头环控制台和锚点设置](docs/images/halo.png)
+
+**礼物砸头与环绕**支持从左侧或右侧飞入、砸头后环绕、环绕后砸头。还可以调整轨道、转速、倾角和礼物替换规则。
+
+<details>
+<summary>展开查看六款头环的样式预览</summary>
+
+![基础、圣诞、咕咕、冰晶玻璃、樱桃苏打和赛博霓虹六款头环预览](docs/images/themes.png)
+
+</details>
+
+### 控制声音和切换场景
+
+- **播报系统和按键音效**　按消息类型配置语音播报，为常用音效绑定快捷键。
+- **两套配置**　保存横屏和竖屏布局，切换时保持直播间连接。需要换电脑时可以导出配置，媒体文件请另行备份。
+
+<a id="groups"></a>
+## QQ 交流群
+
+想看其他主播的搭配、提功能建议或反馈问题，欢迎加入 **三群 766873009**。反馈问题时请附上软件版本、复现步骤和截图，记得遮住账号和登录信息。
+
+| 交流群 | QQ 群号 | 当前状态 |
+| --- | --- | --- |
+| 一群 | 1018496577 | 已满 |
+| 二群 | 1109943735 | 已满 |
+| **三群** | **766873009** | **可加入** |
+
+## 版本与源码
+
+当前公开源码为 **6.7.9**，上图取自该版本。Windows 正式版以 [Releases](https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest) 为准，部分截图中的新主题会随下一次正式发布提供。
+
+从 6.7.6 起，点击控制台左上角的版本号即可检查更新。客户端也会在启动时和每 6 小时检查一次。新版下载到系统下载目录下的 `GuguToolbox` 文件夹，校验通过后，断开直播间并确认即可切换，旧版会保留。
+
+<details>
+<summary>开发、测试与开源许可</summary>
+
+软件作者为 **Oni_Soup**。自有代码按 [GPL-3.0-only](LICENSE) 开放。第三方组件和素材保留各自的许可，详见 [NOTICE](NOTICE)。
 
 | 模块 | 源码位置 |
 | --- | --- |
-| 控制台、前景与后景输出 | src/renderer、src/modules/outputStage |
-| 弹幕与互动 | src/modules/danmaku、src/giftMenu、src/giftQueue、src/overtime |
-| 头环、礼物砸头与环绕 | src/headRing、native-head-ring、src/vtsInteraction、src/vtsOrbit |
-| 签名更新 | src/updates、scripts/signRelease.mjs |
+| 控制台、前后景输出 | [renderer](src/renderer)、[outputStage](src/modules/outputStage) |
+| 弹幕、菜单、排队、加班 | [danmaku](src/modules/danmaku)、[giftMenu](src/giftMenu)、[giftQueue](src/giftQueue)、[overtime](src/overtime) |
+| 头环、砸头与环绕 | [headRing](src/headRing)、[native-head-ring](native-head-ring)、[vtsInteraction](src/vtsInteraction)、[vtsOrbit](src/vtsOrbit) |
+| 签名更新 | [updates](src/updates)、[signRelease.mjs](scripts/signRelease.mjs) |
 
-## 本地测试
+使用 Node.js 24 和 npm 11，在项目根目录运行独立测试。
 
-使用 Node.js 24 和 npm 11，在项目根目录执行
-
-~~~sh
+```sh
 npm ci --omit=dev --ignore-scripts
 npm test
-~~~
+```
 
-## 构建范围
+公开版使用空白配置，未附带个人预设、登录信息、后台服务或签名私钥。部分素材、字体、音频、采集依赖与运行库需要自行准备。完整构建请先阅读[外部文件清单](EXTERNAL-FILES.txt)和[构建与发布说明](BUILD.txt)。在线服务地址为 `service.invalid`，需配置自己的服务。语音朗读需提供有权使用的服务配置或替换适配器。独立发行请使用自己的更新渠道。
 
-仓库提供可公开的客户端代码和独立测试。桌面版的部分素材、字体、图标、音频、平台采集依赖和运行库未附带，完整构建前请按 [外部文件清单](EXTERNAL-FILES.txt) 准备合法授权的文件或替换实现。详见 [构建与发布说明](BUILD.txt) 和 [第三方声明](NOTICE)。
+</details>
 
-公开版使用空白配置。后台服务、个人预设、登录信息与签名私钥均未收录。在线服务地址为 service.invalid，需配置自己的服务。语音朗读需自行提供有权使用的服务配置或替换适配器。
+<a id="support"></a>
+## 请咕咕喝杯奶茶
 
-## 更新机制
+如果百宝箱让你少调了一次场景，或给直播间带来了一次好玩的互动，欢迎给 **Oni_Soup** 投喂一杯奶茶。你的支持会帮助我继续适配抖音更新、修复问题、制作新的互动效果。
 
-官方客户端启动时及每 6 小时检查本仓库稳定版 Releases。只有签名清单及文件校验通过、直播间断开且用户确认后才会切换，保留旧版本。提交代码不会触发客户端更新。独立发行请使用自己的更新渠道。
+投喂完全自愿。也欢迎点亮右上角的 **Star**，把百宝箱分享给需要它的主播。
 
-## 本次变动
-
-- 弹幕姬新增「圣诞主题」，沿用全屏随机布局与外圈。默认背景透明，卡片顶部积雪，文字后方飘雪，四角带动态装饰。
-- 信息头环新增「圣诞主题」，松绿色环带搭配红金滚边、星顶雪松和挂球。
-- 改善窄窗口中火箭挂件与长弹幕的排版，修复增加内置主题后列表末项被隐藏的问题。
+<table align="center">
+  <tr><th>微信支付</th><th>支付宝</th></tr>
+  <tr>
+    <td><img src="docs/images/wechat.png" width="220" alt="微信投喂二维码"></td>
+    <td><img src="docs/images/alipay.png" width="220" alt="支付宝投喂二维码"></td>
+  </tr>
+</table>

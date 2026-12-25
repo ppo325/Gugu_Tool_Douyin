@@ -11681,8 +11681,8 @@ function l0() {
 }
 const lr = "2.1.2",
   bl = "咕咕的弹幕姬",
-  o0 = "Power by : Oni_Soup",
-  u0 = "GPL-3.0",
+  o0 = "作者 Oni_Soup",
+  u0 = "QQ群 766873009",
   c0 = [
     ["float", "上浮"],
     ["bounce", "弹跳"],

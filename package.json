@@ -1,7 +1,7 @@
 {
   "name": "gugu-danmaku-toolbox",
-  "productName": "咕咕の百宝箱 6.7.8",
-  "version": "6.7.8",
+  "productName": "咕咕の百宝箱 6.7.9",
+  "version": "6.7.9",
   "description": "咕咕の百宝箱直播工具箱，包含弹幕姬、砸砸乐、投票监禁、加班机、播报系统、按键音效、礼物媒体、礼物菜单和点赞榜模块。",
   "author": "Oni_Soup",
   "private": true,
@@ -11,7 +11,7 @@
     "start": "electron .",
     "package:single": "electron-builder --win --dir && node scripts/packageStartupLauncher.mjs && node scripts/verifyCurrentPackage.mjs",
     "release:sign": "node scripts/signRelease.mjs",
-    "test": "node --test tests/christmas.test.js tests/headRing.test.js tests/release.test.js tests/updateController.test.js tests/vtsOrbitRuntime.test.js tests/vtsInteractionRuntime576.test.js tests/dycastRichEmoji.test.js",
+    "test": "node --test tests/toolboxBranding.test.js tests/christmas.test.js tests/headRing.test.js tests/release.test.js tests/updateController.test.js tests/vtsOrbitRuntime.test.js tests/vtsInteractionRuntime576.test.js tests/dycastRichEmoji.test.js",
     "build:audio": "node scripts/buildNativeAudioHost.js",
     "build:video": "node scripts/buildNativeVideoOutput.mjs"
   },
@@ -32,9 +32,9 @@
   },
   "build": {
     "appId": "com.oni.gugu.toolbox",
-    "productName": "咕咕の百宝箱 6.7.8",
+    "productName": "咕咕の百宝箱 6.7.9",
     "directories": {
-      "output": "out-single-build-678"
+      "output": "out-single-build-679"
     },
     "electronDist": "node_modules/electron/dist",
     "afterPack": "scripts/prepareOutputHostsForPackage.mjs",
@@ -193,7 +193,7 @@
       "requestedExecutionLevel": "requireAdministrator"
     },
     "portable": {
-      "artifactName": "咕咕の百宝箱 6.7.8.exe",
+      "artifactName": "咕咕の百宝箱 6.7.9.exe",
       "requestExecutionLevel": "admin"
     },
     "beforePack": "scripts/prepareReleaseCode.mjs"

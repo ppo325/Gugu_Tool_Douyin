@@ -1,7 +1,7 @@
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {createReadStream,createWriteStream,realpathSync} from 'node:fs';
-import {mkdir,readFile,writeFile,readdir,stat,open,rename} from 'node:fs/promises';
+import {mkdir,readFile,writeFile,readdir,stat,open,rename,unlink} from 'node:fs/promises';
 import {pipeline} from 'node:stream/promises';
 import {createHash} from 'node:crypto';
 import {resolve,join} from 'node:path';
@@ -17,7 +17,13 @@ export async function compileLauncher(destination,{administrator=true}={}){
   args.push('/win32manifest:'+resolve(manifest));
  }
  args.push(resolve('native-launcher/Launcher.cs'));
- await execute(compiler,args,{windowsHide:true,maxBuffer:2e6});
+ const {author,productName,version}=JSON.parse(await readFile('package.json','utf8'));
+ const metadata=resolve(destination)+'.metadata.cs';
+ const fields={Company:author,Title:productName,Product:productName,Copyright:'Copyright © '+new Date().getFullYear()+' '+author,FileVersion:version,InformationalVersion:version};
+ const source=Object.entries(fields).map(([key,value])=>'[assembly: System.Reflection.Assembly'+key+'('+JSON.stringify(value)+')]').join('\n');
+ await writeFile(metadata,'\ufeff'+source,{flag:'wx'});
+ try{await execute(compiler,[...args,metadata],{windowsHide:true,maxBuffer:2e6});}
+ finally{await unlink(metadata);}
 }
 export async function appendPayload(stub,payload,destination){
  const temporary=destination+'.building';
