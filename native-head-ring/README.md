@@ -1,6 +1,6 @@
 # 百宝箱实时头环插件
 
-适用于抖音版百宝箱 6.7.7 与 Windows 版 VTube Studio。插件文件为 GuguHeadRing.dll。
+适用于抖音版百宝箱 6.7.8 与 Windows 版 VTube Studio。插件文件为 GuguHeadRing.dll。
 
 ## 在其他电脑上使用
 

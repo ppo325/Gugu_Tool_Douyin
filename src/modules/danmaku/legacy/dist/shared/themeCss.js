@@ -6,6 +6,7 @@ export const skinLabels = {
     sakura: "\u6a31\u6843\u82cf\u6253",
     cyber: "\u8d5b\u535a\u9713\u8679",
     fullscreenRandom: "\u5168\u5c4f\u968f\u673a",
+    christmas: "圣诞主题",
     transparent: "透明模版",...newSkinNames
 };
 export const themeCssDefaults = {

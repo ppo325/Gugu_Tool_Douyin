@@ -24,10 +24,11 @@ export function updateThemeVisual(visual, patch = {}, defaults = {}) {
   const selected = patch.cardSkin ?? active;
   const base = appearance(defaults);
   const profiles = Object.fromEntries(Object.entries(visual.themeVisualSettings ?? {})
-    .map(([skin, profile]) => [skin, { ...base, ...appearance(profile) }]));
+    .map(([skin, profile]) => [skin, skin === "christmas" ? appearance(profile) : { ...base, ...appearance(profile) }]));
   // Current values are authoritative for older files whose active profile was stale.
   profiles[active] = { ...base, ...profiles[active], ...appearance(visual) };
-  const target = { ...base, ...profiles[selected], ...appearance(patch) };
+  const initial = selected === "christmas" ? { ...profiles.fullscreenRandom, opacity: 0 } : {};
+  const target = { ...base, ...initial, ...profiles[selected], ...appearance(patch) };
   profiles[selected] = target;
   return {
     ...visual,

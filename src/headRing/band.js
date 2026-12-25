@@ -1,13 +1,13 @@
-import {ringThemes} from './themes.js';
+import {ringThemes,bandRatio} from './themes.js';
 
 // One repeating strip is used by the picker, live preview and both VTS layers.
 // All motif dimensions below are in percentages of the band height.
 export function paintBand(b,c,width,h){
-  const fox=c.theme==='whiteFox';
-  if(fox)h/=1.8;
+  const total=h;
+  h/=bandRatio(c.theme);
   const {edge,accent,detail}=ringThemes[c.theme],w=width*100/h;
   const white='#ffffff';
-  b.save();if(fox)b.translate(0,h*.4);b.scale(h/100,h/100);
+  b.save();b.translate(0,(total-h)/2);b.scale(h/100,h/100);
   function rect(color,x,y,rw,rh){b.fillStyle=color;b.fillRect(x,y,rw,rh);}
   function circle(color,x,y,r){b.fillStyle=color;b.beginPath();b.arc(x,y,r,0,Math.PI*2);b.fill();}
   function shape(color,path){b.fillStyle=color;b.fill(new Path2D(path));}
@@ -32,6 +32,37 @@ export function paintBand(b,c,width,h){
       rect(accent,6,18,6,64);
       for(let j=0;j<3;j++)rect([edge,accent,detail][j],27+16*j,61-13*j,11,14+13*j);
       break;
+
+    case 'christmas':{
+      // Velvet ribbon, fine gold trim and hanging ornaments. The transparent
+      // margins keep the tree topper and baubles outside the lettering.
+      rails(edge,8);rails(accent,2.4,7);
+      repeat(30,x=>{
+        for(const y of [4,96])rect(accent,x-4,y-1,8,2);
+      });
+      const count=Math.max(1,Math.round((w-100)/102));
+      for(let n=0;n<count;n++){
+        const x=100+(w-100)*(n+.5)/count;
+        rect(accent,x-1,99,2,7);
+        circle(accent,x,111,7);circle(n%2?detail:edge,x,111,5.7);circle(white,x-2,109,1.8);
+        star(accent,x,4,5);
+      }
+      rect(accent,44,68,10,21);
+      for(const [y,r] of [[29,38],[10,30],[-7,22]]){
+        b.save();b.translate(49,y);b.scale(r/36,1);
+        shape('#072f2b','M0 -3L39 45Q0 56 -39 45Z');
+        shape(detail,'M0 -1L36 43Q0 52 -36 43Z');
+        shape('#11815b','M0 1L36 43Q16 48 0 47Z');
+        shape(white,'M-36 42Q-11 45 0 38Q15 44 36 42L36 45Q14 50 0 45Q-17 51 -36 45Z');
+        b.restore();
+      }
+      for(const [x,y] of [[36,58],[65,62],[51,45],[43,30],[58,25]]){
+        circle(accent,x,y,4.8);circle(edge,x,y,3.6);circle(white,x-1,y-1,1.1);
+      }
+      shape(accent,'M49 -23L54 -12L66 -11L57 -3L59 9L49 3L39 9L41 -3L32 -11L44 -12Z');
+      star(white,49,-7,6);star(accent,16,24,7);star(white,84,41,6);
+      break;
+    }
     case 'whiteFox':
       // Draw the ear tips outside the band on transparent pixels.
       rails(edge,5);rails(white,2,5);

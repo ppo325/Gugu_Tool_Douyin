@@ -1,6 +1,6 @@
 import {findSpecialUser} from './specialUsers.js';
 import {normalizeDualFormState} from './dualFormBorder.js';
-import {messageThemeEffects} from './themeEffects.js';
+import {messageThemeEffects,isRandomSkin} from './themeEffects.js';
 import {normalizeCowboyBorder} from './cowboyBorder.js';
 export const displayExitDuration = 560;
 
@@ -16,7 +16,7 @@ export function displayMessageTiming(config, message, at) {
 }
 
 export function displayExpiration(visual, at) {
-  const random = visual.cardSkin === "fullscreenRandom";
+  const random = isRandomSkin(visual.cardSkin);
   if (!random && !visual.displayDurationEnabled) return undefined;
   const seconds = visual.displayDurationEnabled
     ? visual.displayDurationSeconds

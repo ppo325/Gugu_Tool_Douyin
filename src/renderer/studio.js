@@ -95,7 +95,7 @@ export function createStudio({selectModule,ensureDanmakuEmbed,syncDanmakuFrameHe
         ['随机弹幕外圈分级','.fullscreenRandomBadgePanel .rangeToolbar','心跳 乱码 双色渐变 双色轮换 双色换边 添加删除'],
         ['花花挂件设置','.flowerPanel .effectColorRow','旋转 速度 花瓣 颜色'],
         ['天使／恶魔双形态边框','.dualFormBorderPanel .effectColorRow','颜色 外圈 配色'],
-        ['主题样式','.simpleSkinGrid','基础 咕咕 冰晶 樱桃 赛博 竹影 琥珀 月相 朱印 深海 银盐']
+        ['主题样式','.simpleSkinGrid','基础 咕咕 冰晶 樱桃 赛博 全屏随机 圣诞 透明 竹影 琥珀 月相 朱印 深海 银盐']
       ],
       'gift-menu':[['按规则累计数量','[data-menu-rule] .menuCountSwitch','计数 仅动画'],['惩罚倒计时','[data-menu-timer-enabled]','送礼加时 每个礼物增加 秒'],['整体操作','.menuKinds','清空 翻倍 减半 乘 除']],
       overtime:[['显示礼物名','[data-overtime-new="showGiftName"]','自定义礼物名称 直播显示名']]

@@ -7,7 +7,7 @@ export const legacyEmbedCss = `
   .connectionPanel,
   .extraInfoState,
   .bottomInfoDock,
-  .simpleSkinGrid > button:nth-child(n + 14),
+  .simpleSkinGrid > button:not([data-skin]),
   .cssBox {
     display: none !important;
   }

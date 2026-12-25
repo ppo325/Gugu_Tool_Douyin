@@ -1,0 +1,64 @@
+.fullscreenRandomLayer .fullscreenRandomCard.christmasCard{
+  overflow:visible;
+  min-width:min(5.8em,var(--fullscreen-random-fit-width));
+  padding-top:max(.84em,12px);
+}
+.fullscreenRandomCard.christmasCard > :is(.xmasTrim,.xmasSnow){
+  position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+}
+.fullscreenRandomCard.christmasCard > .xmasSnow{overflow:hidden;z-index:0}
+.christmasCard :is(.fullscreenRandomHeader,.fullscreenRandomMessage,.fullscreenRandomGiftLine){position:relative;z-index:1}
+.christmasCard .xmasSnow::before,.christmasCard .xmasSnow::after{
+  content:"";position:absolute;inset:-84px -30px 0;
+  background:
+    radial-gradient(circle at 5px 8px,#fff 1px,transparent 1.6px),
+    radial-gradient(circle at 37px 53px,#daefff 1.5px,transparent 2px),
+    radial-gradient(circle at 58px 25px,#fff 1.1px,transparent 1.8px),
+    radial-gradient(circle at 94px 69px,#e3f7ff 1px,transparent 1.6px);
+  background-size:108px 84px;opacity:.8;
+  animation:guguFlurry 3.9s linear var(--festive-delay) infinite;
+}
+.christmasCard .xmasSnow::after{
+  inset:-84px -52px 0 -8px;animation-duration:6.3s;animation-delay:calc(-3.6s + var(--festive-delay));
+  opacity:.43;background-size:79px 42px;
+}
+@keyframes guguFlurry{0%{transform:translate(0,0)}50%{transform:translate(7px,42px)}100%{transform:translate(0,84px)}}
+.fullscreenRandomCard.christmasCard > .xmasTrim{z-index:2}
+.xmasTrim::before{
+  content:""; position:absolute;left:-1px;right:-1px;top:calc(-.33 * var(--festive-size));
+  height:calc(.6 * var(--festive-size));border-radius:50% 50% 6px 6px / 9px 9px 4px 4px;
+  background:url("./christmas-snow.svg") left center / auto 100% repeat-x;
+}
+.xmasTrim > span{
+  position:absolute;width:var(--festive-size);height:var(--festive-size);
+  background:url("./christmas-trim.svg") 0 0/400% 100% no-repeat;
+  filter:drop-shadow(0 1px 1px #08172566);
+}
+.xmasTrim .xmasHolly{
+  left:-.46em;top:-.63em;font-size:var(--festive-size);
+  animation:guguSprig 3.2s ease-in-out var(--festive-delay) infinite alternate;
+}
+.xmasTrim .xmasBauble{
+  font-size:var(--festive-size);top:-.11em;right:-.47em;
+  background-position:33.333% 0;transform-origin:50% 0;
+  animation:guguBauble 2.7s ease-in-out var(--festive-delay) infinite alternate;
+}
+.xmasTrim .xmasCane{
+  font-size:var(--festive-size);bottom:-.4em;left:-.49em;
+  background-position:66.667% 0;
+  animation:guguCane 2.3s ease-in-out var(--festive-delay) infinite alternate;
+}
+.xmasTrim .xmasStar{
+  font-size:var(--festive-size);bottom:-.34em;right:-.41em;
+  background-position:100% 0;
+  animation:guguTwinkle 1.4s ease-in-out var(--festive-delay) infinite alternate;
+}
+.christmasCard:is(.hasExclusiveCrown,.hasCowboyVisual,.hasDualFormVisual) .xmasHolly{left:27%;top:-.65em;scale:.7}
+.christmasCard:is(.hasCowboyVisual,.hasDualFormVisual) .xmasStar{right:18%;scale:.66}
+@keyframes guguSprig{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}
+@keyframes guguBauble{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes guguCane{from{transform:translateY(-2px) rotate(-9deg) scale(.89)}to{transform:translateY(1px) rotate(5deg) scale(.89)}}
+@keyframes guguTwinkle{from{opacity:.6;transform:rotate(-7deg) scale(.58)}to{opacity:1;transform:rotate(10deg) scale(.87)}}
+@media(prefers-reduced-motion:reduce){
+  .christmasCard .xmasSnow::before,.christmasCard .xmasSnow::after,.christmasCard .xmasTrim > span{animation:none}
+}

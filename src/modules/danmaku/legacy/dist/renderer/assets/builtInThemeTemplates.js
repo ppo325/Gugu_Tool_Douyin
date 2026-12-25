@@ -54,6 +54,7 @@ ${c} .giftInlineCount{padding-inline:3px}
 `];
 }
 export const redesignedThemeCss = {
+ christmas:":root { --fullscreen-random-bg-alpha: .78; --fullscreen-random-border-rgb: 226, 218, 207; --fullscreen-random-border-alpha: .18; }",
  ...Object.fromEntries(Object.entries(styles).map(card)),
  whiteFox:`:root{--gugu-card-bg-rgb:255,247,231;--gugu-card-border:#76463c;--gugu-card-border-width:3px;--gugu-card-text:#422935;--gugu-card-gap:10px;--gugu-card-padding:16px 22px;--gugu-card-side-width:calc(var(--avatar-size,70px) + 8px)}
 .guguFrameShape{fill:rgba(var(--gugu-card-bg-rgb),var(--card-opacity));stroke:var(--gugu-card-border)}

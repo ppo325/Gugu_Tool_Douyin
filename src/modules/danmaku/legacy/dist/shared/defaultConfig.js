@@ -69,7 +69,7 @@ export const defaultConfig = {
         showIdentityBadges: true,
         cardSkin: "tier",
         themeTextStyles: createDefaultThemeTextStyles(),
-        themeVisualSettings: createDefaultThemeVisualSettings(),
+        themeVisualSettings: { ...createDefaultThemeVisualSettings(), christmas: { opacity: 0 } },
         themeCss: themeCssDefaults,
         customThemes: []
     },

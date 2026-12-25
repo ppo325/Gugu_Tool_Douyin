@@ -150,7 +150,7 @@ test('the deepest projection and extreme offsets fit without clipping or shrinki
 test('each designed danmaku card has a ring with its own texture, excluding transparent and random',()=>{
   const themes=ringThemes;assert.ok(!Object.hasOwn(themes,'classic'));
   assert.deepEqual(Object.keys(themes).sort(),Object.keys(redesignedThemeCss).sort());
-  assert.equal(new Set(Object.keys(ringThemes).map(theme=>textureKey({...config,theme}))).size,11);
+  assert.equal(new Set(Object.keys(ringThemes).map(theme=>textureKey({...config,theme}))).size,12);
   for(const theme of ['classic','transparent','fullscreenRandom','toString','__proto__',null]){
     assert.equal(normalizeHeadRing({theme}).theme,'tier');
   }

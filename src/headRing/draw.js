@@ -1,4 +1,4 @@
-import {stripHeight} from './themes.js';
+import {stripHeight,bandRatio} from './themes.js';
 import {paintBand} from './band.js';
 import {cycleBudget,ringGeometry,diameter,ringCenter,pitchExtent,projectedDepth} from './config.js';
 // Fit the current pose in reference-head coordinates. Reserve the full pitch
@@ -22,7 +22,7 @@ export function previewGeometry(c,angle,size,magnification=1){
 // The mesh uses one high-density strip. Its lettering stays independent of
 // playback speed, camera angle and distance from the pin.
 export function paintStrip(c,radius=214,h=stripHeight(c),density=3) {
-  const bandHeight=c.theme==='whiteFox'?h/1.8:h;
+  const bandHeight=h/bandRatio(c.theme);
   const strip=new OffscreenCanvas(Math.round(2*Math.PI*radius),h);
   const b=strip.getContext('2d');
   const font='bold '+bandHeight*c.textSize/100+'px "'+c.font+'", sans-serif';

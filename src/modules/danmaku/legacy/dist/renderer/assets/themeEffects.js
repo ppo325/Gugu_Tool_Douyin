@@ -3,8 +3,10 @@ import {findSpecialUser} from './specialUsers.js';
 import {normalizeDualFormState} from './dualFormBorder.js';
 const record=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{};
 const keys=['ornamentsEnabled','rocketEnabled','moonEnabled','crownEnabled','moonBoatEnabled','flowerEnabled','tierEffectsEnabled','borderEffectsEnabled','dualFormEnabled','cowboyEnabled'];
+export const isRandomSkin=skin=>skin==="fullscreenRandom"||skin==="christmas";
 export function themeEffectSettings(visual={},skin=visual.cardSkin??'tier'){
- const value=record(record(visual.themeEffects)[skin]),full=skin==='fullscreenRandom';
+ const effects=record(visual.themeEffects),full=isRandomSkin(skin);
+ const value=skin==='christmas'?{...record(effects.fullscreenRandom),...record(effects.christmas)}:record(effects[skin]);
  return Object.fromEntries(keys.map(key=>[key,
   // Older profiles wrote a default false even when the theme's rim was enabled.
   key==='dualFormEnabled' && !full && value.borderEffectsEnabled && !value.dualFormManual ? true :

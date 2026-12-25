@@ -1,6 +1,7 @@
 const style=(name,band,ink,edge,accent,detail)=>({name,band,ink,edge,accent,detail});
 export const ringThemes={
   tier:style('基础主题','#18253b','#f2f7ff','#5177aa','#77bfff','#b0ddff'),
+  christmas:style('圣诞主题','#063e36','#fff6d8','#c8293a','#ffce63','#33ae78'),
   whiteFox:style('咕咕主题','#fafafa','#15151b','#101015','#393940','#c6c6cc'),
   frostGlass:style('冰晶玻璃','#d4efff','#154870','#64b9ea','#ffffff','#96d8ff'),
   sakura:style('樱桃苏打','#ffdae2','#9d2346','#ff8ba6','#ed365c','#388457'),
@@ -21,4 +22,5 @@ export function selectTheme(config,theme,reset=false){
   return {theme,themeColors:colors,...selected};
 }
 
-export const stripHeight=c=>c.theme==='whiteFox'?Math.round(24+c.thickness*.75):c.thickness;
+export const bandRatio=theme=>theme==='whiteFox'?1.8:theme==='christmas'?1.48:1;
+export const stripHeight=c=>bandRatio(c.theme)>1?Math.round(24+c.thickness*.75):c.thickness;

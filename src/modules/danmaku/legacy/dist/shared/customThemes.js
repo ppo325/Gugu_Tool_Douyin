@@ -1,6 +1,6 @@
 export { createDefaultFullscreenRandomBadgeEffects, normalizeFullscreenRandomBadgeEffects, validateFullscreenRandomBadgeEffects, resolveFullscreenRandomBadgeRange } from "../renderer/assets/badgeRangeEffects.js";
 import {newSkinNames} from "../renderer/assets/builtInThemeTemplates.js";
-export const builtInSkins = ["tier","whiteFox","frostGlass","sakura","cyber","fullscreenRandom","transparent",...Object.keys(newSkinNames)];
+export const builtInSkins = ["tier","whiteFox","frostGlass","sakura","cyber","fullscreenRandom","christmas","transparent",...Object.keys(newSkinNames)];
 export const maxCustomThemes = 5;
 export const themeVariantLabels = {
     chat: "普通弹幕",
@@ -112,7 +112,7 @@ export function createDefaultThemeVisualSettings() {
         consumeBadgeSize: 32,
         memberEmojiScale: 400
     };
-    return Object.fromEntries(builtInSkins.map((skin) => [skin, { ...defaults }]));
+    return Object.fromEntries(builtInSkins.map((skin) => [skin, { ...defaults, opacity: skin === "christmas" ? 0 : defaults.opacity }]));
 }
 const legacyDefaultElements = {
     avatar: { mode: "grid", column: 1, span: 2, row: 1, x: 0, y: 0, z: 3, hidden: false },

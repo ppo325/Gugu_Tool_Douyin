@@ -20,7 +20,7 @@ import { placeRandomCard } from "./fullscreenRandomLayout.js";
 import { normalizeExclusiveRocket, exclusiveRocketStyle, ornamentOffsetLimit } from "./exclusiveRocket.js";
 import { normalizeExclusiveMoon, exclusiveMoonStyle } from "./exclusiveMoon.js";
 import { roundedTextOutline } from "./textOutline.js";
-import {themeEffectSettings,updateThemeEffects,messageThemeEffects} from "./themeEffects.js";
+import {isRandomSkin,themeEffectSettings,updateThemeEffects,messageThemeEffects} from "./themeEffects.js";
 import { createDefaultFullscreenRandomBadgeEffects as createFullscreenRandomBadgeEffects, fullscreenRandomBadgeRangeKeys, obfuscatedBorderFields, normalizeFullscreenRandomBadgeEffects, validateFullscreenRandomBadgeEffects, resolveFullscreenRandomBadgeRange } from "./badgeRangeEffects.js";
 import { HeartbeatEffect } from "./heartbeatEffect.js";
 import { ObfuscatedBorderEffect, obfuscatedBorderOutset } from "./obfuscatedBorderEffect.js";
@@ -8708,6 +8708,7 @@ const tp = "https://service.invalid",
     sakura: "樱桃苏打",
     cyber: "赛博霓虹",
     fullscreenRandom: "全屏随机",
+    christmas: "圣诞主题",
     transparent: "透明模版",...newSkinNames,
   },
   mi = {
@@ -8793,7 +8794,7 @@ const tp = "https://service.invalid",
     badgeSize: 12, labelTextPercent: 100, avatarSize: 70, consumeBadgeSize: 32, memberEmojiScale: 400,
     nicknameMode: "full", nicknameLimit: 3, giftActionText: "赠送", fullscreenRandomShowAvatar: !1, fullscreenRandomShowConsumeBadge: !1,
   },
-  themeVisualSettings = Object.fromEntries(ip.map((l) => [l, { ...themeVisualDefaults }]));
+  themeVisualSettings = Object.fromEntries(ip.map((l) => [l, l==="christmas" ? { opacity:0 } : { ...themeVisualDefaults }]));
 const ap = "localhost",
   mt = {
     roomId: "",
@@ -9797,8 +9798,8 @@ function kl({ message: l, config: c }) {
           style: { backgroundColor: u.accentColor, color: u.textColor },
           children: [u.name, " Lv.", l.fanBadgeLevel],
         }),
-      l.guard && i.jsx("span", { className: "badge badgeGold customIdentityBadge", style:identityBadgeStyle(c.visual.identityBadges,"guard",c.visual.cardSkin==="fullscreenRandom"?c.visual.fullscreenRandomSize/18:1), children: normalizeIdentityBadges(c.visual.identityBadges).guard.text }),
-      l.member && i.jsx("span", { className: "badge badgeIce customIdentityBadge", style:identityBadgeStyle(c.visual.identityBadges,"member",c.visual.cardSkin==="fullscreenRandom"?c.visual.fullscreenRandomSize/18:1), children: normalizeIdentityBadges(c.visual.identityBadges).member.text }),
+      l.guard && i.jsx("span", { className: "badge badgeGold customIdentityBadge", style:identityBadgeStyle(c.visual.identityBadges,"guard",isRandomSkin(c.visual.cardSkin)?c.visual.fullscreenRandomSize/18:1), children: normalizeIdentityBadges(c.visual.identityBadges).guard.text }),
+      l.member && i.jsx("span", { className: "badge badgeIce customIdentityBadge", style:identityBadgeStyle(c.visual.identityBadges,"member",isRandomSkin(c.visual.cardSkin)?c.visual.fullscreenRandomSize/18:1), children: normalizeIdentityBadges(c.visual.identityBadges).member.text }),
       j &&
         i.jsx("span", {
           className: j.gradientEnabled ? "badge specialUserGradient" : "badge",
@@ -10964,7 +10965,7 @@ function useCardEffects(config,message,{exiting=false,createdAt,removeAt,onLayou
  const crownSettings=normalizeExclusiveCrown(config.visual.exclusiveCrown),moonBoatSettings=normalizeExclusiveMoonBoat(config.visual.exclusiveMoonBoat);
  const dualFormSettings=normalizeDualFormBorder(personalDualColors(effective.user,config.visual.dualFormBorder));
  const cowboySettings=normalizeCowboyBorder(config.visual.cowboyBorder);
- const full=config.visual.cardSkin==='fullscreenRandom',custom=!!wl(config),tier=$c(message,config);
+ const full=isRandomSkin(config.visual.cardSkin),custom=!!wl(config),tier=$c(message,config);
  const tierGlow=active&&settings.tierEffectsEnabled&&!decorated&&tier?.glow&&(full||custom);
  const flowerEnabled=active && effective.flowerEnabled;
   const flower=flowerEnabled ? normalizeExclusiveFlower(config.visual.exclusiveFlower) : null;
@@ -11349,7 +11350,8 @@ function legacyRandomStyle(css) {
     : {};
 }
 function r0({ item: l, config: c, containerSize: u, onLayout: scheduleLayout }) {
-  const css = c.visual.themeCss?.fullscreenRandom;
+  const festive=c.visual.cardSkin==="christmas";
+  const css = c.visual.themeCss?.[c.visual.cardSkin];
   const legacyPresentation = C.useMemo(() => legacyRandomStyle(css),[css]);
   const { ref: j, size: x } = Gc(),
     p = l.message,
@@ -11363,11 +11365,16 @@ function r0({ item: l, config: c, containerSize: u, onLayout: scheduleLayout }) 
     motion = Math.max(0, Number(c.visual.fullscreenRandomMotion) || 0),
     badgeWidth = parseFloat(z0.style["--fullscreen-random-badge-width"]) || 0,
     scale = randomCardPeakScale(p.type === "gift"),
-    borderOutset = Math.max(z0.obfuscated ? obfuscatedBorderOutset(z0.obfuscated.size, z0.obfuscated.gap) : 0, z0.heartbeat
+    holidaySize=festive?Math.max(22,Math.min(48,z*1.68)):0,
+    borderOutset = Math.max(holidaySize*.67,z0.obfuscated ? obfuscatedBorderOutset(z0.obfuscated.size, z0.obfuscated.gap) : 0, z0.heartbeat
       ? z0.heartbeat.strength * 2.5 + (badgeWidth + 8) / 2
       : z0.className.includes("randomBadgeGold") ? badgeWidth + 1 : 0),
     sideReserve = Math.max(16, motion + borderOutset * scale + 2),
+    // Account for the 148px rocket's centred scaling and 48px launch travel before wrapping long text.
+    rocketReach = rocketEnabled ? -parseFloat(exclusiveRocketStyle(rocketSettings).right) + 74 * (rocketSettings.scale - 1) + 48 * rocketSettings.scale : 0,
+    rocketExtra = Math.max(0, (rocketReach - borderOutset) * scale),
     S = {
+      ...(festive&&{"--festive-size":holidaySize+"px","--festive-delay":-(l.earIndex%17)*.51+"s"}),
       "--random-preferred-x": h.left,
       "--random-preferred-y": h.top,
       fontSize: z,
@@ -11386,7 +11393,7 @@ function r0({ item: l, config: c, containerSize: u, onLayout: scheduleLayout }) 
       "--member-emoji-scale": String(c.visual.memberEmojiScale / 100),
       "--fullscreen-random-motion": `${motion}px`,
       "--fullscreen-random-border-outset": `${borderOutset}px`,
-      "--fullscreen-random-fit-width": `max(1px, calc((100% - ${sideReserve * 2}px) / ${scale}))`,
+      "--fullscreen-random-fit-width": `max(1px, calc((100% - ${sideReserve * 2}px - min(45%, ${rocketExtra}px)) / ${scale}))`,
     };
   return (
     C.useEffect(() => {
@@ -11411,12 +11418,16 @@ function r0({ item: l, config: c, containerSize: u, onLayout: scheduleLayout }) 
     }, [l.bounceVersion, j]),
     i.jsxs("article", {
       ref: j,
-      className: "fullscreenRandomCard "+(p.type==="gift"?"isGift ":"isChat ")+cardEffects.className+(l.exiting?" isExiting":""),
+      className: "fullscreenRandomCard "+(festive?"christmasCard ":"")+(p.type==="gift"?"isGift ":"isChat ")+cardEffects.className+(l.exiting?" isExiting":""),
       style: { ...S, ...z0.style },
       "data-message-type": p.type,
       "data-queue-id": l.queueId,
       "data-placement-order": l.earIndex,
       children: [
+        festive&&i.jsx("span",{className:"xmasSnow","aria-hidden":true}),
+        festive&&i.jsxs("span",{className:"xmasTrim","aria-hidden":true,children:[
+          i.jsx("span",{className:"xmasHolly"}),i.jsx("span",{className:"xmasBauble"}),i.jsx("span",{className:"xmasCane"}),i.jsx("span",{className:"xmasStar"})
+        ]}),
         ...cardEffects.children,
         i.jsxs("header", {
           className: "fullscreenRandomHeader",
@@ -11483,7 +11494,7 @@ function s0({ config: l, messages: c }) {
 }
 function zl({ config: l, messages: c, children: u, className: j, style: x, ...p }) {
   const h = l.visual,
-    z = h.cardSkin === "fullscreenRandom",
+    z = isRandomSkin(h.cardSkin),
     F = getThemeTextStyles(h),
     E = {
       fontFamily: ep(F.content?.fontFamily ?? h.fontFamily),
@@ -11617,7 +11628,7 @@ function Qc(l, c = !1, u = 12, timingConfig) {
 }
 function l0() {
   const [l, c] = C.useState(mt),
-    u = l.visual.cardSkin === "fullscreenRandom",
+    u = isRandomSkin(l.visual.cardSkin),
     {
       messages: j,
       addMessage: x,
@@ -13182,7 +13193,7 @@ function j0() {
                           i.jsxs("div", {
                             className: "objectSettingsFields simpleSliderStack",
                             children: [
-                              l.visual.cardSkin !== "fullscreenRandom" && i.jsx(Ve, {
+                              !isRandomSkin(l.visual.cardSkin) && i.jsx(Ve, {
                                 label: "卡片宽度", suffix:"px",
                                 value: l.visual.cardWidth,
                                 min: 100,
@@ -13191,7 +13202,7 @@ function j0() {
                                 onInput: (v) => ke({ cardWidth: v }),
                                 onSlide: (v) => q({ cardWidth: v }),
                               }),
-                              l.visual.cardSkin === "fullscreenRandom" &&
+                              isRandomSkin(l.visual.cardSkin) &&
                                 i.jsx(Ve, {
                                   label: "全屏随机字号", suffix:"px",
                                   value: l.visual.fullscreenRandomSize,
@@ -13200,7 +13211,7 @@ function j0() {
                                   onInput: (v) => ke({ fullscreenRandomSize: v }),
                                   onSlide: (v) => q({ fullscreenRandomSize: v }),
                                 }),
-                              l.visual.cardSkin !== "fullscreenRandom" && i.jsx(Ve, {
+                              !isRandomSkin(l.visual.cardSkin) && i.jsx(Ve, {
                                 label: "整体缩放",
                                 value: Math.round(l.visual.scale * 100),
                                 inputValue: Math.round(l.visual.scale * 100),
@@ -13278,7 +13289,7 @@ function j0() {
                                 onInput: (v) => ke({ displayDurationEnabled: !0, displayDurationSeconds: v }),
                                 onSlide: (v) => q({ displayDurationEnabled: !0, displayDurationSeconds: v }),
                               }),
-                              l.visual.cardSkin === "fullscreenRandom" &&
+                              isRandomSkin(l.visual.cardSkin) &&
                                 i.jsx(Ve, {
                                   label: "全屏随机等待",
                                   value: l.visual.fullscreenRandomHoldSeconds,
@@ -13289,7 +13300,7 @@ function j0() {
                                   onInput: (v) => ke({ fullscreenRandomHoldSeconds: v }),
                                   onSlide: (v) => q({ fullscreenRandomHoldSeconds: v }),
                                 }),
-                              l.visual.cardSkin === "fullscreenRandom" && i.jsx(Ve, {
+                              isRandomSkin(l.visual.cardSkin) && i.jsx(Ve, {
                                 label: "全屏随机晃动强度",
                                 value: l.visual.fullscreenRandomMotion,
                                 min: 0,
@@ -13368,7 +13379,7 @@ function j0() {
                           i.jsxs("div", {
                             className: "objectSettingsFields simpleSliderStack",
                             children: [
-                              l.visual.cardSkin === "fullscreenRandom" && i.jsxs("label", {
+                              isRandomSkin(l.visual.cardSkin) && i.jsxs("label", {
                                 className: "switchLine",
                                 children: [
                                   i.jsx("input", { type: "checkbox", checked: l.visual.fullscreenRandomShowAvatar === true, onChange: (v) => ke({ fullscreenRandomShowAvatar: v.target.checked }) }),
@@ -13404,7 +13415,7 @@ function j0() {
                           i.jsxs("div", {
                             className: "objectSettingsFields simpleSliderStack",
                             children: [
-                              l.visual.cardSkin === "fullscreenRandom" && i.jsxs("label", {
+                              isRandomSkin(l.visual.cardSkin) && i.jsxs("label", {
                                 className: "switchLine",
                                 children: [
                                   i.jsx("input", { type: "checkbox", checked: l.visual.fullscreenRandomShowConsumeBadge === true, onChange: (v) => ke({ fullscreenRandomShowConsumeBadge: v.target.checked }) }),
@@ -13999,7 +14010,7 @@ function N0() {
       socketUrl: "",
       connected: !1,
     }),
-    x = l.visual.cardSkin === "fullscreenRandom",
+    x = isRandomSkin(l.visual.cardSkin),
     {
       messages: p,
       addMessage: h,
