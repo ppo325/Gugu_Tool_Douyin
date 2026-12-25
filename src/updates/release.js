@@ -21,8 +21,8 @@ export async function checkFile(update){
 }
 async function request(url,fetcher,timeout){
   const response=await fetcher(url,{signal:AbortSignal.timeout(timeout),headers:{'User-Agent':'Gugu-Toolbox-Releases'}});
-  if(response.status===404&&url.endsWith('/releases/latest'))return null;
-  if(!response.ok)throw Error('GitHub 请求失败 ('+response.status+')');
+  if(response.status===404&&(url.endsWith('/releases/latest')||url.includes('/releases/latest/download/')))return null;
+  if(!response.ok)throw Object.assign(Error('GitHub 请求失败 ('+response.status+')'),{status:response.status});
   if(response.url && new URL(response.url).protocol!=='https:')throw Error('下载地址无效');
   return response;
 }
@@ -34,13 +34,24 @@ async function json(url,fetcher){
 }
 export async function downloadLatest({repo,publicKey,product,current,folder,fetcher=fetch,progress=()=>{}}){
   if(!/^[a-z0-9][a-z0-9-]*[/][a-z0-9_-][a-z0-9_.-]*$/i.test(repo)||!publicKey)throw Error('尚未配置 GitHub 发布仓库和校验公钥');
-  const release=await json('https://api.github.com/repos/'+repo+'/releases/latest',fetcher);
+
+  const releases='https://github.com/'+repo+'/releases/';
+  let release,manifest;
+  try{
+    release=await json('https://api.github.com/repos/'+repo+'/releases/latest',fetcher);
+  }catch(e){
+    if(![403,429].includes(e.status))throw e;
+    // Shared network addresses can exhaust the anonymous API quota.
+    // GitHub also exposes stable assets directly, still signed and verified below.
+    manifest=await json(releases+'latest/download/'+product+'.json',fetcher);
+    if(manifest)release={tag_name:'v'+manifest.version};
+  }
   if(!release)return null;
   const tag=String(release.tag_name),version=tag.replace(/^v/,'');
   if(release.draft||release.prerelease||!/^v?[0-9]+[.][0-9]+[.][0-9]+$/.test(tag)||!semver.valid(version)||!semver.gt(version,current))return null;
-  const base='https://github.com/'+repo+'/releases/download/'+tag+'/';
+  const base=releases+'download/'+tag+'/';
   const name=product+'-'+version+'.exe';
-  const data=await json(base+product+'.json',fetcher);
+  const data=manifest??await json(base+product+'.json',fetcher);
   const key=createPublicKey(publicKey);
   if(data.product!==product||data.version!==version||!Number.isSafeInteger(data.size)||data.size<1||data.size>maxSize||
     !/^[0-9a-f]{64}$/.test(data.sha256)||key.asymmetricKeyType!=='ed25519'||

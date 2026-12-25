@@ -25,6 +25,10 @@ test('stable release requires the correct platform, signature and file digest',a
  await assert.rejects(downloadLatest(options),/校验/);assert.deepEqual(await readdir(folder),[]);
  content=bytes;const update=await downloadLatest(options);assert.equal(update.version,'2.0.0');
  assert.deepEqual(await downloadLatest(options),update);assert.equal(downloads,2);
+
+ const limited={...options,fetcher:async url=>url.endsWith('/latest')?new Response(null,{status:403}):options.fetcher(url)};
+ assert.deepEqual(await downloadLatest(limited),update);
+ data.size++;await assert.rejects(downloadLatest(limited),/签名/);data.size--;
  await writeFile(update.path,'corrupted');await assert.rejects(checkFile(update),/校验/);
 });
 
