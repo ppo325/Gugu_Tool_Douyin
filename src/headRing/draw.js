@@ -1,15 +1,23 @@
 import {stripHeight} from './themes.js';
 import {paintBand} from './band.js';
-import {cycleBudget,ringGeometry,diameter,ringCenter,travelLimits,pitchExtent,projectedDepth} from './config.js';
-// Frame the full travel range independently of the current position and size.
-export function previewGeometry(c,angle,size){
+import {cycleBudget,ringGeometry,diameter,ringCenter,pitchExtent,projectedDepth} from './config.js';
+// Fit the current pose in reference-head coordinates. Reserve the full pitch
+// sweep so live head tracking never pumps the camera in and out.
+export function previewGeometry(c,angle,size,magnification=1){
   const rad=angle*Math.PI/180;
-  const limits=travelLimits(c);
-  const {x,y}=ringCenter(c,angle);
-  const height=(Math.max(1,2*Math.sin(pitchExtent(c)*Math.PI/180))+c.thickness/428)/2;
-  const units=238/(limits.lift+diameter(100)*height);
-  return {cx:600+units*x,cy:250-units*y,
-    scale:units*.28/432,zoom:diameter(size)/.28,rad};
+  const {x,y,cos,sin}=ringCenter(c,angle);
+  const dx=x*432/.28,dy=-y*432/.28,zoom=diameter(size)/.28;
+  const z=projectedDepth(c,pitchExtent(c)),half=stripHeight(c)/2+2;
+  const rx=(214*Math.hypot(cos,sin*z)+Math.abs(sin)*half)*zoom;
+  const ry=(214*Math.hypot(sin,cos*z)+Math.abs(cos)*half)*zoom;
+  const left=Math.min(-107,dx-rx),right=Math.max(107,dx+rx);
+  const top=Math.min(-97,dy-ry),bottom=Math.max(153,dy+ry);
+  const fit=Math.min(1120/(right-left),448/(bottom-top));
+  const scale=fit*magnification;
+  // Keep a stable reference while there is room. Manual zoom follows the ring.
+  const anchorX=magnification===1?Math.max(40-left*fit,Math.min(600,1160-right*fit)):600-dx*scale;
+  const anchorY=magnification===1?Math.max(26-top*fit,Math.min(250-28*fit,474-bottom*fit)):250-dy*scale;
+  return {cx:anchorX+dx*scale,cy:anchorY+dy*scale,anchorX,anchorY,scale,zoom,rad};
 }
 // The mesh uses one high-density strip. Its lettering stays independent of
 // playback speed, camera angle and distance from the pin.
@@ -108,7 +116,7 @@ export function createPainter(c,resolution=432,tilt=c.tilt) {
   }
   return {strip,width,height,period:strip.width,h,walls,project,copies,frames,
     setPitch(angle){if(c.followPitch)previewPitch=angle;},
-    draw(ctx,phase,angle,size,pose=c,detail=false){
+    draw(ctx,phase,angle,size,pose=c,detail=false,magnification=1){
     const rad=angle*Math.PI/180;
     const offset=Math.floor((c.reverse?1-phase:phase)*strip.width);
     // The silhouette stands in for the Live2D model between the two items.
@@ -120,10 +128,10 @@ export function createPainter(c,resolution=432,tilt=c.tilt) {
       for(const {back,draw} of layers){ctx.globalAlpha=back ? .66 : 1;draw(ctx,offset);}
       ctx.restore();return;
     }
-    const {zoom,cx,cy,scale}=previewGeometry(pose,angle,size);
+    const {zoom,cx,cy,anchorX,anchorY,scale}=previewGeometry(pose,angle,size,magnification);
     for(const {back,draw} of layers){
       if(!back){
-        ctx.save();ctx.translate(600,250);ctx.scale(scale,scale);
+        ctx.save();ctx.translate(anchorX,anchorY);ctx.scale(scale,scale);
         const shade=ctx.createLinearGradient(0,-94,0,180);
         shade.addColorStop(0,'#69738d');shade.addColorStop(1,'#30394c');ctx.fillStyle=shade;
         ctx.beginPath();ctx.ellipse(0,28,107,125,0,0,Math.PI*2);ctx.fill();
@@ -135,7 +143,13 @@ export function createPainter(c,resolution=432,tilt=c.tilt) {
       draw(ctx,offset);
       ctx.restore();
     }
+    if(Math.hypot(cx-anchorX,cy-anchorY)>15){
+      ctx.save();ctx.strokeStyle='#ffffff88';ctx.lineWidth=1.5;ctx.setLineDash([4,5]);
+      ctx.beginPath();ctx.moveTo(anchorX,anchorY);ctx.lineTo(cx,cy);ctx.stroke();
+      ctx.fillStyle='#b1f6ff';ctx.beginPath();ctx.arc(anchorX,anchorY,5,0,2*Math.PI);ctx.fill();ctx.restore();
+    }
     ctx.save();ctx.translate(cx,cy);
+    ctx.shadowColor='#101523';ctx.shadowBlur=3;
     ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(7,0);
     ctx.moveTo(0,-7);ctx.lineTo(0,7);ctx.stroke();ctx.restore();
   }};

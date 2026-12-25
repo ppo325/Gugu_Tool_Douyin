@@ -14,3 +14,11 @@
 @container (width < 848px){#head-ringWorkspace .ring-themes button{grid-column:span 3}}
 @container (width < 566px){#head-ringWorkspace .ring-themes button{grid-column:span 4}}
 @container (width < 420px){#head-ringWorkspace .ring-themes button{grid-column:span 6}}
+
+#head-ringWorkspace .ring-view{margin:12px 0}
+#head-ringWorkspace .ring-view-status{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#head-ringWorkspace .ring-view-status p{margin:0}
+#head-ringWorkspace .ring-lens:not([hidden]){display:flex;gap:2px;padding:3px;background:#101421e6;border:1px solid #ffffff26;border-radius:9px}
+#head-ringWorkspace .ring-lens button{font:600 13px system-ui;min-width:38px;min-height:28px;padding:3px 9px!important;color:#c2cbea!important;background:transparent!important;border:0!important;border-radius:6px!important}
+#head-ringWorkspace .ring-lens button:hover{background:#ffffff20!important}
+#head-ringWorkspace .ring-lens button[aria-pressed=true]{background:var(--accent,#a896ff)!important;color:#101421!important}

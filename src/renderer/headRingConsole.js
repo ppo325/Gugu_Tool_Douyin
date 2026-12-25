@@ -9,8 +9,9 @@ export function createHeadRingConsole(host,api,render){
   const range=(key,name,min,max)=>'<label class="like-ranking-field"><span>'+name+'<output></output></span><input data-ring="'+key+'" type="range" min="'+min+'" max="'+max+'"></label>';
   host.innerHTML='<header class="module-workspace-header"><div><p class="eyebrow">VTube Studio</p><h2>信息头环</h2><p>跟随模型移动和旋转，配置一、配置二共用。</p></div></header>'+
     '<div class="module-workspace-body like-ranking-content"><article class="panel"><div class="like-ranking-heading"><h3>头环预览</h3><div class="like-ranking-buttons"><button data-detail aria-pressed="true">查看位置</button><button data-connect>连接 VTS</button><button class="primary" data-point>点选锚点</button><button data-center hidden>圆心归位</button><button data-retry>重新应用</button></div></div>'+
-    '<canvas width="1200" height="500" style="display:block;width:100%;height:clamp(260px,35vh,370px);object-fit:contain;background:radial-gradient(ellipse,#393d55,#111521);border-radius:10px;margin:12px 0"></canvas>'+
-    '<p role="status"></p><div class="like-ranking-heading ring-theme-heading"><h3>头环样式<small data-current-theme></small></h3><div class="like-ranking-buttons"><button data-reset-theme>恢复本款配色</button></div></div>'+
+    '<div class="ring-view"><canvas width="1200" height="500" style="display:block;width:100%;height:clamp(260px,35vh,370px);object-fit:contain;background:radial-gradient(ellipse,#393d55,#111521);border-radius:10px"></canvas>'+
+    '</div><div class="ring-view-status"><p role="status"></p><div class="ring-lens" role="group" aria-label="位置预览缩放，不影响 VTS" hidden><button type="button" data-lens="1" aria-pressed="true">适应</button><button type="button" data-lens="2" aria-pressed="false">2×</button><button type="button" data-lens="4" aria-pressed="false">4×</button></div></div>'+
+    '<div class="like-ranking-heading ring-theme-heading"><h3>头环样式<small data-current-theme></small></h3><div class="like-ranking-buttons"><button data-reset-theme>恢复本款配色</button></div></div>'+
     '<div class="ring-themes" role="group" aria-label="头环样式"></div>'+
     '<div data-position hidden><div class="like-ranking-fields">'+range('x','左右偏移',-offsetLimit,offsetLimit)+range('lift','上下偏移',-offsetLimit,offsetLimit)+'</div></div>'+
     '<div class="like-ranking-fields">'+range('size','横向宽度 / 整体大小 (%)',1,100)+range('depthPercent','纵向宽度 (%)',25,200)+range('angle','旋转角度 (°)',-60,60)+range('tilt','基础俯仰角 (°)',-40,40)+'</div>'+
@@ -36,9 +37,16 @@ export function createHeadRingConsole(host,api,render){
   }
   let pitch,poseKey;
   let onScreen=true,pose,dirty=true,detail=true;
-  const detailButton=$('[data-detail]');
+  const detailButton=$('[data-detail]'),lens=$('.ring-lens');
+  let magnification=1;
+  function setLens(value){
+    magnification=value;
+    for(const button of lens.children)button.setAttribute('aria-pressed',String(Number(button.dataset.lens)===value));
+  }
+  for(const button of lens.children)button.onclick=()=>setLens(Number(button.dataset.lens));
   detailButton.onclick=()=>{
     detail=!detail;detailButton.setAttribute('aria-pressed',String(detail));
+    lens.hidden=detail;setLens(1);
     detailButton.textContent=detail?'查看位置':'放大看样式';
   };
   new IntersectionObserver(([entry])=>{
@@ -58,7 +66,7 @@ export function createHeadRingConsole(host,api,render){
       dirty=false;
     }
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    painter.draw(ctx,(time/1000/config.speed*painter.copies)%1,config.angle,config.size,pose,detail);
+    painter.draw(ctx,(time/1000/config.speed*painter.copies)%1,config.angle,config.size,pose,detail,magnification);
     frame=requestAnimationFrame(animate);
   }
   function preview(){
@@ -199,7 +207,7 @@ export function createHeadRingConsole(host,api,render){
       try{await api.ringAction('cancelPoint');}catch(error){report(error);}
       return;
     }
-    if(detail)detailButton.click();
+    if(detail)detailButton.click();else setLens(1);
     pointing=true;button.disabled=true;
     try{
       await tail;report('正在准备点选，请等待 VTS 连接…');
@@ -213,7 +221,7 @@ export function createHeadRingConsole(host,api,render){
     }
   };
   $('[data-center]').onclick=()=>{
-    if(detail)detailButton.click();
+    if(detail)detailButton.click();else setLens(1);
     if(modelID&&config.anchors[modelID])commit({offsets:{[modelID]:{x:0,lift:0}}});
   };
   $('[data-retry]').onclick=async()=>{

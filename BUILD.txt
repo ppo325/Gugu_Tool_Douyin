@@ -1,4 +1,4 @@
-咕咕の百宝箱 6.7.6 · Windows x64
+咕咕の百宝箱 6.7.7 · Windows x64
 
 一、独立测试
 使用 Node.js 24.18 和 npm 11。在解压后的根目录运行以下命令，不需要登录或安装 VTS。
@@ -12,7 +12,7 @@
     npm run build:video
     npm start
     npm run package:single
-本地输出目录为 out-single-build-676。朗读服务的授权配置通过 GUGU_SPEECH_KEY 环境变量提供。使用自有在线服务前，请同步替换 src 中两处 https://service.invalid。
+本地输出目录为 out-single-build-677。朗读服务的授权配置通过 GUGU_SPEECH_KEY 环境变量提供。使用自有在线服务前，请同步替换 src 中两处 https://service.invalid。
 
 可选实时头环插件需要本地安装 VTube Studio 及 BepInEx 5，在 PowerShell 中运行 ./native-head-ring/build.ps1 -Studio "VTube Studio 安装目录"。安装说明见 native-head-ring/README.md。
 

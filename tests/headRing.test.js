@@ -7,6 +7,7 @@ import {pitchAngles,minimumResolution,vtsPinSize} from '../src/headRing/config.j
 import {pitchIndex} from '../src/headRing/pitch.js';
 import {ringThemes,selectTheme} from '../src/headRing/themes.js';
 import {redesignedThemeCss} from '../src/modules/danmaku/legacy/dist/renderer/assets/builtInThemeTemplates.js';
+import {ringCenter} from '../src/headRing/config.js';
 import {previewGeometry} from '../src/headRing/draw.js';
 const config=normalizeHeadRing({enabled:true,anchors:{a:'forehead'}});
 const asset={front:Buffer.from('front'),back:Buffer.from('back'),steps:480,key:textureKey(config)};
@@ -27,10 +28,12 @@ test('horizontal travel keeps the visible diameter fixed while trimming the VTS 
 test('x, lift, and rotation cannot scale the ring or move the pivot, even when resolution changes',()=>{
   for(const size of [12,23,37,100])for(const x of [-600,-43,0,600])for(const lift of [-600,0,60,600]){
     const c={...config,angle:-14,tilt:11,depthPercent:105,size,x,lift};
-    const baseline=previewGeometry(c,c.angle,size);
+    const baseline=ringCenter(c,c.angle);
     for(const angle of [-60,-45,-14,0,15,45,60]){
       const p=previewGeometry(c,angle,size);
-      for(const field of ['cx','cy','scale','zoom'])assert.equal(p[field],baseline[field]);
+      assert.ok(Math.abs((p.cx-p.anchorX)/p.scale*.28/432-baseline.x)<1e-9);
+      assert.ok(Math.abs((p.anchorY-p.cy)/p.scale*.28/432-baseline.y)<1e-9);
+      assert.equal(p.zoom,diameter(size)/.28);
       for(const width of [minimumResolution(size),240,432]){
         const b=ringGeometry({...c,angle},width);
         const rendered=(1+79*b.pinSize**2)*(width-4);
@@ -206,16 +209,29 @@ test('offsets clamp and round per model while retaining legacy travel',()=>{
     for(let n=-599;n<=600;n++)assert.ok(worldOffset(n,limit)>worldOffset(n-1,limit));
   }
 });
-test('preview moves without resizing and scales around the same centre',()=>{
-  for(const angle of [-60,-6,0,45,60])for(const tilt of [0,16,40]){
-    const c={...config,tilt,thickness:96};
-    const origin=previewGeometry(c,angle,100);
+test('position view fills the panel for a 12 percent ring, with independent close-ups',()=>{
+  const c={...config,size:12,theme:'whiteFox',angle:-14,tilt:11,depthPercent:105,thickness:49,followPitch:true,pitchRange:11};
+  const auto=previewGeometry(c,c.angle,c.size);
+  assert.ok(428*auto.zoom*auto.scale>320);
+  assert.equal(auto.anchorX,auto.cx);assert.equal(auto.anchorY,auto.cy);
+  for(const level of [2,4]){
+    const p=previewGeometry({...c,x:600,lift:-600},c.angle,c.size,level);
+    assert.equal(p.cx,600);assert.equal(p.cy,250);
+    assert.equal(p.scale,level*previewGeometry({...c,x:600,lift:-600},c.angle,c.size).scale);
+    assert.equal(p.zoom,auto.zoom);
+  }
+});
+test('auto framing keeps the head and ring in view even at full travel, rotation and pitch',()=>{
+  for(const angle of [-60,-6,0,45,60])for(const tilt of [-40,0,16,40])for(const size of [1,12,28,100]){
     for(const x of [-600,0,600])for(const lift of [-600,0,600]){
-      const p=previewGeometry({...c,x,lift},angle,100),small=previewGeometry({...c,x,lift},angle,1);
-      assert.equal(p.scale*p.zoom,origin.scale*origin.zoom);
-      assert.equal(p.cx,small.cx);assert.equal(p.cy,small.cy);
-      const extent=(214*Math.hypot(Math.sin(p.rad),Math.sin(tilt*Math.PI/180)*Math.cos(p.rad))+48)*p.scale*p.zoom;
-      assert.ok(p.cy-extent>=0&&p.cy+extent<=500&&p.cx>0&&p.cx<1200);
+      const c={...config,angle,size,x,lift,tilt,thickness:96,depthPercent:200};
+      const p=previewGeometry(c,angle,size);
+      const a=Math.abs(Math.sin(p.rad)),b=Math.abs(Math.cos(p.rad)),z=2*Math.sin(tilt*Math.PI/180);
+      const rx=(214*Math.hypot(b,z*a)+a*48)*p.scale*p.zoom;
+      const ry=(214*Math.hypot(a,z*b)+b*48)*p.scale*p.zoom;
+      assert.ok(p.cy-ry>=25&&p.cy+ry<=475&&p.cx-rx>=39&&p.cx+rx<=1161);
+      assert.ok(p.anchorY-97*p.scale>=25&&p.anchorY+153*p.scale<=475);
+      assert.ok(p.anchorX-107*p.scale>=39&&p.anchorX+107*p.scale<=1161);
     }
   }
 });
