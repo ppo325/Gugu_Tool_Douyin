@@ -1,1 +1,1 @@
-export const guguCloudServiceBaseUrl = "https://service.invalid";
+export const guguCloudServiceBaseUrl = "http://dzw.ddns.net:23333";

@@ -104,7 +104,7 @@ function sanitizeThemeVisualSettings(value, fallback) {
         maxVisible: Math.round(clampNumber(raw.maxVisible, 1, 40, fallback.maxVisible)),
         displayDurationEnabled: typeof raw.displayDurationEnabled === "boolean" ? raw.displayDurationEnabled : fallback.displayDurationEnabled,
         displayDurationSeconds: Math.round(clampNumber(raw.displayDurationSeconds, 1, Infinity, fallback.displayDurationSeconds)),
-        fullscreenRandomSize: clampNumber(raw.fullscreenRandomSize, 8, 128, fallback.fullscreenRandomSize),
+        fullscreenRandomSize: clampNumber(raw.fullscreenRandomSize, 1, 128, fallback.fullscreenRandomSize),
         fullscreenRandomHoldSeconds: Number(clampNumber(raw.fullscreenRandomHoldSeconds, 0.2, Infinity, fallback.fullscreenRandomHoldSeconds).toFixed(1)),
         fullscreenRandomMotion: clampNumber(raw.fullscreenRandomMotion, 0, 12, fallback.fullscreenRandomMotion),
         nicknameMode: ["hidden","limit"].includes(raw.nicknameMode) ? raw.nicknameMode : "full",
@@ -133,6 +133,7 @@ function sanitizeVisual(visual, hasSavedThemeTextStyles = Boolean(visual?.themeT
     const defaultThemeTextStyles = createDefaultThemeTextStyles();
     const themeTextStyles = Object.fromEntries(themeKeys.map((skin) => {
         const fallback = hasSavedThemeTextStyles ? (defaultThemeTextStyles[skin] ?? createDefaultTextStyles()) : legacyTextStyles;
+        if (skin === "fullscreenRandomII" && !rawThemeTextStyles[skin]) return [skin, defaultThemeTextStyles[skin]];
         const textStyles = sanitizeTextStyles(rawThemeTextStyles[skin], fallback);
         const shouldRestoreLightThemeDefaults = ["whiteFox", "frostGlass", "sakura"].includes(skin) && isLegacySharedThemeTextStyle(textStyles);
         return [skin, shouldRestoreLightThemeDefaults ? defaultThemeTextStyles[skin] : textStyles];
@@ -174,7 +175,7 @@ function sanitizeVisual(visual, hasSavedThemeTextStyles = Boolean(visual?.themeT
             ? visual.displayDurationEnabled
             : defaultConfig.visual.displayDurationEnabled,
         displayDurationSeconds: Math.round(clampNumber(visual.displayDurationSeconds, 1, Infinity, defaultConfig.visual.displayDurationSeconds)),
-        fullscreenRandomSize: clampNumber(visual.fullscreenRandomSize, 8, 128, defaultConfig.visual.fullscreenRandomSize),
+        fullscreenRandomSize: clampNumber(visual.fullscreenRandomSize, 1, 128, defaultConfig.visual.fullscreenRandomSize),
         fullscreenRandomHoldSeconds: Number(clampNumber(visual.fullscreenRandomHoldSeconds, 0.2, Infinity, defaultConfig.visual.fullscreenRandomHoldSeconds).toFixed(1)),
         fullscreenRandomMotion: clampNumber(visual.fullscreenRandomMotion, 0, 12, defaultConfig.visual.fullscreenRandomMotion),
         fullscreenRandomBadgeEffects: sanitizeFullscreenRandomBadgeEffects(visual.fullscreenRandomBadgeEffects ?? themeVisualSettings[cardSkin]?.fullscreenRandomBadgeEffects, defaultConfig.visual.fullscreenRandomBadgeEffects),

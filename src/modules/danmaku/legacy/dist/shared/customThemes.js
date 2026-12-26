@@ -1,6 +1,6 @@
 export { createDefaultFullscreenRandomBadgeEffects, normalizeFullscreenRandomBadgeEffects, validateFullscreenRandomBadgeEffects, resolveFullscreenRandomBadgeRange } from "../renderer/assets/badgeRangeEffects.js";
-import {newSkinNames} from "../renderer/assets/builtInThemeTemplates.js";
-export const builtInSkins = ["tier","whiteFox","frostGlass","sakura","cyber","fullscreenRandom","christmas","transparent",...Object.keys(newSkinNames)];
+import {newSkinNames,randomIIText} from "../renderer/assets/builtInThemeTemplates.js";
+export const builtInSkins = ["tier","whiteFox","frostGlass","sakura","cyber","fullscreenRandom","fullscreenRandomII","christmas","transparent",...Object.keys(newSkinNames)];
 export const maxCustomThemes = 5;
 export const themeVariantLabels = {
     chat: "普通弹幕",
@@ -80,7 +80,9 @@ export function createDefaultTextStyles({ nicknameColor = "#ffffff", badgesColor
     };
 }
 export function createDefaultThemeTextStyles() {
-    return Object.fromEntries(builtInSkins.map((skin) => [skin, createDefaultTextStyles(lightThemeTextColors[skin]) ]));
+    const profiles = Object.fromEntries(builtInSkins.map((skin) => [skin, createDefaultTextStyles(lightThemeTextColors[skin]) ]));
+    for (const [key,style] of Object.entries(randomIIText)) Object.assign(profiles.fullscreenRandomII[key],style);
+    return profiles;
 }
 export function isLegacySharedThemeTextStyle(value) {
     const legacy = createDefaultTextStyles();

@@ -15,12 +15,17 @@ export function displayMessageTiming(config, message, at) {
  return {expireAt,exitDuration:boat||effective.cowboyEnabled?1560:displayExitDuration};
 }
 
+// Hold time starts after the last character has slid into place.
+export function bodyEntrySeconds(visual) {
+  return visual.displayDurationEnabled ? Math.min(0.92, visual.displayDurationSeconds * 0.7) : 0.92;
+}
+
 export function displayExpiration(visual, at) {
   const random = isRandomSkin(visual.cardSkin);
   if (!random && !visual.displayDurationEnabled) return undefined;
   const seconds = visual.displayDurationEnabled
     ? visual.displayDurationSeconds
-    : visual.fullscreenRandomHoldSeconds + 0.32;
+    : visual.fullscreenRandomHoldSeconds + bodyEntrySeconds(visual);
   return Math.min(Number.MAX_VALUE, at + Math.max(0.2, seconds) * 1000);
 }
 

@@ -1,0 +1,123 @@
+/* One vector atlas for the picker, cards and compact icon-only header. */
+[data-design="A"] { --id-y:0%; }
+[data-design="B"] { --id-y:50%; }
+[data-design="C"] { --id-y:100%; }
+.id-fan { --id-x:0%; --id-hi:#ff9ac1; --id-lo:#77234a; --id-h:339; --id-delay:0s; }
+.id-guard { --id-x:50%; --id-hi:#c6a1ff; --id-lo:#513694; --id-h:263; --id-delay:.24s; }
+.id-member { --id-x:100%; --id-hi:#77caff; --id-lo:#144989; --id-h:209; --id-delay:.48s; }
+.idEmblem {
+  display:inline-block; width:1.45em; aspect-ratio:1; flex:none;
+  background:url("./identityEmblems.svg") var(--id-x) var(--id-y) / 300% 300% no-repeat;
+}
+/* Small, tone-matched variants used by the compact header and its live sample. */
+.iiIcons {
+  display:inline-flex; gap:.36em; font-size:var(--badge-size,12px); line-height:1;
+  color:color-mix(in srgb,var(--ii-tint) 58%,white);
+}
+.iiIcons .randomIIIcon {display:inline-flex;align-items:center;flex:none}
+.iiIcons .randomIIIcon svg {display:block;width:1.35em;height:1.35em;flex:none;overflow:visible}
+.iiIcons .ii-fan {
+  gap:.23em; padding:.12em .42em .12em .29em; border-radius:.48em;
+  border:1px solid color-mix(in srgb,currentColor 64%,transparent);
+  background:color-mix(in srgb,var(--ii-tint) 19%,#071124c9);
+  font:700 1em/1.08 "Segoe UI",system-ui; font-variant-numeric:tabular-nums;
+}
+.iiIcons .ii-fan svg {width:1em;height:1em}
+.iiIcons .ii-fan span {color:#fff}
+.iiPalette {display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+.iiChoices {flex:1 1 310px;display:grid;gap:12px;min-width:0}
+.iiModes,.iiSwatches {display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.iiModes b {margin-right:5px;font-size:14px}
+.iiPalette .iiModes button {font-size:13px;line-height:1.4;min-height:32px;padding:5px 12px;border:1px solid #ffffff22;border-radius:7px}
+.iiPalette .iiModes button[aria-pressed=true] {border-color:var(--app-accent);background:#7962c02e}
+.iiSwatches button,.iiSwatches input[type=color] {cursor:pointer}
+.iiPalette .iiSwatches button {
+  padding:3px!important; width:30px!important; height:30px!important; min-height:0!important;
+  min-width:0!important; border-radius:50%!important;display:grid;place-items:center;
+  background:transparent!important;border:1px solid transparent!important
+}
+.iiPalette .iiSwatches button:is(:hover,[aria-pressed=true]){border-color:currentColor!important}
+.iiSwatches button>span{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff40}
+.iiSwatches input[type=color]{width:34px!important;height:28px!important;min-height:0!important;padding:2px!important;border-radius:7px;margin-left:5px}
+.iiSwatches input::-webkit-color-swatch-wrapper {padding:0}
+.iiSwatches input::-webkit-color-swatch {border:0;border-radius:4px}
+.iiSwatches>span,.iiChoices small {font-size:12px;color:var(--control-muted,#abb7cd)}
+.iiSample {
+  --badge-size:11px; display:grid; justify-content:center; gap:3px; border-radius:8px;
+  flex:1 1 185px; max-width:300px; padding:13px 8px 15px; background:#0a101d;
+  color:#f5fbff; font-size:14px; font-weight:650;
+}
+.iiSampleHeader {display:flex;align-items:center;gap:6px;font-size:13px;color:color-mix(in srgb,var(--ii-tint) 25%,white)}
+.iiSampleText {display:block;text-align:center;padding:5px 12px;border-radius:10px}
+@media(max-width:600px){.iiSample{max-width:none}}
+.badges[data-design] { align-items:center; }
+.badges[data-design] > .badge.identityTag {
+  position:relative; isolation:isolate; min-width:0; max-width:100%;
+  min-height:1.64em; line-height:1.24; gap:.23em;
+  padding:var(--id-pad-y,.16em) var(--id-pad-x,.58em) var(--id-pad-y,.16em) .26em;
+  border:none; border-radius:0; background:transparent;
+  --id-tone:color-mix(in srgb,var(--id-lo) 72%,var(--id-base));
+}
+.identityTag .idLabel { min-width:0; overflow-wrap:anywhere; white-space:normal; }
+.identityTag .idLevel {
+  display:inline-flex; align-items:center; white-space:nowrap; flex:none;
+  font:700 .94em/1.1 "Segoe UI",system-ui;
+}
+.idLevel::before { content:""; width:1px; height:.78em; background:currentColor; opacity:.36; margin:0 .4em 0 .15em; }
+.identityTag .idPlate {
+  position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none;
+  opacity:var(--id-alpha,1); box-shadow:inset 0 0 0 var(--id-stroke,0px) var(--id-edge,transparent);
+}
+.badges[data-design="A"] > .badge.identityTag {padding-left:0}
+[data-design="A"] .idPlate {
+  left:.33em; border-radius:var(--id-radius,.86em .42em .42em .86em);
+  background:linear-gradient(110deg,var(--id-hi),var(--id-tone) 45%,var(--id-hi) 82%,var(--id-tone));
+}
+[data-design="A"] .idPlate::before {
+  content:""; position:absolute; inset:max(.075em,var(--id-stroke,0px));
+  border-radius:var(--id-radius,.8em .36em .36em .8em);
+  background:radial-gradient(ellipse at 20% 110%,var(--id-tone),transparent 75%),
+    linear-gradient(175deg,color-mix(in srgb,var(--id-tone) 85%,white),#191427 110%);
+}
+[data-design="A"] .identityTag .idEmblem {width:1.94em;margin:-.33em -.12em -.33em 0;filter:drop-shadow(0 .1em .09em #0604158c)}
+[data-design="A"] .idLevel {color:#ffdcab}
+[data-design="B"] .idPlate {
+  border-radius:var(--id-radius,1em);
+  background:color-mix(in srgb,var(--id-tone) 38%,#0a0e1bda);
+  border:.075em solid color-mix(in srgb,var(--id-hi) 65%,transparent);
+}
+[data-design="B"] .identityTag .idEmblem {width:1.34em;margin-block:-.05em}
+[data-design="B"] .idLevel {color:var(--id-hi)}
+[data-design="C"] .idPlate {
+  inset-inline:.08em; transform:skew(-9deg);
+  border-radius:var(--id-radius,.42em .24em .42em .24em);
+  background:linear-gradient(155deg,#fff3 0 38%,transparent 39%),
+   linear-gradient(115deg,hsl(var(--id-h) 88% 65%),color-mix(in srgb,hsl(var(--id-h) 76% 42%) 76%,var(--id-base)) 80%);
+}
+[data-design="C"] .identityTag .idEmblem {margin-block:-.1em}
+[data-design="C"] .idLevel {background:#13042442;padding:0 .37em;height:1.35em;border-radius:.3em;margin:0 -.24em 0 .15em}
+[data-design="C"] .idLevel::before {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  .badges:is([data-design="A"],[data-design="C"]) .idPlate::after {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(112deg,transparent 28%,#ffffff12 40%,#ffffff66 47%,transparent 62%);
+    transform:translateX(115%);
+    animation:identitySweep 1.15s ease-in-out calc(.94s + var(--id-delay)) backwards;
+  }
+}
+@keyframes identitySweep {from{transform:translateX(-115%)}to{transform:translateX(115%)}}
+.identityDesignPicker {display:grid; gap:8px; min-width:0; grid-column:1/-1}
+.identityDesignPicker small {font-size:12px;line-height:1.55;color:var(--app-muted,#a6afbf)}
+.idChoices {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr)); gap:8px}
+.identityDesignPicker .idChoices button {
+  display:flex; align-items:center; justify-content:center; gap:6px; min-width:0;
+  min-height:42px; padding:6px; font-size:13px; border-radius:8px; color:inherit;
+  border:1px solid #8793a54d; background:#8793a50d; cursor:pointer;
+}
+.identityDesignPicker .idChoices button:hover {background:#899ab12b}
+.identityDesignPicker .idChoices button[aria-pressed=true] {
+  border-color:var(--app-accent,#ff984c);
+  background:color-mix(in srgb,var(--app-accent,#ff984c) 15%,transparent);
+  font-weight:700;
+}
+.identityDesignPicker .idEmblem {width:23px;filter:drop-shadow(0 1px 2px #10122166)}

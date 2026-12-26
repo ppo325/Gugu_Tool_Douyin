@@ -14,10 +14,13 @@ outputs/
 *.pem
 *.pfx
 *.p12
-resources/
 toolbox-config.json
 
 *.dll
 *.zip
 *.asar
 evidence-personal/
+
+!native-video-output/vendor/node/node.lib
+!resources/native-video-output/video-output.node
+!resources/native-audio-host/GuguNativeAudio.exe

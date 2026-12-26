@@ -1,3 +1,4 @@
+import {normalizeIIPalette} from './randomII.js';
 import {normalizeIdentityBadges} from './identityBadgeStyle.js';
 import {normalizeDualFormBorder} from "./dualFormBorder.js";
 import {normalizeCowboyBorder} from "./cowboyBorder.js";
@@ -36,6 +37,7 @@ export function updateThemeVisual(visual, patch = {}, defaults = {}) {
       ?? visual.themeVisualSettings?.fullscreenRandom?.fullscreenRandomBadgeEffects,
     ...target,
     ...patch,
+    randomIIPalette: normalizeIIPalette({...visual.randomIIPalette,...patch.randomIIPalette}),
     themeEffects: normalizeThemeEffects({...visual.themeEffects,...patch.themeEffects}),
     exclusiveRocket: normalizeExclusiveRocket({ ...visual.exclusiveRocket, ...patch.exclusiveRocket }),
     exclusiveMoon: normalizeExclusiveMoon({ ...visual.exclusiveMoon, ...patch.exclusiveMoon }),

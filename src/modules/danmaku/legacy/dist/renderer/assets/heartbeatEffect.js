@@ -1,3 +1,6 @@
+// Use the same path and conic paint as the crisp stroke at every pulse phase.
+const RIM_FALLOFF=[[18,.028],[13,.048],[9,.088],[5,.14],[2,.23],[0,.98]];
+const STANDARD_EDGE=[[8,.035],[3,.13],[0,.98]];
 const PALETTE=['#ff6b6b','#ffd166','#06d6a0','#4cc9f0','#b5179e','#ff6b6b'];
 const toRGB=palette=>palette.map(color=>[1,3,5].map(start=>parseInt(color.slice(start,start+2),16)));
 const TAU=Math.PI*2,clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
@@ -140,6 +143,7 @@ export class HeartbeatEffect{
  }
  borderPaint(ctx,angle){
   const {colorMode,colorStart,colorEnd,gradientSpeed}=this.settings;
+  if(colorMode==='gold'&&colorStart)return colorStart;
   if(colorMode==='cycle')return colorAt(this.colorPhase(),this.rgb);
   const swap=colorMode==='swap';
   const rotation=swap?this.colorPhase()*TAU-Math.PI/2:this.elapsed/gradientSpeed*TAU;
@@ -192,15 +196,25 @@ export class HeartbeatEffect{
   if(!Number.isInteger((this.padding-pad)*this.dpr))pad=this.padding;
   this.fillPadding=pad;this.sizeCanvas(this.backgroundCanvas,pad);
  }
+ prepareCanvas(ctx,element,pad){
+  // Use the actual rounded backing size so the two paths agree in CSS pixels.
+  const sx=element.width/(this.width+2*pad),sy=element.height/(this.height+2*pad);
+  ctx.setTransform(sx,0,0,sy,0,0);
+  ctx.clearRect(0,0,this.width+2*pad,this.height+2*pad);
+  ctx.translate(pad,pad);
+ }
  draw(){
-  if(!this.width||!this.height)return;const ctx=this.context;ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.clearRect(0,0,this.canvas.width/this.dpr,this.canvas.height/this.dpr);ctx.translate(this.padding,this.padding);
+  if(!this.width||!this.height)return;const ctx=this.context;this.prepareCanvas(ctx,this.canvas,this.padding);
   const {path,amplitudes}=this.age>=.29?this.restOutline:this.outline();this.amplitudes=amplitudes;
   // The flat fill shares the border's path, but rests in its own cached bitmap.
   // Quiet gradient/particle frames must not repaint the background or text.
-  if(this.backgroundContext&&(this.fillPath!==path||this.appliedFillColor!==this.fillColor)){this.fitFill(amplitudes);const fill=this.backgroundContext;fill.setTransform(this.dpr,0,0,this.dpr,0,0);fill.clearRect(0,0,this.backgroundCanvas.width/this.dpr,this.backgroundCanvas.height/this.dpr);fill.translate(this.fillPadding,this.fillPadding);fill.fillStyle=this.fillColor;fill.fill(path);this.fillPath=path;this.appliedFillColor=this.fillColor;}
+  if(this.backgroundContext&&(this.fillPath!==path||this.appliedFillColor!==this.fillColor)){this.fitFill(amplitudes);const fill=this.backgroundContext;this.prepareCanvas(fill,this.backgroundCanvas,this.fillPadding);fill.fillStyle=this.fillColor;fill.fill(path);this.fillPath=path;this.appliedFillColor=this.fillColor;}
   ctx.globalAlpha=1;
   ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=this.borderPaint(ctx);
-  for(const [width,alpha]of [[this.settings.width+8,.035],[this.settings.width+3,.13],[this.settings.width,.98]]){ctx.lineWidth=width;ctx.globalAlpha=alpha*this.borderAlpha;ctx.stroke(path);}ctx.globalAlpha=1;
+  for(const [spread,alpha] of this.settings.surfaceFill ? RIM_FALLOFF : STANDARD_EDGE){
+   ctx.lineWidth=this.settings.width+spread;ctx.globalAlpha=alpha*this.borderAlpha;ctx.stroke(path);
+  }
+  ctx.globalAlpha=1;
   for(const heart of this.hearts)this.drawHeart(heart);
   this.onFrame?.(this.snapshot());
  }

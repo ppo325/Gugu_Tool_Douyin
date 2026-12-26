@@ -1,3 +1,5 @@
+import {normalizeIIPalette} from '../renderer/assets/randomII.js';
+import {normalizeIdentityBadges} from "../renderer/assets/identityBadgeStyle.js";
 import {normalizeDualFormBorder} from "../renderer/assets/dualFormBorder.js";
 import { normalizeExclusiveMoonBoat } from "../renderer/assets/exclusiveMoonBoat.js";
 import { normalizeExclusiveFlower } from "../renderer/assets/exclusiveFlower.js";
@@ -60,6 +62,8 @@ export const defaultConfig = {
         giftActionText: "赠送",
         fullscreenRandomShowAvatar: false,
         fullscreenRandomShowConsumeBadge: false,
+        randomIIPalette: normalizeIIPalette(),
+        identityBadges: normalizeIdentityBadges(),
         badgeSize: 12,
         labelTextPercent: 100,
         avatarSize: 70,

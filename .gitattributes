@@ -1,0 +1,15 @@
+*.jpg binary
+*.png binary
+*.ico binary
+*.gz binary
+*.webp binary
+*.bin binary
+*.ttf binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.node binary
+*.dll binary
+*.exe binary
+*.lib binary
+resources/** -text

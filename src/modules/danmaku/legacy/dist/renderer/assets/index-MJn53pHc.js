@@ -1,8 +1,9 @@
+import {messageTint,compactIcons,paletteSettings} from './randomII.js';
 import { normalizeExclusiveFlower, flowerArtwork, flowerSettings, colorChip } from "./exclusiveFlower.js";
 import { renderedRanges, extendRanges } from "./badgeRangeEffects.js";
 import { displayedNickname } from "./nicknameDisplay.js";
 import {refreshFontPicker,removeFontPicker} from './fontSearch.js';
-import {normalizeIdentityBadges,identityBadgeStyle,identityBadgeSettings} from './identityBadgeStyle.js';
+import {normalizeIdentityBadges,identityBadgeStyle,identityBadgeSettings,identityTag,identityDesignPicker,badgeDesign} from './identityBadgeStyle.js';
 import {isCompositeEmoji, isMemberEmoji} from './emojiClassification.js';
 import {normalizeDualFormBorder,normalizeDualFormState,dualFormSettingFields} from "./dualFormBorder.js";
 import {DualFormEffect} from "./dualFormEffect.js";
@@ -11,8 +12,8 @@ import {CowboyEffect} from "./cowboyEffect.js";
 import {normalizeExclusiveMoonBoat,exclusiveMoonBoatStyle} from "./exclusiveMoonBoat.js";
 import {MoonBoatEffect} from "./moonBoatEffect.js";
 import { normalizeExclusiveCrown, exclusiveCrownStyle } from "./exclusiveCrown.js";
-import { appendDisplayMessage, pruneDisplayMessages, displayMessageTiming } from "./displayMessageQueue.js";
-import { redesignedThemeCss, refreshBuiltInThemeCss,newSkinNames } from "./builtInThemeTemplates.js";
+import { appendDisplayMessage, pruneDisplayMessages, displayMessageTiming, bodyEntrySeconds } from "./displayMessageQueue.js";
+import { redesignedThemeCss, refreshBuiltInThemeCss,newSkinNames,randomIIText } from "./builtInThemeTemplates.js";
 import { flushDanmakuConfiguration } from "./configurationFlush.js";
 import { updateThemeVisual } from "./themeSettings.js";
 import { defaultEntryMediaCooldown, normalizeEntryMediaCooldown, findSpecialUser, personalBadge, personalDualColors, personalColors } from "./specialUsers.js";
@@ -8700,7 +8701,7 @@ function np(l) {
 }
 `));
 }
-const tp = "https://service.invalid",
+const tp = "http://dzw.ddns.net:23333",
   rp = {
     tier: "基础主题",
     whiteFox: "咕咕主题",
@@ -8708,6 +8709,7 @@ const tp = "https://service.invalid",
     sakura: "樱桃苏打",
     cyber: "赛博霓虹",
     fullscreenRandom: "全屏随机",
+    fullscreenRandomII: "全屏随机II",
     christmas: "圣诞主题",
     transparent: "透明模版",...newSkinNames,
   },
@@ -8785,8 +8787,11 @@ const tp = "https://service.invalid",
       outlineWidth: 0,
     },
   },
+  randomIIStyles = {
+    ...y1, nickname:{...y1.nickname,...randomIIText.nickname}, content:{...y1.content,...randomIIText.content}
+  },
   ip = Object.keys(rp),
-  p1 = Object.fromEntries(ip.map((l) => [l, structuredClone(y1)])),
+  p1 = Object.fromEntries(ip.map((l) => [l, structuredClone(l === "fullscreenRandomII" ? randomIIStyles : y1)])),
   themeVisualDefaults = {
     opacity: 1, avatarOpacity: 1, labelOpacity: 1, borderOpacity: 1, contentOpacity: 1,
     cardWidth: 420, scale: 1, gap: 12, maxVisible: 8, displayDurationEnabled: !1,
@@ -9198,7 +9203,7 @@ function b1(l, fallback = {}) {
 }
 function getThemeTextStyles(l) {
   const c = l?.themeTextStyles?.[l?.cardSkin];
-  return c && typeof c === "object" ? c : y1;
+  return c && typeof c === "object" ? c : l?.cardSkin === "fullscreenRandomII" ? randomIIStyles : y1;
 }
 function Tt(l, c) {
   const u = vi(c),
@@ -9787,19 +9792,16 @@ function Wc({
 }
 function kl({ message: l, config: c }) {
   if (!c.visual.showIdentityBadges) return null;
-  const u = $c(l, c),
-    j = fp(l, c);
+  const visual=c.visual,design=badgeDesign(visual.identityBadges);
+  if (visual.cardSkin==="fullscreenRandomII") return compactIcons(i,l,design);
+  const u=$c(l,c),j=fp(l,c),settings=(l.guard||l.member)&&normalizeIdentityBadges(visual.identityBadges),
+    scale=isRandomSkin(visual.cardSkin)?visual.fullscreenRandomSize/18:1;
   return i.jsxs("div", {
-    className: "badges",
+    className: "badges", "data-design":design,
     children: [
-      (l.fanBadgeLevel ?? 0) > 0 &&
-        i.jsxs("span", {
-          className: "badge",
-          style: { backgroundColor: u.accentColor, color: u.textColor },
-          children: [u.name, " Lv.", l.fanBadgeLevel],
-        }),
-      l.guard && i.jsx("span", { className: "badge badgeGold customIdentityBadge", style:identityBadgeStyle(c.visual.identityBadges,"guard",isRandomSkin(c.visual.cardSkin)?c.visual.fullscreenRandomSize/18:1), children: normalizeIdentityBadges(c.visual.identityBadges).guard.text }),
-      l.member && i.jsx("span", { className: "badge badgeIce customIdentityBadge", style:identityBadgeStyle(c.visual.identityBadges,"member",isRandomSkin(c.visual.cardSkin)?c.visual.fullscreenRandomSize/18:1), children: normalizeIdentityBadges(c.visual.identityBadges).member.text }),
+      (l.fanBadgeLevel ?? 0)>0 && identityTag(i,"fan",u.name,{"--id-base":u.accentColor,color:u.textColor},l.fanBadgeLevel),
+      l.guard && identityTag(i,"guard",settings.guard.text,identityBadgeStyle(settings,"guard",scale)),
+      l.member && identityTag(i,"member",settings.member.text,identityBadgeStyle(settings,"member",scale)),
       j &&
         i.jsx("span", {
           className: j.gradientEnabled ? "badge specialUserGradient" : "badge",
@@ -10718,7 +10720,7 @@ function Hp({ message: l, config: c, theme: u, index: j, bounceVersion: x, exiti
       "data-guard": l.guard ? "true" : "false",
       "data-side": O ? "right" : "left",
       children: [
-        ...cardEffects.children,
+        cardEffects.children,
         I &&
           i.jsx("img", {
             className: "customThemeTexture",
@@ -10973,6 +10975,8 @@ function useCardEffects(config,message,{exiting=false,createdAt,removeAt,onLayou
     flowerEnabled && flowerArtwork(i,flower),
   dualFormEnabled&&i.jsx(exclusiveDualFormOrnament,{settings:dualFormSettings,state,onLayout},'dual'),
   cowboyEnabled&&i.jsx(exclusiveCowboyOrnament,{settings:cowboySettings,onLayout,exiting,createdAt,removeAt},'cowboy'),
+  full&&config.visual.cardSkin!=='fullscreenRandomII'&&frame.className&&frame.className!=='randomBadgeGold'&&
+    i.jsx('span',{className:'rimLight','aria-hidden':true},'rimLight'),
   !full&&frame.className&&!frame.heartbeat&&i.jsx(themeEffectFrame,{frame},'frame'),
   tierGlow&&i.jsx('span',{className:'themeTierEffect '+((tier.enableEffects??true)?pp(tier.animation):''),style:{'--tier-effect-accent':tier.accentColor},'aria-hidden':'true'},'tier'),
   frame.obfuscated&&i.jsx(fullscreenRandomObfuscatedBorder,{createdAt,exiting,removeAt,...frame.obfuscated},'obfuscated'),
@@ -11069,7 +11073,7 @@ function Zp({ message: l, config: c, index: u = 0, bounceVersion: j, exiting: x 
           className: `danmakuCard skin-${F} ${S} ${E.glow&&cardEffects.settings.tierEffectsEnabled&&!cardEffects.decorated ? "isGlow" : ""} ${x ? "isExiting" : ""} ${O} ${cardEffects.className}`,
           style: {...$,...cardEffects.frame.style},
           children: [
-            ...cardEffects.children,
+            cardEffects.children,
             F === "whiteFox"
               ? i.jsx(qp, { side: S, size: h })
               : i.jsx("span", { className: "skinMark", "aria-hidden": "true" }),
@@ -11245,7 +11249,7 @@ function getFullscreenRandomBadgeFrame(l, c, user) {
   const obfuscated = x.obfuscatedEnabled ? { size: x.obfuscatedSize, gap: x.obfuscatedGap } : null;
   const heartbeat = x.heartbeatEnabled ? {
     interval: x.heartbeatInterval, strength: x.heartbeatStrength, heartSize: x.heartbeatHeartSize,
-    colorMode: x.mode, colorStart: paired ? x.color : null, colorEnd: paired ? x.colorEnd : null,
+    colorMode: x.mode, colorStart: paired || x.mode==="gold" ? x.color : null, colorEnd: paired ? x.colorEnd : null,
     width: p, gradientSpeed: Math.min(12, Math.max(.5, x.speed || 2.4)),
   } : null;
   return {
@@ -11350,16 +11354,20 @@ function legacyRandomStyle(css) {
     : {};
 }
 function r0({ item: l, config: c, containerSize: u, onLayout: scheduleLayout }) {
-  const festive=c.visual.cardSkin==="christmas";
+  const festive=c.visual.cardSkin==="christmas", randomII=c.visual.cardSkin==="fullscreenRandomII";
+  const tintKey=C.useRef(l.message.id || l.queueId);
+  const tint=randomII && messageTint(c.visual.randomIIPalette,tintKey.current);
   const css = c.visual.themeCss?.[c.visual.cardSkin];
+
   const legacyPresentation = C.useMemo(() => legacyRandomStyle(css),[css]);
   const { ref: j, size: x } = Gc(),
     p = l.message,
+    body = p.type === "gift" ? i.jsx(i0, { message: p, config: c }) : i.jsx(a0, { message: p }),
     h = C.useMemo(() => t0(l, u, x), [u, l, x]),
     cardEffects=useCardEffects(c,p,{exiting:l.exiting===true,createdAt:l.createdAt,removeAt:l.removeAt,onLayout:scheduleLayout}),
     {dualFormEnabled,cowboyEnabled,rocketEnabled,rocketSettings,moonEnabled,moonSettings,crownEnabled,crownSettings,moonBoatEnabled,moonBoatSettings,dualFormSettings,cowboySettings}=cardEffects,
     z0=cardEffects.frame,
-    z = Math.max(8, c.visual.fullscreenRandomSize),
+    z = Math.max(1, c.visual.fullscreenRandomSize),
     E = c.visual.badgeSize * z / 18,
     F = (E * c.visual.labelTextPercent) / 100,
     motion = Math.max(0, Number(c.visual.fullscreenRandomMotion) || 0),
@@ -11374,6 +11382,10 @@ function r0({ item: l, config: c, containerSize: u, onLayout: scheduleLayout }) 
     rocketReach = rocketEnabled ? -parseFloat(exclusiveRocketStyle(rocketSettings).right) + 74 * (rocketSettings.scale - 1) + 48 * rocketSettings.scale : 0,
     rocketExtra = Math.max(0, (rocketReach - borderOutset) * scale),
     S = {
+      // Honor existing hand-edited template colors until the user selects a different palette.
+      ...(randomII && (tint==="#6bbbff" && css && css!==redesignedThemeCss.fullscreenRandomII
+        ? {"--ii-tint":"rgb(var(--random-ii-glow,107,187,255))","--ii-legacy-edge":"rgb(var(--random-ii-edge,221,247,255))"}
+        : {"--ii-tint":tint})),
       ...(festive&&{"--festive-size":holidaySize+"px","--festive-delay":-(l.earIndex%17)*.51+"s"}),
       "--random-preferred-x": h.left,
       "--random-preferred-y": h.top,
@@ -11418,9 +11430,10 @@ function r0({ item: l, config: c, containerSize: u, onLayout: scheduleLayout }) 
     }, [l.bounceVersion, j]),
     i.jsxs("article", {
       ref: j,
-      className: "fullscreenRandomCard "+(festive?"christmasCard ":"")+(p.type==="gift"?"isGift ":"isChat ")+cardEffects.className+(l.exiting?" isExiting":""),
+      className: "fullscreenRandomCard "+(festive?"christmasCard ":randomII?"randomII ":"randomClassic ")+(p.type==="gift"?"isGift ":"isChat ")+cardEffects.className+(l.exiting?" isExiting":""),
       style: { ...S, ...z0.style },
       "data-message-type": p.type,
+      "data-gift-update": l.bounceVersion || undefined,
       "data-queue-id": l.queueId,
       "data-placement-order": l.earIndex,
       children: [
@@ -11428,14 +11441,14 @@ function r0({ item: l, config: c, containerSize: u, onLayout: scheduleLayout }) 
         festive&&i.jsxs("span",{className:"xmasTrim","aria-hidden":true,children:[
           i.jsx("span",{className:"xmasHolly"}),i.jsx("span",{className:"xmasBauble"}),i.jsx("span",{className:"xmasCane"}),i.jsx("span",{className:"xmasStar"})
         ]}),
-        ...cardEffects.children,
+        cardEffects.children,
         i.jsxs("header", {
           className: "fullscreenRandomHeader",
           children: [
             i.jsxs("div", {
               className: "fullscreenRandomName",
               children: [
-                (c.visual.fullscreenRandomShowAvatar || c.visual.fullscreenRandomShowConsumeBadge) && i.jsx(Wc, {
+                !randomII && (c.visual.fullscreenRandomShowAvatar || c.visual.fullscreenRandomShowConsumeBadge) && i.jsx(Wc, {
                   src: p.avatarUrl, name: p.nickname, consumeBadgeImageUrl: p.consumeBadgeImageUrl, consumeLevel: p.consumeLevel,
                   showAvatar: c.visual.fullscreenRandomShowAvatar === true, showConsumeBadge: c.visual.fullscreenRandomShowConsumeBadge === true,
                 }),
@@ -11445,7 +11458,7 @@ function r0({ item: l, config: c, containerSize: u, onLayout: scheduleLayout }) 
             i.jsx(kl, { message: p, config: c }),
           ],
         }),
-        p.type === "gift" ? i.jsx(i0, { message: p, config: c }) : i.jsx(a0, { message: p }),
+        randomII ? i.jsx("div", { className:"randomIIFrame", children:body }) : body,
       ],
     })
   );
@@ -11501,6 +11514,7 @@ function zl({ config: l, messages: c, children: u, className: j, style: x, ...p 
       fontSize: `${F.content?.fontSize ?? h.fontSize}px`,
       gap: `${h.gap}px`,
       zoom: z ? 1 : h.scale,
+      "--body-enter": bodyEntrySeconds(h)+"s",
       "--badge-size": `${h.badgeSize}px`,
       "--label-text-size": `${(h.badgeSize * h.labelTextPercent) / 100}px`,
       "--avatar-size": `${h.avatarSize}px`,
@@ -11640,7 +11654,7 @@ function l0() {
       l.visual.displayDurationEnabled
         ? l.visual.displayDurationSeconds
         : u
-          ? l.visual.fullscreenRandomHoldSeconds + 0.32
+          ? l.visual.fullscreenRandomHoldSeconds + bodyEntrySeconds(l.visual)
           : l.visual.displayDurationSeconds,
       l,
     );
@@ -12770,12 +12784,13 @@ function j0() {
           ? "已是最新"
           : "检查更新";
   const currentCustomTheme = l.visual.customThemes.find((theme) => theme.id === l.visual.cardSkin);
+  const randomII = l.visual.cardSkin === "fullscreenRandomII";
   const m1 = Object.fromEntries(
     z1.map(([v]) => [
       v,
       { ...y1[v], ...(currentCustomTheme
         ? currentCustomTheme.styles.chat.textStyles?.[v]
-        : l.visual.themeTextStyles?.[l.visual.cardSkin]?.[v]) },
+        : getThemeTextStyles(l.visual)[v]) },
     ]),
   );
   const n1 = (v, h) =>
@@ -13142,50 +13157,53 @@ function j0() {
                       }),
                     ],
                   }),
-                  i.jsxs("div", {
-                    className: "simpleSkinGrid",
+                  [false,true].map(full => i.jsxs("section", {
+                    className: "skinCategory",
+                    "aria-label": full ? "全屏主题" : "固定主题",
                     children: [
-                      Object.keys(rp).map((v) =>
-                        i.jsx(
-                          "button",
-                          {
-                            className: l.visual.cardSkin === v ? "selected" : "", "data-skin":v, "aria-pressed":l.visual.cardSkin===v,
-                            onClick: () => ke({ cardSkin: v }),
-                            children: Tc[v],
-                          },
-                          v,
+                      i.jsx("h3", { children: full ? "全屏主题" : "固定主题" }),
+                      i.jsxs("div", {className:"simpleSkinGrid", children:[
+                        ip.filter(skin => isRandomSkin(skin) === full).map(skin =>
+                          i.jsx("button", {
+                            className: l.visual.cardSkin === skin ? "selected" : "",
+                            "data-skin":skin, "aria-pressed":l.visual.cardSkin===skin,
+                            onClick: () => ke({ cardSkin: skin }),
+                            children: Tc[skin],
+                          },skin)
                         ),
-                      ),
-                      l.visual.customThemes.map((v) =>
-                        i.jsx(
-                          "button",
-                          {
-                            className: l.visual.cardSkin === v.id ? "selected" : "",
-                            onClick: () => {
-                              if (l.visual.cardSkin === v.id) {
-                                window.gugu.openThemeStudio();
-                                return;
-                              }
-                              ke({ cardSkin: v.id });
+                        !full && l.visual.customThemes.map((v) =>
+                          i.jsx(
+                            "button",
+                            {
+                              className: l.visual.cardSkin === v.id ? "selected" : "",
+                              onClick: () => {
+                                if (l.visual.cardSkin === v.id) {
+                                  window.gugu.openThemeStudio();
+                                  return;
+                                }
+                                ke({ cardSkin: v.id });
+                              },
+                              title: v.description || v.name,
+                              children: v.name,
                             },
-                            title: v.description || v.name,
-                            children: v.name,
-                          },
-                          v.id,
+                            v.id,
+                          ),
                         ),
-                      ),
-                      i.jsx("button", {
-                        className: "skinCreateTile",
-                        onClick: () => void window.gugu.openThemeStudio(),
-                        title: "打开自定义主题工作室",
-                        "aria-label": "打开自定义主题工作室",
-                        children: i.jsx(yi, { size: 22 }),
-                      }),
+                        !full && i.jsx("button", {
+                          className: "skinCreateTile",
+                          onClick: () => void window.gugu.openThemeStudio(),
+                          title: "打开自定义主题工作室",
+                          "aria-label": "打开自定义主题工作室",
+                          children: i.jsx(yi, { size: 22 }),
+                        }),
+                      ]}),
                     ],
-                  }),
+                  },full ? "fullscreen" : "fixed")),
                   i.jsxs("div", {
                     className: "objectSettingsGrid",
                     children: [
+                      randomII && i.jsx(paletteSettings, { runtime:i,value:l.visual.randomIIPalette,
+                        design:badgeDesign(l.visual.identityBadges),onChange:randomIIPalette=>ke({randomIIPalette}) }),
                       i.jsxs("details", {
                         className: "objectSettingsGroup danmaku-appearance-details",
                         children: [
@@ -13206,7 +13224,7 @@ function j0() {
                                 i.jsx(Ve, {
                                   label: "全屏随机字号", suffix:"px",
                                   value: l.visual.fullscreenRandomSize,
-                                  min: 8,
+                                  min: 1,
                                   max: 128,
                                   onInput: (v) => ke({ fullscreenRandomSize: v }),
                                   onSlide: (v) => q({ fullscreenRandomSize: v }),
@@ -13372,7 +13390,7 @@ function j0() {
                           }),
                         ],
                       }),
-                      i.jsxs("details", {
+                      !randomII && i.jsxs("details", {
                         className: "objectSettingsGroup danmaku-appearance-details",
                         children: [
                           i.jsx("summary", { children: "头像" }),
@@ -13415,14 +13433,15 @@ function j0() {
                           i.jsxs("div", {
                             className: "objectSettingsFields simpleSliderStack",
                             children: [
-                              isRandomSkin(l.visual.cardSkin) && i.jsxs("label", {
+                              i.jsx(identityDesignPicker, {runtime:i,settings:l.visual.identityBadges,onChange:design=>ke({identityBadges:{...l.visual.identityBadges,design}})}),
+                              !randomII && isRandomSkin(l.visual.cardSkin) && i.jsxs("label", {
                                 className: "switchLine",
                                 children: [
                                   i.jsx("input", { type: "checkbox", checked: l.visual.fullscreenRandomShowConsumeBadge === true, onChange: (v) => ke({ fullscreenRandomShowConsumeBadge: v.target.checked }) }),
                                   i.jsx("span", { children: "显示消费等级图标" }),
                                 ],
                               }),
-                              i.jsx(k1, {
+                              !randomII && i.jsx(k1, {
                                 label: "用户标签",
                                 value: m1.badges,
                                 fontOptions: [...Gn, ...Qn],
@@ -13436,7 +13455,7 @@ function j0() {
                                 onInput: (v) => ke({ badgeSize: v }),
                                 onSlide: (v) => q({ badgeSize: v }),
                               }),
-                              i.jsx(Ve, {
+                              !randomII && i.jsx(Ve, {
                                 label: "标签文字占标签框百分比",
                                 value: l.visual.labelTextPercent,
                                 min: 0,
@@ -13455,7 +13474,7 @@ function j0() {
                                 onInput: (v) => ke({ labelOpacity: v / 100 }),
                                 onSlide: (v) => q({ labelOpacity: v / 100 }),
                               }),
-                              i.jsx(Ve, {
+                              !randomII && i.jsx(Ve, {
                                 label: "消费等级图",
                                 value: l.visual.consumeBadgeSize,
                                 min: 10,
@@ -13551,7 +13570,7 @@ function j0() {
                 "data-gugu-collapse-id": "audience-level-effects-settings",
                 children: [
                   i.jsx("summary", { children: "灯牌等级与外圈" }),
-                  i.jsx(identityBadgeSettings,{runtime:i,Slider:Ve,FontSelect:DanmakuFontSelect,settings:l.visual.identityBadges,onChange:identityBadges=>ke({identityBadges}),fontOptions:[...Gn,...Qn]}),
+                  !randomII && i.jsx(identityBadgeSettings,{runtime:i,Slider:Ve,FontSelect:DanmakuFontSelect,settings:l.visual.identityBadges,onChange:identityBadges=>ke({identityBadges}),fontOptions:[...Gn,...Qn]}),
                   i.jsx(themeEffectsSettings,{visual:l.visual,onChange:themeEffects=>ke({themeEffects})}),
                   i.jsx("div", { className: "advancedStack", children: i.jsx(d0, {
                     config: l, onConfig: U,
@@ -14021,7 +14040,7 @@ function N0() {
       l.visual.displayDurationEnabled
         ? l.visual.displayDurationSeconds
         : x
-          ? l.visual.fullscreenRandomHoldSeconds + 0.32
+          ? l.visual.fullscreenRandomHoldSeconds + bodyEntrySeconds(l.visual)
           : l.visual.displayDurationSeconds,
       l,
     );

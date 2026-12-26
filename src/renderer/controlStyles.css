@@ -30,7 +30,7 @@ html[data-control-skin]:root body .simpleCardTitle>span{color:#c7bbff!important;
 html[data-control-skin]:root body .simpleCaptureGrid button{min-height:60px!important;padding:9px!important;border-radius:10px!important}
 html[data-control-skin]:root body .simpleCaptureGrid button:not(.selected) svg{color:#a0abc3!important}
 html[data-control-skin]:root body .simpleCaptureGrid button em{overflow:visible;white-space:normal;line-height:1.4}
-html[data-control-skin]:root body .simpleSkinGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:9px!important}
+html[data-control-skin]:root body .simpleSkinGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:9px!important}
 html[data-control-skin]:root body .simpleSkinGrid button[data-skin]{
   position:relative;display:grid;gap:8px;padding:5px 5px 8px!important;font-size:12px;min-width:0;height:auto!important;justify-items:stretch;grid-template-columns:minmax(0,1fr)!important;
   text-align:center;overflow:hidden;border-radius:10px!important
@@ -51,6 +51,7 @@ html[data-control-skin]:root body .simpleSkinGrid button[data-skin]::after{
 .simpleSkinGrid button[data-skin="sakura"]{--back:radial-gradient(circle at 78% 23%,#ffeaf780 0 4%,transparent 5%),radial-gradient(circle at 33% 80%,#ffeaf755 0 6%,transparent 7%),linear-gradient(120deg,#c14e77,#ff9daa);--card:#fff6fa;--dot:#f94e74;--ink:#c0426b;--bubble:12px}
 .simpleSkinGrid button[data-skin="cyber"]{--back:linear-gradient(140deg,#24174c,#421750);--card:#1e1333;--stroke:#2dedff;--dot:#ff4bc3;--glow:2px 2px 0 #ff4bc3,0 0 9px #33caff55;--bubble:2px}
 .simpleSkinGrid button[data-skin="fullscreenRandom"]{--back:radial-gradient(ellipse at top,#7354b2,#2c254d);--glow:-13px -14px 0 -3px #f9aef899,14px 14px 0 -3px #a6aeff88;--bubble:12px}
+.simpleSkinGrid button[data-skin="fullscreenRandomII"]{--back:radial-gradient(ellipse at top,#305675,#0b1629);--card:#061122;--stroke:#ddf7ff;--ink:#f5fbff;--dot:#77dcff;--glow:0 0 6px #bfefffaa,0 0 15px #328eff80;--bubble:8px}
 .simpleSkinGrid button[data-skin="christmas"]{--back:radial-gradient(circle at 76% 25%,#fff 1.5px,transparent 2px),radial-gradient(circle at 22% 70%,#fff 1px,transparent 2px),radial-gradient(circle at 44% 14%,#ffdd97 1px,transparent 2px),linear-gradient(145deg,#22876d,#083931);--card:#af1e33;--bubble:9px;--stroke:#ffda8e;--dot:#ffe391;--ink:#fff;--glow:0 -3px 0 -1px #fff,0 3px 7px #0004}
 .simpleSkinGrid button[data-skin="transparent"]{--back:repeating-conic-gradient(#2e3445 0 25%,#3a4152 0 50%) 0 0/14px 14px;--card:transparent;--stroke:transparent;--dot:#d6f5ff;--ink:#f8f8ff;--glow:none}
 @media(max-width:740px){
@@ -59,7 +60,7 @@ html[data-control-skin]:root body .simpleSkinGrid button[data-skin]::after{
   html[data-control-skin]:root body .simpleCaptureGrid button em{font-size:10px!important}
 }
 @media(max-width:580px){
-  html[data-control-skin]:root body .simpleSkinGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  html[data-control-skin]:root body .simpleSkinGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   html[data-control-skin]:root body .simpleCaptureGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 html[data-control-skin]:root body .simpleLayout {grid-template-areas:"capture" "output" "theme" "audience" "advanced";}

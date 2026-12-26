@@ -3,7 +3,7 @@ import {findSpecialUser} from './specialUsers.js';
 import {normalizeDualFormState} from './dualFormBorder.js';
 const record=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{};
 const keys=['ornamentsEnabled','rocketEnabled','moonEnabled','crownEnabled','moonBoatEnabled','flowerEnabled','tierEffectsEnabled','borderEffectsEnabled','dualFormEnabled','cowboyEnabled'];
-export const isRandomSkin=skin=>skin==="fullscreenRandom"||skin==="christmas";
+export const isRandomSkin=skin=>skin==="fullscreenRandom"||skin==="fullscreenRandomII"||skin==="christmas";
 export function themeEffectSettings(visual={},skin=visual.cardSkin??'tier'){
  const effects=record(visual.themeEffects),full=isRandomSkin(skin);
  const value=skin==='christmas'?{...record(effects.fullscreenRandom),...record(effects.christmas)}:record(effects[skin]);
@@ -12,7 +12,7 @@ export function themeEffectSettings(visual={},skin=visual.cardSkin??'tier'){
   key==='dualFormEnabled' && !full && value.borderEffectsEnabled && !value.dualFormManual ? true :
   typeof value[key]==='boolean'?value[key]:
   key==='tierEffectsEnabled'?(Object.hasOwn(newSkinNames,skin)||['tier','whiteFox','frostGlass','sakura','cyber','transparent'].includes(skin)):
-  ['rocketEnabled','moonEnabled','crownEnabled','moonBoatEnabled','flowerEnabled'].includes(key)?true:full]));
+  ['rocketEnabled','moonEnabled','crownEnabled','moonBoatEnabled','flowerEnabled'].includes(key)?true:full && skin!=='fullscreenRandomII']));
 }
 export function normalizeThemeEffects(value){
  return Object.fromEntries(Object.entries(record(value)).filter(([skin])=>skin!=='__proto__'&&skin!=='constructor'&&skin!=='prototype').slice(0,200).map(([skin,settings])=>[skin,

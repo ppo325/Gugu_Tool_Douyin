@@ -3,11 +3,11 @@
   min-width:min(5.8em,var(--fullscreen-random-fit-width));
   padding-top:max(.84em,12px);
 }
-.fullscreenRandomCard.christmasCard > :is(.xmasTrim,.xmasSnow){
+.fullscreenRandomLayer .fullscreenRandomCard.christmasCard > :is(.xmasTrim,.xmasSnow){
   position:absolute; inset:0; pointer-events:none; border-radius:inherit;
 }
-.fullscreenRandomCard.christmasCard > .xmasSnow{overflow:hidden;z-index:0}
-.christmasCard :is(.fullscreenRandomHeader,.fullscreenRandomMessage,.fullscreenRandomGiftLine){position:relative;z-index:1}
+.fullscreenRandomLayer .fullscreenRandomCard.christmasCard > .xmasSnow{overflow:hidden;z-index:1}
+.fullscreenRandomLayer .fullscreenRandomCard.christmasCard > :is(.fullscreenRandomHeader,.fullscreenRandomMessage,.fullscreenRandomGiftLine){position:relative;z-index:2}
 .christmasCard .xmasSnow::before,.christmasCard .xmasSnow::after{
   content:"";position:absolute;inset:-84px -30px 0;
   background:
@@ -23,7 +23,11 @@
   opacity:.43;background-size:79px 42px;
 }
 @keyframes guguFlurry{0%{transform:translate(0,0)}50%{transform:translate(7px,42px)}100%{transform:translate(0,84px)}}
-.fullscreenRandomCard.christmasCard > .xmasTrim{z-index:2}
+/* Fill 0, flurries 1, lettering 2, animated rim 3, foreground snow and trim above ornaments. */
+.fullscreenRandomLayer .fullscreenRandomCard.christmasCard > canvas.fullscreenRandomHeartbeat,
+.fullscreenRandomLayer .fullscreenRandomCard.christmasCard > canvas.fullscreenRandomObfuscatedBorder,
+.fullscreenRandomLayer .fullscreenRandomCard.christmasCard::before {z-index:3}
+.fullscreenRandomLayer .fullscreenRandomCard.christmasCard > .xmasTrim{z-index:21}
 .xmasTrim::before{
   content:""; position:absolute;left:-1px;right:-1px;top:calc(-.33 * var(--festive-size));
   height:calc(.6 * var(--festive-size));border-radius:50% 50% 6px 6px / 9px 9px 4px 4px;

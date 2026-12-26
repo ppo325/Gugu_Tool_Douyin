@@ -15,6 +15,14 @@
     <link rel="stylesheet" href="./assets/fontSearch.css">
   </head>
   <body>
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
+      <defs>
+        <filter id="danmaku-rim-glow" x="-25%" y="-50%" width="150%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="3.6" result="halo"/>
+          <feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+    </svg>
     <div id="root"></div>
   </body>
 </html>

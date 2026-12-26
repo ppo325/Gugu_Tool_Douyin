@@ -1,1 +1,4829 @@
-{"roomInput": "", "configurationPresets": {}}
+{
+  "backgroundMusic": {
+    "keySound": false,
+    "giftMedia": true,
+    "resumeDelay": 0.5,
+    "players": [
+      {
+        "enabled": false,
+        "accelerator": "Control+F9",
+        "displayHotkey": "Ctrl + F9"
+      },
+      {
+        "enabled": false,
+        "accelerator": "",
+        "displayHotkey": "未设置快捷键"
+      }
+    ]
+  },
+  "vtsOrbit": {
+    "enabled": false,
+    "triggerMode": "all",
+    "minimumValue": 1,
+    "rules": [],
+    "animationMode": "impact",
+    "maxConcurrent": 3,
+    "orbitDurationMs": 4000,
+    "itemSize": 0.18,
+    "impactStrength": 1,
+    "impactMaxStrength": 3,
+    "clearHotkey": "",
+    "sounds": {
+      "flight": {
+        "enabled": true,
+        "path": "",
+        "volume": 0.7
+      },
+      "impact": {
+        "enabled": true,
+        "path": "",
+        "volume": 0.7
+      }
+    },
+    "calibrations": {},
+    "ui": {}
+  },
+  "vtsInteraction": {
+    "enabled": false,
+    "triggerMode": "all",
+    "minimumValue": 1,
+    "rules": [],
+    "animationMode": "impact",
+    "maxConcurrent": 3,
+    "orbitDurationMs": 5600,
+    "itemSize": 0.16,
+    "impactStrength": 1,
+    "impactMaxStrength": 3,
+    "clearHotkey": "",
+    "sounds": {
+      "flight": {
+        "enabled": true,
+        "path": "",
+        "volume": 0.15
+      },
+      "impact": {
+        "enabled": true,
+        "path": "",
+        "volume": 0.15
+      }
+    },
+    "calibrations": {
+      "ee5d8a63fee64f0cb281a2de7f63f868": {
+        "headX": 0.04,
+        "headY": 0.22,
+        "headWidth": 0.3,
+        "headHeight": 0.25,
+        "orbitHitOffsetX": 0,
+        "orbitHitOffsetY": -0.12,
+        "centerX": 0.05,
+        "centerY": -0.2,
+        "width": 0.7,
+        "height": 0.3,
+        "reference": {
+          "positionX": 0.03982555866241455,
+          "positionY": -0.7820488214492798,
+          "rotation": 360,
+          "size": -50.26706314086914,
+          "aspect": 1.1152416356877324
+        }
+      }
+    },
+    "ui": {
+      "triggers": false,
+      "animation": false,
+      "sounds": false
+    },
+    "gravityEnabled": true,
+    "gravityStrength": 0.55,
+    "randomHeightEnabled": true,
+    "randomHeightMin": -0.15,
+    "randomHeightMax": 0.15,
+    "randomSpeedEnabled": true,
+    "randomSpeedMin": 90,
+    "randomSpeedMax": 110,
+    "randomTiltEnabled": true,
+    "randomTiltMin": -11.5,
+    "randomTiltMax": 11.5,
+    "orbitHorizontalAngle": 0,
+    "orbitVerticalAngle": -33,
+    "mode": "bonk-orbit",
+    "orbitExit": "persistent",
+    "orbitTurns": 2,
+    "senderStyle": {
+      "avatarEnabled": true,
+      "nameEnabled": true,
+      "defaultStyleVersion": 2,
+      "avatarSize": 48,
+      "nameSize": 36,
+      "fontFamily": "system-ui",
+      "nameColor": "#ffffff",
+      "strokeColor": "#111111",
+      "strokeWidth": 3,
+      "gap": 10,
+      "offsetX": 0,
+      "offsetY": 0
+    }
+  },
+  "roomInput": "https://live.douyin.com/507653833484",
+  "captureMode": "official-page",
+  "activeModule": "danmaku",
+  "overlay": {
+    "width": 1920,
+    "height": 1080,
+    "mouseThrough": false
+  },
+  "windows": {
+    "main": {
+      "width": 1311,
+      "height": 1062,
+      "x": 123,
+      "y": 148
+    },
+    "zazale": {
+      "width": 1280,
+      "height": 720
+    },
+    "stage": {
+      "width": 1440,
+      "height": 1080,
+      "x": 986,
+      "y": -755
+    },
+    "background": {
+      "x": 986,
+      "y": -755,
+      "width": 1440,
+      "height": 1080
+    }
+  },
+  "danmakuStage": {
+    "x": 2,
+    "y": 1,
+    "width": 1437,
+    "height": 1079
+  },
+  "outputModules": {
+    "foreground": [
+      "gift-media",
+      "danmaku",
+      "overtime",
+      "vote-prison",
+      "gift-menu",
+      "gift-queue"
+    ],
+    "background": [
+      "achievements",
+      "like-ranking"
+    ],
+    "enabled": {
+      "gift-media": false,
+      "danmaku": true,
+      "overtime": false,
+      "vote-prison": false,
+      "gift-menu": false,
+      "gift-queue": false,
+      "achievements": true,
+      "like-ranking": false
+    }
+  },
+  "achievementPresentation": {
+    "x": 1,
+    "y": 0.13468894762856523,
+    "scale": 1.942,
+    "volume": 100
+  },
+  "giftMedia": {
+    "banner": {
+      "enabled": true,
+      "open": false,
+      "layout": {
+        "x": 0.5034722222222222,
+        "y": 0.1542592592592593,
+        "width": 0.6458333333333334,
+        "height": 0.1111111111111111
+      }
+    },
+    "rules": []
+  },
+  "giftMenu": {
+    "showCount": true,
+    "rules": [
+      {
+        "id": "817d6415-bce2-4e75-b6f0-dbb0e4da019b",
+        "giftId": "3992",
+        "giftName": "人气票",
+        "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/e9b7db267d0501b8963d8000c091e123.png~tplv-obj.png",
+        "actionText": "我爱上班",
+        "accelerator": "Down",
+        "style": null
+      },
+      {
+        "id": "fb488a2a-541e-44bb-9cce-8dcba7a6686c",
+        "giftId": "3481",
+        "giftName": "你最好看",
+        "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/4960c39f645d524beda5d50dc372510e.png~tplv-obj.png",
+        "actionText": "向上叹气",
+        "accelerator": "Right",
+        "style": null
+      }
+    ],
+    "layout": {
+      "x": 0.006249999999999973,
+      "y": 0.5287037037037037,
+      "width": 315.09088485737885,
+      "scale": 2.2754998979454575
+    },
+    "spacing": {
+      "padding": 16,
+      "rowGap": 0,
+      "iconSize": 49,
+      "iconTextGap": 12
+    },
+    "textStyle": {
+      "fontFamily": "system-ui",
+      "fontSize": 28,
+      "color": "#ffffff",
+      "strokeColor": "#000000",
+      "strokeWidth": 3
+    },
+    "feedback": {
+      "volume": 0.55
+    }
+  },
+  "likeRanking": {
+    "displayCount": 8,
+    "title": "点赞荣誉榜",
+    "showTitle": false,
+    "podiumOpacity": 90,
+    "layout": {
+      "x": 0.7347222222222224,
+      "y": 0.042037037037036845,
+      "width": 415.1827179705547,
+      "scale": 0.811606537253682
+    },
+    "spacing": {
+      "avatarSize": 83,
+      "podiumHeight": 150,
+      "rowGap": 0,
+      "rowHeight": 46,
+      "sectionGap": 28,
+      "identityGap": 12
+    },
+    "textStyle": {
+      "fontFamily": "system-ui",
+      "fontSize": 16,
+      "color": "#f7f1e5",
+      "strokeColor": "#000000",
+      "strokeWidth": 0
+    },
+    "textStyles": {
+      "podiumName": {
+        "fontFamily": "system-ui",
+        "fontSize": 19,
+        "color": "#ffffff",
+        "strokeColor": "#000000",
+        "strokeWidth": 3
+      },
+      "podiumCount": {
+        "fontFamily": "system-ui",
+        "fontSize": 27.2,
+        "color": "#f7f1e5",
+        "strokeColor": "#000000",
+        "strokeWidth": 4.5
+      },
+      "podiumUnit": {
+        "fontFamily": "system-ui",
+        "fontSize": 16,
+        "color": "#f7f1e5",
+        "strokeColor": "#000000",
+        "strokeWidth": 0
+      },
+      "rowName": {
+        "fontFamily": "system-ui",
+        "fontSize": 29,
+        "color": "#f7f1e5",
+        "strokeColor": "#000000",
+        "strokeWidth": 3
+      },
+      "rowCount": {
+        "fontFamily": "system-ui",
+        "fontSize": 27,
+        "color": "#f7f1e5",
+        "strokeColor": "#000000",
+        "strokeWidth": 3
+      }
+    }
+  },
+  "editorLocks": {
+    "prison-guard": true,
+    "prison-saw": true,
+    "vote-prison": false,
+    "danmaku": true,
+    "overtime": false,
+    "gift-media:5b7e81d1-f8ce-4d12-a619-dc2be36ad756": true,
+    "gift-media:fcbfd267-4de7-481f-a310-913c1b7a50ec": true,
+    "like-ranking": false
+  },
+  "editorAngles": {},
+  "windowLayouts": {
+    "landscape": {
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720
+      },
+      "danmaku": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720
+      },
+      "zazale": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720
+      },
+      "danmakuStage": {
+        "x": 362,
+        "y": 82,
+        "width": 596,
+        "height": 605
+      },
+      "target": {
+        "points": [
+          {
+            "x": 0.42319444444444443,
+            "y": 0.3188888888888889
+          },
+          {
+            "x": 0.5131944444444444,
+            "y": 0.27888888888888885
+          },
+          {
+            "x": 0.6031944444444444,
+            "y": 0.3188888888888889
+          },
+          {
+            "x": 0.6531944444444444,
+            "y": 0.40888888888888886
+          },
+          {
+            "x": 0.6531944444444444,
+            "y": 0.538888888888889
+          },
+          {
+            "x": 0.6031944444444444,
+            "y": 0.6288888888888889
+          },
+          {
+            "x": 0.5131944444444444,
+            "y": 0.668888888888889
+          },
+          {
+            "x": 0.42319444444444443,
+            "y": 0.6288888888888889
+          },
+          {
+            "x": 0.37319444444444444,
+            "y": 0.538888888888889
+          },
+          {
+            "x": 0.37319444444444444,
+            "y": 0.40888888888888886
+          }
+        ]
+      },
+      "outputModules": {
+        "order": [
+          "achievements",
+          "danmaku",
+          "zazale",
+          "vote-prison",
+          "overtime",
+          "gift-menu",
+          "like-ranking"
+        ],
+        "enabled": {
+          "danmaku": true,
+          "zazale": true,
+          "vote-prison": true,
+          "overtime": false,
+          "gift-media": false,
+          "gift-menu": false,
+          "like-ranking": false
+        }
+      }
+    },
+    "portrait": null
+  },
+  "configurationPresets": {
+    "landscape": {
+      "version": 2,
+      "savedAt": "2026-11-24T19:11:33.344Z",
+      "config": {
+        "backgroundMusic": {
+          "keySound": false,
+          "giftMedia": true,
+          "resumeDelay": 0.5,
+          "players": [
+            {
+              "enabled": false,
+              "accelerator": "Control+F9",
+              "displayHotkey": "Ctrl + F9"
+            },
+            {
+              "enabled": false,
+              "accelerator": "",
+              "displayHotkey": "未设置快捷键"
+            }
+          ]
+        },
+        "vtsOrbit": {
+          "enabled": false,
+          "triggerMode": "all",
+          "minimumValue": 1,
+          "rules": [],
+          "animationMode": "impact",
+          "maxConcurrent": 3,
+          "orbitDurationMs": 4000,
+          "itemSize": 0.18,
+          "impactStrength": 1,
+          "impactMaxStrength": 3,
+          "clearHotkey": "",
+          "sounds": {
+            "flight": {
+              "enabled": true,
+              "path": "",
+              "volume": 0.7
+            },
+            "impact": {
+              "enabled": true,
+              "path": "",
+              "volume": 0.7
+            }
+          },
+          "calibrations": {},
+          "ui": {}
+        },
+        "vtsInteraction": {
+          "enabled": false,
+          "triggerMode": "all",
+          "minimumValue": 1,
+          "rules": [],
+          "animationMode": "impact",
+          "maxConcurrent": 3,
+          "orbitDurationMs": 5600,
+          "itemSize": 0.16,
+          "impactStrength": 1,
+          "impactMaxStrength": 3,
+          "clearHotkey": "",
+          "sounds": {
+            "flight": {
+              "enabled": true,
+              "path": "",
+              "volume": 0.15
+            },
+            "impact": {
+              "enabled": true,
+              "path": "",
+              "volume": 0.15
+            }
+          },
+          "calibrations": {
+            "ee5d8a63fee64f0cb281a2de7f63f868": {
+              "headX": 0.01,
+              "headY": 0.33,
+              "headWidth": 0.26,
+              "headHeight": 0.25,
+              "orbitHitOffsetX": 0,
+              "orbitHitOffsetY": -0.12,
+              "centerX": 0.01,
+              "centerY": 0,
+              "width": 0.7,
+              "height": 0.3,
+              "reference": {
+                "positionX": 0.014561653137207031,
+                "positionY": -0.7456992268562317,
+                "rotation": 360,
+                "size": -44.591548919677734,
+                "aspect": 1.1152416356877324
+              }
+            }
+          },
+          "ui": {
+            "animation": false,
+            "triggers": false,
+            "sender": false,
+            "sounds": false
+          },
+          "gravityEnabled": true,
+          "gravityStrength": 0.55,
+          "randomHeightEnabled": true,
+          "randomHeightMin": -0.15,
+          "randomHeightMax": 0.15,
+          "randomSpeedEnabled": true,
+          "randomSpeedMin": 90,
+          "randomSpeedMax": 110,
+          "randomTiltEnabled": true,
+          "randomTiltMin": -11.5,
+          "randomTiltMax": 11.5,
+          "orbitHorizontalAngle": 0,
+          "orbitVerticalAngle": -33,
+          "mode": "bonk-orbit",
+          "orbitExit": "persistent",
+          "orbitTurns": 2,
+          "senderStyle": {
+            "avatarEnabled": true,
+            "nameEnabled": true,
+            "defaultStyleVersion": 2,
+            "avatarSize": 48,
+            "nameSize": 36,
+            "fontFamily": "system-ui",
+            "nameColor": "#ffffff",
+            "strokeColor": "#111111",
+            "strokeWidth": 3,
+            "gap": 10,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        },
+        "roomInput": "https://live.douyin.com/507653833484",
+        "captureMode": "official-page",
+        "activeModule": "danmaku",
+        "overlay": {
+          "width": 1920,
+          "height": 1080,
+          "mouseThrough": false
+        },
+        "windows": {
+          "zazale": {
+            "width": 1280,
+            "height": 720
+          },
+          "stage": {
+            "width": 1080,
+            "height": 1920,
+            "x": 798,
+            "y": -1284
+          },
+          "background": {
+            "x": 798,
+            "y": -1284,
+            "width": 1080,
+            "height": 1920
+          }
+        },
+        "danmakuStage": {
+          "x": 25,
+          "y": 25,
+          "width": 1027,
+          "height": 1867
+        },
+        "outputModules": {
+          "foreground": [
+            "gift-media",
+            "danmaku",
+            "overtime",
+            "vote-prison",
+            "gift-menu",
+            "gift-queue"
+          ],
+          "background": [
+            "achievements",
+            "like-ranking"
+          ],
+          "enabled": {
+            "gift-media": false,
+            "danmaku": true,
+            "overtime": false,
+            "vote-prison": false,
+            "gift-menu": false,
+            "gift-queue": false,
+            "achievements": true,
+            "like-ranking": false
+          }
+        },
+        "giftMedia": {
+          "banner": {
+            "enabled": true,
+            "open": true,
+            "layout": {
+              "x": 0.5034722222222222,
+              "y": 0.1542592592592593,
+              "width": 0.6458333333333334,
+              "height": 0.1111111111111111
+            }
+          },
+          "rules": []
+        },
+        "giftMenu": {
+          "showCount": true,
+          "rules": [
+            {
+              "id": "817d6415-bce2-4e75-b6f0-dbb0e4da019b",
+              "giftId": "3992",
+              "giftName": "人气票",
+              "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/e9b7db267d0501b8963d8000c091e123.png~tplv-obj.png",
+              "actionText": "我爱上班",
+              "accelerator": "",
+              "style": null
+            },
+            {
+              "id": "fb488a2a-541e-44bb-9cce-8dcba7a6686c",
+              "giftId": "3481",
+              "giftName": "你最好看",
+              "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/4960c39f645d524beda5d50dc372510e.png~tplv-obj.png",
+              "actionText": "向上叹气",
+              "accelerator": "",
+              "style": null
+            }
+          ],
+          "layout": {
+            "x": 0.03518518518518519,
+            "y": 0.3405092592592591,
+            "width": 314.5360288506453,
+            "scale": 1.4383795961549315
+          },
+          "spacing": {
+            "padding": 16,
+            "rowGap": 12,
+            "iconSize": 69,
+            "iconTextGap": 12
+          },
+          "textStyle": {
+            "fontFamily": "system-ui",
+            "fontSize": 28,
+            "color": "#ffffff",
+            "strokeColor": "#000000",
+            "strokeWidth": 3
+          },
+          "feedback": {
+            "volume": 0.55
+          }
+        },
+        "likeRanking": {
+          "displayCount": 8,
+          "title": "点赞荣誉榜",
+          "showTitle": false,
+          "podiumOpacity": 100,
+          "layout": {
+            "x": 0.5601851851851851,
+            "y": 0.05760416666666667,
+            "width": 487.78971927120733,
+            "scale": 0.8845037018354117
+          },
+          "spacing": {
+            "avatarSize": 83,
+            "podiumHeight": 150,
+            "rowGap": 0,
+            "rowHeight": 46,
+            "sectionGap": 28,
+            "identityGap": 12
+          },
+          "textStyle": {
+            "fontFamily": "system-ui",
+            "fontSize": 15,
+            "color": "#f7f1e5",
+            "strokeColor": "#000000",
+            "strokeWidth": 2.5
+          },
+          "textStyles": {
+            "podiumName": {
+              "fontFamily": "system-ui",
+              "fontSize": 20,
+              "color": "#f7f1e5",
+              "strokeColor": "#000000",
+              "strokeWidth": 2.5
+            },
+            "podiumCount": {
+              "fontFamily": "system-ui",
+              "fontSize": 30,
+              "color": "#f7f1e5",
+              "strokeColor": "#000000",
+              "strokeWidth": 2.5
+            },
+            "podiumUnit": {
+              "fontFamily": "system-ui",
+              "fontSize": 31,
+              "color": "#f7f1e5",
+              "strokeColor": "#000000",
+              "strokeWidth": 2.5
+            },
+            "rowName": {
+              "fontFamily": "system-ui",
+              "fontSize": 36,
+              "color": "#f7f1e5",
+              "strokeColor": "#000000",
+              "strokeWidth": 2.5
+            },
+            "rowCount": {
+              "fontFamily": "system-ui",
+              "fontSize": 38,
+              "color": "#f7f1e5",
+              "strokeColor": "#000000",
+              "strokeWidth": 2.5
+            }
+          }
+        },
+        "editorLocks": {
+          "prison-guard": false,
+          "prison-saw": false,
+          "vote-prison": false,
+          "danmaku": false,
+          "overtime": false,
+          "gift-media:5b7e81d1-f8ce-4d12-a619-dc2be36ad756": true,
+          "gift-media:fcbfd267-4de7-481f-a310-913c1b7a50ec": true,
+          "like-ranking": false
+        },
+        "editorAngles": {},
+        "uiState": {
+          "collapse": {
+            "votePrisonGiftAnimation": false,
+            "votePrisonDisplay": false,
+            "votePrisonTypography": false,
+            "votePrisonAdvanced": false,
+            "votePrisonGuardPlacement": false,
+            "votePrisonSawPlacement": false,
+            "votePrisonGuard": false,
+            "backgroundMusic-keySound": false,
+            "backgroundMusic-giftMedia": false,
+            "giftMenu:spacing": false,
+            "giftMenu:style": false,
+            "likeRanking:display": false,
+            "likeRanking:layout": false,
+            "likeRanking:style": false,
+            "giftMenu:feedback": false,
+            "likeRanking:text-podiumName": true,
+            "likeRanking:text-rowName": true,
+            "likeRanking:text-rowCount": true,
+            "likeRanking:text-podiumUnit": false,
+            "likeRanking:text-podiumCount": true,
+            "vtsInteractionSetup": false,
+            "votePrisonDoorSound": false,
+            "speechExclusive": true,
+            "readDanmakuUserTemplate:84abe8d6-dc73-4c12-be73-95098e1d1e63": true,
+            "readDanmakuUserTemplate:66aff740-f38a-4b26-b8e7-42ef9ecd2ccd": true
+          }
+        },
+        "videoOutput": {
+          "sources": {
+            "foreground": {
+              "fps": 30,
+              "name": "Gugu - Foreground"
+            },
+            "background": {
+              "fps": 30,
+              "name": "Gugu - Background"
+            }
+          },
+          "spout": {
+            "sources": {
+              "foreground": false,
+              "background": false
+            }
+          },
+          "ndi": {
+            "sources": {
+              "foreground": false,
+              "background": false
+            }
+          }
+        },
+        "windowState": {
+          "zazaleVisible": false,
+          "danmakuVisible": false,
+          "stageVisible": false,
+          "stageVisibilityConfigured": true
+        },
+        "audio": {
+          "outputDeviceId": "default"
+        },
+        "keySound": {
+          "volume": 100,
+          "fileVolumes": {},
+          "bindings": [],
+          "stopHotkey": {
+            "accelerator": "F2",
+            "displayHotkey": "F2"
+          }
+        },
+        "readDanmaku": {
+          "enabled": false,
+          "voice": "zh-CN-XiaoyiNeural",
+          "rate": 0,
+          "volume": 100,
+          "maxLength": 100,
+          "maxQueueSize": 20,
+          "dedupeSeconds": 3,
+          "messageTypes": {
+            "chat": true,
+            "gift": true,
+            "enter": false,
+            "like": false,
+            "follow": false
+          },
+          "templates": {
+            "chat": "{user}喵喵到：{text}",
+            "gift": "{user}把{count}个{gift}啪叽一下甩到咕咕脸上",
+            "enter": "{user}蹦蹦跳跳的进入直播间",
+            "like": "{user}在猛戳咕咕的脸蛋",
+            "follow": "{user}关注了一个小可爱"
+          },
+          "userTemplates": []
+        },
+        "votePrison": {
+          "giftAnimationEnabled": true,
+          "giftAnimationRapid": true,
+          "giftAnimationRegionWidth": 30,
+          "giftAnimationRegionHeight": 24,
+          "giftAnimationScale": 1.3,
+          "giftAnimationX": 50,
+          "giftAnimationY": 50,
+          "giftAnimationVolume": 0.8,
+          "jailSoundVolume": 1,
+          "releaseSoundVolume": 1,
+          "freeLabel": "夸夸咕咕",
+          "jailLabel": "关进监狱",
+          "freeCommand": "放过",
+          "jailCommand": "关进监狱",
+          "freeGiftName": "小心心",
+          "freeGiftId": "",
+          "freeGiftIcon": "",
+          "freeGiftVotes": 1,
+          "jailGiftName": "抖音",
+          "jailGiftId": "",
+          "jailGiftIcon": "",
+          "jailGiftVotes": 1,
+          "freeLimit": 88,
+          "jailLimit": 88,
+          "rescueLikesEnabled": true,
+          "rescueLikeTarget": 1500,
+          "sawProgress": 1,
+          "sawSoundVolume": 0.55,
+          "linkOvertime": true,
+          "sawX": 0.7051851851851854,
+          "sawY": 0.5614209401709402,
+          "sawScale": 4.4,
+          "guardEnabled": true,
+          "guardGiftName": "暮光星辰",
+          "guardGiftId": "13564",
+          "guardGiftIcon": "https://p11-webcast.douyinpic.com/img/webcast/9a515c9e4e0a2643656466486b98afbe.png~tplv-obj.png",
+          "guardGiftCount": 1,
+          "guardVtsEnabled": true,
+          "guardVtsStrength": 1,
+          "guardSoundPath": "",
+          "guardSoundVolume": 0.8,
+          "guardX": 0.7847222222222222,
+          "guardY": 0.5426504629629629,
+          "guardScale": 2.38,
+          "guardHitX": 0.5222222222222223,
+          "guardHitY": 0.28483796296296293,
+          "rescueGiftEnabled": true,
+          "rescueGiftCount": 2,
+          "rescueGiftName": "爱你哟",
+          "rescueGiftId": "3621",
+          "rescueGiftIcon": "https://p3-webcast.douyinpic.com/img/webcast/790f5f4640442c68acb71baf681ed723.png~tplv-obj.png",
+          "rescueGiftIconScale": 1,
+          "voteGiftIconScale": 1,
+          "durationMs": 5000,
+          "animationDelayMs": 1500,
+          "audioDurationMs": 2208,
+          "releaseDurationMs": 1488,
+          "animationSpeed": 1,
+          "voteAreaScale": 1.105965853471551,
+          "voteScale": 2.15,
+          "resultScale": 1,
+          "resultImages": {
+            "imprisoned": "",
+            "free": "",
+            "rescued": ""
+          },
+          "barsScale": 3,
+          "fontFamily": "system-ui",
+          "fontColor": "#ffffff",
+          "fontSize": 61,
+          "fontPosition": "above",
+          "fontOutline": true,
+          "fontOutlineWidth": 6,
+          "fontOutlineColor": "#17202b",
+          "fontShadowColor": "#000000",
+          "autoRelease": true,
+          "repeatAnimation": true,
+          "fontOpacity": 1,
+          "pkBackgroundOpacity": 1,
+          "barOpacity": 1
+        },
+        "votePrisonPosition": {
+          "x": 0.49168906810035856,
+          "y": 0.6883355502828109
+        },
+        "overtime": {
+          "initialSeconds": "9000",
+          "giftRules": [
+            {
+              "id": "84e72006-dbcf-4950-ab26-aba5933a51a9",
+              "name": "随机加减班",
+              "displayText": "随机加减班",
+              "giftId": "2001",
+              "giftName": "玫瑰",
+              "giftIcon": "https://p3-webcast.douyinpic.com/img/webcast/96e9bc9717d926732e37351fae827813.png~tplv-obj.png",
+              "enabled": true,
+              "operation": "random",
+              "value": "0",
+              "unit": "seconds",
+              "randomMin": "-30",
+              "randomMax": "30"
+            },
+            {
+              "id": "ece94dda-7ab0-4c51-bf11-7b959a042ed9",
+              "name": "",
+              "displayText": "减半",
+              "giftId": "3447",
+              "giftName": "亲吻",
+              "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/7e5ffdd6b8ba48e2f4f5b79fb9c1259c.png~tplv-obj.png",
+              "enabled": true,
+              "operation": "divide",
+              "value": "2",
+              "unit": "seconds",
+              "randomMin": "-30",
+              "randomMax": "30"
+            },
+            {
+              "id": "455c9bb7-490c-426e-8466-cdcbc63417f9",
+              "name": "",
+              "displayText": "翻倍",
+              "giftId": "436",
+              "giftName": "Thuglife",
+              "giftIcon": "https://p3-webcast.douyinpic.com/img/webcast/eee04e798ad7f08c9faf577f52e258f9.png~tplv-obj.png",
+              "enabled": true,
+              "operation": "multiply",
+              "value": "2",
+              "unit": "seconds",
+              "randomMin": "-30",
+              "randomMax": "30"
+            },
+            {
+              "id": "b49b7b22-dd03-480d-ae43-515b118370c5",
+              "name": "",
+              "displayText": "÷4000",
+              "giftId": "16224",
+              "giftName": "一千零一夜",
+              "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/186bbce6577d7b6ec998aa6d8f295e92.png~tplv-obj.png",
+              "enabled": true,
+              "operation": "divide",
+              "value": "4000",
+              "unit": "seconds",
+              "randomMin": "-30",
+              "randomMax": "30"
+            },
+            {
+              "id": "2b6ee6cd-2b84-469d-9b21-80b177f3d2a9",
+              "name": "",
+              "displayText": "咕别想下班辣！x4096",
+              "giftId": "4353",
+              "giftName": "跑车",
+              "giftIcon": "https://p3-webcast.douyinpic.com/img/webcast/a44104d2d61cc1868495ea9a58ced24f.png~tplv-obj.png",
+              "enabled": true,
+              "operation": "multiply",
+              "value": "4096",
+              "unit": "seconds",
+              "randomMin": "-30",
+              "randomMax": "30"
+            }
+          ],
+          "likeRule": {
+            "enabled": true,
+            "operation": "multiply",
+            "value": "2",
+            "unit": "seconds",
+            "threshold": "10000",
+            "label": "点赞"
+          },
+          "giftAnimation": {
+            "enabled": true,
+            "volume": 1,
+            "rapid": false,
+            "minDiamonds": "0",
+            "regionWidth": 30,
+            "regionHeight": 24,
+            "scale": 2,
+            "centerX": 50,
+            "centerY": 50
+          },
+          "resumeOnGift": false,
+          "customUnits": [],
+          "display": {
+            "historyCount": 2,
+            "fontSize": 48,
+            "color": "#ffffff",
+            "finishedText": "下班啦~",
+            "frame": {
+              "enabled": false,
+              "title": "加班机",
+              "color": "#000000",
+              "width": 3,
+              "radius": 12
+            },
+            "title": {
+              "fontSize": 22,
+              "fontFamily": "system-ui",
+              "color": "#ffffff",
+              "outlineEnabled": false,
+              "outlineWidth": 2,
+              "outlineColor": "#000000"
+            },
+            "rules": {
+              "fontFamily": "system-ui",
+              "outlineEnabled": true,
+              "outlineWidth": 3,
+              "outlineColor": "#000000",
+              "scale": 1.7,
+              "perRow": 2,
+              "color": "#ffffff"
+            },
+            "likes": {
+              "fontFamily": "system-ui",
+              "fontSize": 22,
+              "color": "#ffffff"
+            },
+            "countdown": {
+              "fontFamily": "system-ui",
+              "outlineEnabled": true,
+              "outlineWidth": 5,
+              "outlineColor": "#000000",
+              "color": "#ffffff"
+            },
+            "history": {
+              "fontFamily": "system-ui",
+              "outlineEnabled": true,
+              "outlineWidth": 3,
+              "outlineColor": "#000000",
+              "fontSize": 18,
+              "color": "#ffffff"
+            },
+            "prisonNotice": {
+              "fontSize": 36,
+              "fontFamily": "system-ui",
+              "color": "#ffffff",
+              "outlineEnabled": true,
+              "outlineWidth": 2,
+              "outlineColor": "#000000"
+            }
+          },
+          "position": {
+            "x": 0.2586787603721707,
+            "y": 0.009259259259259259
+          },
+          "width": 529.2111486765799,
+          "ui": {
+            "collapse": {
+              "rules": false,
+              "like": false,
+              "appearance": false
+            }
+          },
+          "scale": 1.3705569920258498
+        },
+        "overtimeSession": {
+          "remainingSeconds": "9000",
+          "status": "idle",
+          "likesProgress": "0",
+          "history": []
+        },
+        "impact": {
+          "vtsCalibrations": {},
+          "rules": [],
+          "rulesOnlyGifts": false,
+          "hitCountMode": "amount",
+          "fixedHitCount": 1,
+          "amountHitMultiplier": 1,
+          "minimumGapMs": 120,
+          "giftSize": 0.77,
+          "throwDuration": 0.95,
+          "flightSpeed": 1.18,
+          "fallSpeed": 1.03,
+          "throwAngleMin": -38,
+          "throwAngleMax": 38,
+          "spinSpeedMin": 1.5,
+          "spinSpeedMax": 5,
+          "physicsFPS": 60,
+          "physicsGravity": 1,
+          "physicsReverse": false,
+          "physicsHorizontal": 1,
+          "physicsVertical": 1,
+          "hitSound": {
+            "mode": "default",
+            "path": "",
+            "volume": 0.8,
+            "outputDeviceId": "default"
+          },
+          "returnSpeed": 0.12
+        },
+        "target": {
+          "points": [
+            {
+              "x": 0.45438134707287925,
+              "y": 0.35819702089924266
+            },
+            {
+              "x": 0.5016035692951015,
+              "y": 0.3297247986770204
+            },
+            {
+              "x": 0.5495202359617684,
+              "y": 0.35819702089924266
+            },
+            {
+              "x": 0.5578535692951017,
+              "y": 0.4179192431214649
+            },
+            {
+              "x": 0.5578535692951017,
+              "y": 0.5137525764547982
+            },
+            {
+              "x": 0.5509091248506572,
+              "y": 0.5859747986770204
+            },
+            {
+              "x": 0.5002146804062126,
+              "y": 0.6269470208992426
+            },
+            {
+              "x": 0.45090912485065715,
+              "y": 0.5873636875659093
+            },
+            {
+              "x": 0.4467424581839905,
+              "y": 0.5193081320103538
+            },
+            {
+              "x": 0.4536869026284349,
+              "y": 0.4200025764547982
+            }
+          ]
+        },
+        "vts": {
+          "url": "ws://localhost:8001",
+          "impact": {
+            "horizontalParameters": [
+              "FaceAngleX",
+              "FaceAngleZ",
+              "FacePositionX"
+            ],
+            "verticalParameters": [
+              "FaceAngleY"
+            ],
+            "flinchRatio": 1,
+            "returnSpeed": 0.2,
+            "reverseX": false,
+            "reverseY": false
+          }
+        },
+        "danmakuConfig": {
+          "roomId": "",
+          "douyinId": "",
+          "douyinIdHistory": [],
+          "resolvedRoomId": "",
+          "socketUrl": "ws://localhost:1088/ws",
+          "cloudServiceBaseUrl": "http://dzw.ddns.net:23333",
+          "controlScale": 1,
+          "mouseIgnore": false,
+          "showOverlay": true,
+          "messages": {
+            "chat": true,
+            "gift": true,
+            "starGuard": false,
+            "member": false,
+            "like": false,
+            "enter": false,
+            "follow": false,
+            "other": false
+          },
+          "visual": {
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "cardWidth": 420,
+            "opacity": 0.41,
+            "avatarOpacity": 1,
+            "labelOpacity": 1,
+            "borderOpacity": 1,
+            "contentOpacity": 1,
+            "scale": 1,
+            "gap": 12,
+            "maxVisible": 8,
+            "displayDurationEnabled": false,
+            "displayDurationSeconds": 12,
+            "fullscreenRandomSize": 16,
+            "fullscreenRandomHoldSeconds": 15,
+            "badgeSize": 9,
+            "labelTextPercent": 100,
+            "avatarSize": 64,
+            "consumeBadgeSize": 44,
+            "memberEmojiScale": 490,
+            "memberEmojiBoxScale": 70,
+            "showIdentityBadges": true,
+            "cardSkin": "fullscreenRandom",
+            "themeTextStyles": {
+              "tier": {
+                "nickname": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#f7d777",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "whiteFox": {
+                "nickname": {
+                  "color": "#30343a",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#30343a",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#30343a",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#30343a",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#9a5c00",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "frostGlass": {
+                "nickname": {
+                  "color": "#152334",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#152334",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#152334",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#152334",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#0c6c9b",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "sakura": {
+                "nickname": {
+                  "color": "#3a2430",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#3a2430",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#3a2430",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#3a2430",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#c62865",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "cyber": {
+                "nickname": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#f7d777",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "fullscreenRandom": {
+                "nickname": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 51,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 44,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 40,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 36,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#f7d777",
+                  "fontFamily": "system-ui",
+                  "fontSize": 36,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "transparent": {
+                "nickname": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#f7d777",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              }
+            },
+            "themeVisualSettings": {
+              "tier": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": true,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 41,
+                "memberEmojiScale": 208
+              },
+              "whiteFox": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 32,
+                "memberEmojiScale": 400
+              },
+              "frostGlass": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 32,
+                "memberEmojiScale": 400
+              },
+              "sakura": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 32,
+                "memberEmojiScale": 400
+              },
+              "cyber": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 32,
+                "memberEmojiScale": 400
+              },
+              "fullscreenRandom": {
+                "opacity": 0.41,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 16,
+                "fullscreenRandomHoldSeconds": 15,
+                "fullscreenRandomMotion": 8,
+                "giftActionText": "送出",
+                "fullscreenRandomShowAvatar": true,
+                "fullscreenRandomShowConsumeBadge": true,
+                "badgeSize": 9,
+                "labelTextPercent": 100,
+                "avatarSize": 64,
+                "consumeBadgeSize": 44,
+                "memberEmojiScale": 490
+              },
+              "transparent": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 32,
+                "memberEmojiScale": 400
+              }
+            },
+            "themeCss": {
+              "tier": ":root {\n  --base-card-radius: 8px;\n  --base-card-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);\n}\n\n.danmakuCard.skin-tier {\n  border-radius: var(--base-card-radius);\n  box-shadow: var(--base-card-shadow);\n  background-image: url(\"theme://tier/sheen.svg\"), linear-gradient(135deg, var(--tier-bg), var(--tier-bg));\n  background-repeat: no-repeat, no-repeat;\n  background-position: right top, center;\n  background-size: 180px 90px, cover;\n}",
+              "whiteFox": ":root {\n  --gugu-card-bg: #fdfdfd;\n  --gugu-card-bg-rgb: 253, 253, 253;\n  --gugu-card-text: #30343a;\n  --gugu-card-border: #2f343b;\n  --gugu-card-border-width: 4px;\n  --gugu-card-side-width: 92px;\n  --gugu-card-gap: 14px;\n  --gugu-card-margin-top: 66px;\n  --gugu-card-radius: 20px;\n  --gugu-card-shadow: 0 16px 34px rgba(0, 0, 0, .2);\n  --gugu-avatar-size: 70px;\n}\n\n.guguFrameShape {\n  fill: rgba(var(--gugu-card-bg-rgb), var(--card-opacity));\n  stroke: var(--gugu-card-border);\n  stroke-width: var(--gugu-card-border-width);\n}\n\n.danmakuCard.skin-whiteFox .avatar {\n  box-shadow: inset 0 0 0 2px rgba(255,255,255,.86);\n}",
+              "frostGlass": "/* Ice prism · 4.6.3 */\n.danmakuCard.skin-frostGlass {\n  --template-design: ice-prism;\n  --frost-bg-rgb: 229, 244, 255;\n  --frost-border-rgb: 137, 203, 236;\n  border: 1px solid rgba(var(--frost-border-rgb), calc(.8 * var(--border-opacity)));\n  border-radius: 22px 8px 22px 8px;\n  padding: 18px 22px;\n  column-gap: 18px;\n  background:\n    radial-gradient(ellipse at 2% 0%, rgba(255,255,255,calc(.88 * var(--card-opacity))), transparent 64%),\n    linear-gradient(125deg, rgba(var(--frost-bg-rgb),calc(.92 * var(--card-opacity))), rgba(205,230,247,calc(.82 * var(--card-opacity))));\n  box-shadow: 0 12px 30px rgba(11,47,74,calc(.18 * var(--card-opacity))), inset 0 1px 0 rgba(255,255,255,calc(.9 * var(--border-opacity)));\n  backdrop-filter: blur(calc(18px * var(--card-opacity))) saturate(calc(1 + .15 * var(--card-opacity)));\n  isolation: isolate;\n}\n.danmakuCard.skin-frostGlass:not(.customThemeCard)::before {\n  content: \"\";\n  position: absolute;\n  inset: 5px;\n  width: auto;\n  border-radius: 17px 4px 17px 4px;\n  background:\n    linear-gradient(90deg, #fff, #93d4f0) left top / 54px 1px no-repeat,\n    linear-gradient(#fff, #93d4f0) left top / 1px 22px no-repeat,\n    linear-gradient(90deg, #7abada, #fff) right bottom / 54px 1px no-repeat,\n    linear-gradient(#7abada, #fff) right bottom / 1px 22px no-repeat;\n  opacity: var(--border-opacity);\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-frostGlass::after {\n  content: \"\";\n  position: absolute;\n  top: 10px;\n  right: 12px;\n  width: 34px;\n  height: 34px;\n  background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(116,194,233,.12));\n  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);\n  opacity: calc(.65 * var(--border-opacity));\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-frostGlass:not(.customThemeCard) .cardBody {\n  position: relative;\n  z-index: 1;\n  gap: 10px;\n  width: max(0px,calc(var(--card-width) - var(--avatar-size,48px) - 68px));\n  max-width: max(0px,calc(100vw - var(--avatar-size,48px) - 132px));\n}\n.danmakuCard.skin-frostGlass .cardMeta { margin-bottom: 0; }\n.danmakuCard.skin-frostGlass .avatar {\n  box-sizing: border-box;\n  border: 3px solid rgba(255,255,255,calc(.85 * var(--border-opacity)));\n  border-radius: 18px 6px 18px 6px;\n  box-shadow: 0 3px 10px rgba(43,116,155,calc(.18 * var(--border-opacity)));\n}\n.danmakuCard.skin-frostGlass .giftInlineLine {\n  width: fit-content;\n  padding: 7px 11px;\n  border: 1px solid rgba(113,180,215,calc(.35 * var(--border-opacity)));\n  border-radius: 10px 4px 10px 4px;\n  background: rgba(255,255,255,calc(.48 * var(--card-opacity)));\n}\n.danmakuCard.skin-frostGlass .giftInlineCount { padding-inline: 5px; }\n",
+              "sakura": "/* Cherry fizz · 4.6.3 */\n.danmakuCard.skin-sakura {\n  --template-design: cherry-fizz;\n  --sakura-bg-rgb: 255, 248, 245;\n  --sakura-border-rgb: 240, 167, 180;\n  border: 1px solid rgba(var(--sakura-border-rgb),calc(.8 * var(--border-opacity)));\n  border-radius: 28px 28px 28px 9px;\n  padding: 18px 22px;\n  column-gap: 18px;\n  background:\n    radial-gradient(ellipse at 0% 100%, rgba(255,210,224,calc(.7 * var(--card-opacity))), transparent 62%),\n    linear-gradient(112deg, rgba(var(--sakura-bg-rgb),calc(.98 * var(--card-opacity))), rgba(255,239,240,calc(.94 * var(--card-opacity))));\n  box-shadow: 0 10px 28px rgba(99,31,53,calc(.16 * var(--card-opacity))), inset 0 2px 0 rgba(255,255,255,calc(.85 * var(--border-opacity)));\n  isolation: isolate;\n}\n.danmakuCard.skin-sakura:not(.customThemeCard)::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  width: auto;\n  border-radius: inherit;\n  background:\n    radial-gradient(circle at calc(100% - 48px) 19px, transparent 3px, rgba(234,137,158,.45) 3.5px 4.5px, transparent 5px),\n    radial-gradient(circle at calc(100% - 24px) 40px, rgba(255,255,255,.9) 0 4px, transparent 4.5px),\n    radial-gradient(circle at calc(100% - 76px) 10px, rgba(255,255,255,.9) 0 2px, transparent 2.5px),\n    linear-gradient(90deg, #e85c7e, #ffb6bb) 22px bottom / 58px 3px no-repeat;\n  opacity: var(--border-opacity);\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-sakura::after {\n  content: \"\";\n  position: absolute;\n  top: 12px;\n  right: 13px;\n  width: 23px;\n  height: 23px;\n  background:\n    radial-gradient(circle at 6px 16px, #ed7591 0 4px, transparent 4.5px),\n    radial-gradient(circle at 17px 16px, #d8466d 0 4px, transparent 4.5px),\n    linear-gradient(63deg, transparent 45%, #739c73 46% 54%, transparent 55%) 4px 1px / 8px 13px no-repeat,\n    linear-gradient(-40deg, transparent 45%, #739c73 46% 54%, transparent 55%) 11px 1px / 8px 13px no-repeat;\n  opacity: calc(.8 * var(--border-opacity));\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-sakura:not(.customThemeCard) .cardBody {\n  position: relative;\n  z-index: 1;\n  gap: 10px;\n  width: max(0px,calc(var(--card-width) - var(--avatar-size,48px) - 68px));\n  max-width: max(0px,calc(100vw - var(--avatar-size,48px) - 132px));\n}\n.danmakuCard.skin-sakura .cardMeta { margin-bottom: 0; }\n.danmakuCard.skin-sakura .avatar {\n  box-sizing: border-box;\n  border: 3px solid rgba(255,255,255,var(--border-opacity));\n  border-radius: 50%;\n  box-shadow: 0 0 0 2px rgba(224,123,146,calc(.65 * var(--border-opacity))), 0 4px 10px rgba(167,67,90,calc(.12 * var(--border-opacity)));\n}\n.danmakuCard.skin-sakura .giftInlineLine {\n  width: fit-content;\n  padding: 7px 11px;\n  border: 1px solid rgba(227,124,150,calc(.3 * var(--border-opacity)));\n  border-radius: 16px 16px 16px 5px;\n  background: rgba(255,215,225,calc(.65 * var(--card-opacity)));\n}\n.danmakuCard.skin-sakura .giftInlineCount { padding-inline: 5px; }\n",
+              "cyber": "/* Neon terminal · 4.6.3 */\n.danmakuCard.skin-cyber {\n  --template-design: neon-terminal;\n  --cyber-bg-rgb: 12, 15, 31;\n  --cyber-border-rgb: 87, 216, 232;\n  border: 1px solid rgba(var(--cyber-border-rgb),calc(.55 * var(--border-opacity)));\n  border-radius: 4px 18px 4px 18px;\n  padding: 18px 22px;\n  column-gap: 18px;\n  background:\n    linear-gradient(100deg, rgba(36,65,83,calc(.26 * var(--card-opacity))), transparent 58%),\n    linear-gradient(135deg, rgba(var(--cyber-bg-rgb),calc(.96 * var(--card-opacity))), rgba(24,18,43,calc(.94 * var(--card-opacity))));\n  box-shadow: 0 12px 28px rgba(0,0,0,calc(.3 * var(--card-opacity))), 0 0 18px rgba(62,199,221,calc(.1 * var(--border-opacity))), inset 0 1px 0 rgba(134,239,255,calc(.12 * var(--border-opacity)));\n  isolation: isolate;\n}\n.danmakuCard.skin-cyber:not(.customThemeCard)::before {\n  content: \"\";\n  position: absolute;\n  inset: -1px;\n  width: auto;\n  border-radius: inherit;\n  background:\n    linear-gradient(90deg, #7bf1ff, #3a9ea9) left top / 58px 2px no-repeat,\n    linear-gradient(#7bf1ff, #3a9ea9) left top / 2px 26px no-repeat,\n    linear-gradient(90deg, #9167d8, #e18bff) right bottom / 58px 2px no-repeat,\n    linear-gradient(#9167d8, #e18bff) right bottom / 2px 26px no-repeat;\n  opacity: var(--border-opacity);\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-cyber::after {\n  content: \"\";\n  position: absolute;\n  top: 11px;\n  right: 13px;\n  width: 42px;\n  height: 4px;\n  transform: skewX(-30deg);\n  background: repeating-linear-gradient(90deg, #b48ae8 0 8px, transparent 8px 12px);\n  opacity: calc(.65 * var(--border-opacity));\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-cyber:not(.customThemeCard) .cardBody {\n  position: relative;\n  z-index: 1;\n  gap: 10px;\n  width: max(0px,calc(var(--card-width) - var(--avatar-size,48px) - 68px));\n  max-width: max(0px,calc(100vw - var(--avatar-size,48px) - 132px));\n}\n.danmakuCard.skin-cyber .cardMeta { margin-bottom: 0; }\n.danmakuCard.skin-cyber .avatar {\n  box-sizing: border-box;\n  border: 2px solid rgba(104,226,243,calc(.8 * var(--border-opacity)));\n  border-radius: 9px 3px 9px 3px;\n  box-shadow: 3px 3px 0 rgba(172,111,219,calc(.45 * var(--border-opacity)));\n}\n.danmakuCard.skin-cyber .giftInlineLine {\n  width: fit-content;\n  padding: 7px 11px;\n  border: 1px solid rgba(139,112,209,calc(.6 * var(--border-opacity)));\n  border-radius: 3px 10px 3px 10px;\n  background: linear-gradient(90deg, rgba(36,79,99,calc(.5 * var(--card-opacity))), rgba(75,40,105,calc(.45 * var(--card-opacity))));\n}\n.danmakuCard.skin-cyber .giftInlineCount { padding-inline: 5px; }\n",
+              "fullscreenRandom": ":root {\n  --fullscreen-random-bg-rgb: 8, 13, 22;\n  --fullscreen-random-bg-alpha: 0.56;\n  --fullscreen-random-border-rgb: 214, 183, 91;\n  --fullscreen-random-border-alpha: 0.2;\n  --fullscreen-random-name: #f7d777;\n  --fullscreen-random-text: #dce7f6;\n  --fullscreen-random-message: #c9f7ef;\n  --fullscreen-random-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);\n}",
+              "transparent": ".danmakuCard.skin-transparent {\n  background: transparent !important;\n  border-color: transparent !important;\n  box-shadow: none !important;\n  backdrop-filter: none !important;\n}\n\n.danmakuCard.skin-transparent.isGlow {\n  box-shadow: none !important;\n}\n\n.danmakuCard.skin-transparent:not(.skin-whiteFox):not(.customThemeCard)::before {\n  content: none !important;\n}\n\n.danmakuCard.skin-transparent .skinMark {\n  display: none !important;\n}"
+            },
+            "customThemes": [],
+            "fullscreenRandomBadgeEffects": {
+              "level0to1": {
+                "name": "绿色外圈",
+                "enabled": true,
+                "mode": "gold",
+                "width": 6,
+                "color": "#006151",
+                "speed": 0,
+                "minLevel": 0,
+                "maxLevel": 1
+              },
+              "level2to8": {
+                "name": "橙色外圈",
+                "enabled": true,
+                "mode": "gold",
+                "width": 6,
+                "color": "#8f4000",
+                "speed": 0,
+                "minLevel": 2,
+                "maxLevel": 6
+              },
+              "level9to15": {
+                "name": "彩色动态渐变框",
+                "enabled": true,
+                "mode": "gradient",
+                "width": 6,
+                "color": "#f6c453",
+                "speed": 1.8,
+                "minLevel": 7,
+                "maxLevel": 9
+              },
+              "level16to30": {
+                "name": "心电图动态渐变框",
+                "enabled": true,
+                "mode": "gradient",
+                "width": 6,
+                "color": "#f6c453",
+                "speed": 2.4,
+                "minLevel": 10,
+                "maxLevel": 15,
+                "heartbeatEnabled": true,
+                "obfuscatedEnabled": false,
+                "heartbeatInterval": 1,
+                "heartbeatStrength": 54,
+                "heartbeatHeartSize": 56
+              },
+              "upperLevel16to30": {
+                "name": "黑白乱码框",
+                "enabled": true,
+                "mode": "gradient",
+                "width": 6,
+                "color": "#f6c453",
+                "speed": 2.4,
+                "minLevel": 16,
+                "maxLevel": 30,
+                "heartbeatEnabled": false,
+                "obfuscatedEnabled": true
+              }
+            },
+            "uiCollapse": {
+              "details:0:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:1:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:2:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:3:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:4:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:5:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:6:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:8:advancedBox.advancedSettingsBox": false,
+              "details:13:tierEditor.fullscreenRandomBadgeEditor": false,
+              "details:15:tierEditor.fullscreenRandomBadgeEditor": false,
+              "details:16:tierEditor.fullscreenRandomBadgeEditor": false,
+              "details:14:tierEditor.fullscreenRandomBadgeEditor": false,
+              "exclusive-rocket-settings": false,
+              "exclusive-moon-settings": false,
+              "details:10:tierEditor": false,
+              "details:11:tierEditor": false,
+              "details:12:tierEditor": false,
+              "details:9:tierEditor": false,
+              "audience-level-effects-settings": false,
+              "exclusive-users-settings": true,
+              "special-user:09a52e53-d516-4a94-941d-fe34627a14da": false,
+              "special-user:594e077a-3616-4876-a816-3c9bf06ce16a": false,
+              "special-user:32543d86-8880-40f1-b39e-7b35ba54b3cf": false,
+              "special-user:51b96b52-267e-4d79-871d-cd4f9d0aa84a": false,
+              "special-user:464f7264-46ee-45a8-8976-5651bd47bac1": false,
+              "dual-form-border-settings": false,
+              "special-user:20edf7b2-150b-40d8-911d-5b61bf0cd51b": false,
+              "special-user:dace9145-484c-440c-8098-02d9d596647b": false,
+              "special-user:a1368b06-b54c-490a-b318-7f9d666f998a": false,
+              "special-user:2b8e2d64-1a1a-4fbd-9c94-c93d0826972e": true,
+              "special-user:b177e8fc-768b-4698-892f-f915b6848cc8": false,
+              "special-user:d4aa9581-3d02-4f56-a7be-e7289a0282f9": false,
+              "special-user:2487d63b-77bc-4b55-8a03-a6351c183a73": false,
+              "special-user:c671059e-74f9-4d7e-97de-ad67b65ad84b": false,
+              "special-user:744d6ad4-c187-4d53-b03c-79783ee1f8d7": false,
+              "special-user:e1418dfb-06ea-4ae5-b90b-9cb2699b7c8e": false,
+              "special-user:e34d7da1-046d-44e8-9d3e-70dea0e57bd9": false,
+              "special-user:06e5a9d9-4135-4944-ac14-48b67661d1d2": false,
+              "special-user:e73dccf7-410e-4e04-aba0-f704b87f5c90": false,
+              "special-user:dfb33c7c-7be9-4b2f-ab97-e5e973229bef": false,
+              "special-user:a681a828-4500-43b0-bcc0-1d9bddeaaadc": false,
+              "special-user:35a13b7e-4a2a-45ff-b2ff-aee64d9926ad": false,
+              "theme-effects-settings": false
+            },
+            "giftActionText": "送出",
+            "fullscreenRandomShowAvatar": true,
+            "fullscreenRandomShowConsumeBadge": true,
+            "fullscreenRandomMotion": 8,
+            "themeEffects": {
+              "tier": {
+                "ornamentsEnabled": true,
+                "rocketEnabled": true,
+                "moonEnabled": true,
+                "crownEnabled": true,
+                "moonBoatEnabled": true,
+                "tierEffectsEnabled": true,
+                "borderEffectsEnabled": true,
+                "dualFormEnabled": true,
+                "cowboyEnabled": false
+              },
+              "fullscreenRandom": {
+                "ornamentsEnabled": false,
+                "rocketEnabled": false,
+                "moonEnabled": false,
+                "crownEnabled": false,
+                "moonBoatEnabled": false,
+                "tierEffectsEnabled": true,
+                "borderEffectsEnabled": true,
+                "dualFormEnabled": false,
+                "cowboyEnabled": false
+              }
+            },
+            "identityBadges": {
+              "guard": {
+                "text": "星守护",
+                "fontFamily": "system-ui",
+                "fontSize": 28,
+                "color": "#ffffff",
+                "background": "#3a2f93",
+                "opacity": 1,
+                "outlineWidth": 2,
+                "outlineColor": "#000000",
+                "borderWidth": 2.5,
+                "borderColor": "#000000",
+                "radius": 5,
+                "paddingX": 7,
+                "paddingY": 3
+              },
+              "member": {
+                "text": "会员",
+                "fontFamily": "system-ui",
+                "fontSize": 32,
+                "color": "#ffffff",
+                "background": "#eb247a",
+                "opacity": 1,
+                "outlineWidth": 2,
+                "outlineColor": "#000000",
+                "borderWidth": 2.5,
+                "borderColor": "#000000",
+                "radius": 5,
+                "paddingX": 7,
+                "paddingY": 3
+              }
+            }
+          },
+          "fanTiers": [
+            {
+              "id": "none",
+              "name": "咕？",
+              "minLevel": 0,
+              "maxLevel": 1,
+              "accentColor": "#00a87e",
+              "backgroundColor": "rgba(35, 42, 55, 0.82)",
+              "borderColor": "rgba(148, 163, 184, 0.35)",
+              "textColor": "#f8fafc",
+              "glow": false,
+              "enableEffects": true,
+              "animation": "float"
+            },
+            {
+              "id": "bronze",
+              "name": "咕咕团长",
+              "minLevel": 2,
+              "maxLevel": 6,
+              "accentColor": "#a86b00",
+              "backgroundColor": "rgba(10, 63, 61, 0.82)",
+              "borderColor": "rgba(45, 212, 191, 0.42)",
+              "textColor": "#ecfeff",
+              "glow": false,
+              "enableEffects": true,
+              "animation": "float"
+            },
+            {
+              "id": "silver",
+              "name": "咕的老大",
+              "minLevel": 7,
+              "maxLevel": 9,
+              "accentColor": "#4a0094",
+              "backgroundColor": "rgba(79, 47, 8, 0.86)",
+              "borderColor": "rgba(251, 191, 36, 0.55)",
+              "textColor": "#fff7ed",
+              "glow": true,
+              "enableEffects": true,
+              "animation": "slide"
+            },
+            {
+              "id": "gold",
+              "name": "咕咕宗师",
+              "minLevel": 10,
+              "maxLevel": 30,
+              "accentColor": "#750044",
+              "backgroundColor": "rgba(83, 19, 42, 0.88)",
+              "borderColor": "rgba(244, 63, 94, 0.62)",
+              "textColor": "#fff1f2",
+              "glow": true,
+              "enableEffects": true,
+              "animation": "flash"
+            }
+          ],
+          "specialUsers": []
+        },
+        "outputMoveMode": false,
+        "achievementPresentation": {
+          "x": 1,
+          "y": 0.07870566064320687,
+          "scale": 1.611
+        }
+      }
+    },
+    "portrait": {
+      "version": 2,
+      "savedAt": "2026-11-24T19:11:44.108Z",
+      "config": {
+        "backgroundMusic": {
+          "keySound": false,
+          "giftMedia": true,
+          "resumeDelay": 0.5,
+          "players": [
+            {
+              "enabled": false,
+              "accelerator": "Control+F9",
+              "displayHotkey": "Ctrl + F9"
+            },
+            {
+              "enabled": false,
+              "accelerator": "",
+              "displayHotkey": "未设置快捷键"
+            }
+          ]
+        },
+        "vtsOrbit": {
+          "enabled": false,
+          "triggerMode": "all",
+          "minimumValue": 1,
+          "rules": [],
+          "animationMode": "impact",
+          "maxConcurrent": 3,
+          "orbitDurationMs": 4000,
+          "itemSize": 0.18,
+          "impactStrength": 1,
+          "impactMaxStrength": 3,
+          "clearHotkey": "",
+          "sounds": {
+            "flight": {
+              "enabled": true,
+              "path": "",
+              "volume": 0.7
+            },
+            "impact": {
+              "enabled": true,
+              "path": "",
+              "volume": 0.7
+            }
+          },
+          "calibrations": {},
+          "ui": {}
+        },
+        "vtsInteraction": {
+          "enabled": false,
+          "triggerMode": "all",
+          "minimumValue": 1,
+          "rules": [],
+          "animationMode": "impact",
+          "maxConcurrent": 3,
+          "orbitDurationMs": 5600,
+          "itemSize": 0.16,
+          "impactStrength": 1,
+          "impactMaxStrength": 3,
+          "clearHotkey": "",
+          "sounds": {
+            "flight": {
+              "enabled": true,
+              "path": "",
+              "volume": 0.15
+            },
+            "impact": {
+              "enabled": true,
+              "path": "",
+              "volume": 0.15
+            }
+          },
+          "calibrations": {
+            "ee5d8a63fee64f0cb281a2de7f63f868": {
+              "headX": 0.04,
+              "headY": 0.22,
+              "headWidth": 0.3,
+              "headHeight": 0.25,
+              "orbitHitOffsetX": 0,
+              "orbitHitOffsetY": -0.12,
+              "centerX": 0.05,
+              "centerY": -0.2,
+              "width": 0.7,
+              "height": 0.3,
+              "reference": {
+                "positionX": 0.03982555866241455,
+                "positionY": -0.7820488214492798,
+                "rotation": 360,
+                "size": -50.26706314086914,
+                "aspect": 1.1152416356877324
+              }
+            }
+          },
+          "ui": {
+            "triggers": false,
+            "animation": false,
+            "sounds": false
+          },
+          "gravityEnabled": true,
+          "gravityStrength": 0.55,
+          "randomHeightEnabled": true,
+          "randomHeightMin": -0.15,
+          "randomHeightMax": 0.15,
+          "randomSpeedEnabled": true,
+          "randomSpeedMin": 90,
+          "randomSpeedMax": 110,
+          "randomTiltEnabled": true,
+          "randomTiltMin": -11.5,
+          "randomTiltMax": 11.5,
+          "orbitHorizontalAngle": 0,
+          "orbitVerticalAngle": -33,
+          "mode": "bonk-orbit",
+          "orbitExit": "persistent",
+          "orbitTurns": 2,
+          "senderStyle": {
+            "avatarEnabled": true,
+            "nameEnabled": true,
+            "defaultStyleVersion": 2,
+            "avatarSize": 48,
+            "nameSize": 36,
+            "fontFamily": "system-ui",
+            "nameColor": "#ffffff",
+            "strokeColor": "#111111",
+            "strokeWidth": 3,
+            "gap": 10,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        },
+        "roomInput": "https://live.douyin.com/507653833484",
+        "captureMode": "official-page",
+        "activeModule": "danmaku",
+        "overlay": {
+          "width": 1920,
+          "height": 1080,
+          "mouseThrough": false
+        },
+        "windows": {
+          "zazale": {
+            "width": 1280,
+            "height": 720
+          },
+          "stage": {
+            "width": 1440,
+            "height": 1080,
+            "x": 986,
+            "y": -755
+          },
+          "background": {
+            "x": 986,
+            "y": -755,
+            "width": 1440,
+            "height": 1080
+          }
+        },
+        "danmakuStage": {
+          "x": 2,
+          "y": 1,
+          "width": 1437,
+          "height": 1079
+        },
+        "outputModules": {
+          "foreground": [
+            "gift-media",
+            "danmaku",
+            "overtime",
+            "vote-prison",
+            "gift-menu",
+            "gift-queue"
+          ],
+          "background": [
+            "achievements",
+            "like-ranking"
+          ],
+          "enabled": {
+            "gift-media": false,
+            "danmaku": true,
+            "overtime": false,
+            "vote-prison": false,
+            "gift-menu": false,
+            "gift-queue": false,
+            "achievements": true,
+            "like-ranking": false
+          }
+        },
+        "giftMedia": {
+          "banner": {
+            "enabled": true,
+            "open": false,
+            "layout": {
+              "x": 0.5034722222222222,
+              "y": 0.1542592592592593,
+              "width": 0.6458333333333334,
+              "height": 0.1111111111111111
+            }
+          },
+          "rules": []
+        },
+        "giftMenu": {
+          "showCount": true,
+          "rules": [
+            {
+              "id": "817d6415-bce2-4e75-b6f0-dbb0e4da019b",
+              "giftId": "3992",
+              "giftName": "人气票",
+              "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/e9b7db267d0501b8963d8000c091e123.png~tplv-obj.png",
+              "actionText": "我爱上班",
+              "accelerator": "Down",
+              "style": null
+            },
+            {
+              "id": "fb488a2a-541e-44bb-9cce-8dcba7a6686c",
+              "giftId": "3481",
+              "giftName": "你最好看",
+              "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/4960c39f645d524beda5d50dc372510e.png~tplv-obj.png",
+              "actionText": "向上叹气",
+              "accelerator": "Right",
+              "style": null
+            }
+          ],
+          "layout": {
+            "x": 0.006249999999999973,
+            "y": 0.5287037037037037,
+            "width": 315.09088485737885,
+            "scale": 2.2754998979454575
+          },
+          "spacing": {
+            "padding": 16,
+            "rowGap": 0,
+            "iconSize": 49,
+            "iconTextGap": 12
+          },
+          "textStyle": {
+            "fontFamily": "system-ui",
+            "fontSize": 28,
+            "color": "#ffffff",
+            "strokeColor": "#000000",
+            "strokeWidth": 3
+          },
+          "feedback": {
+            "volume": 0.55
+          }
+        },
+        "likeRanking": {
+          "displayCount": 8,
+          "title": "点赞荣誉榜",
+          "showTitle": false,
+          "podiumOpacity": 90,
+          "layout": {
+            "x": 0.7347222222222224,
+            "y": 0.042037037037036845,
+            "width": 415.1827179705547,
+            "scale": 0.811606537253682
+          },
+          "spacing": {
+            "avatarSize": 83,
+            "podiumHeight": 150,
+            "rowGap": 0,
+            "rowHeight": 46,
+            "sectionGap": 28,
+            "identityGap": 12
+          },
+          "textStyle": {
+            "fontFamily": "system-ui",
+            "fontSize": 16,
+            "color": "#f7f1e5",
+            "strokeColor": "#000000",
+            "strokeWidth": 0
+          },
+          "textStyles": {
+            "podiumName": {
+              "fontFamily": "system-ui",
+              "fontSize": 19,
+              "color": "#ffffff",
+              "strokeColor": "#000000",
+              "strokeWidth": 3
+            },
+            "podiumCount": {
+              "fontFamily": "system-ui",
+              "fontSize": 27.2,
+              "color": "#f7f1e5",
+              "strokeColor": "#000000",
+              "strokeWidth": 4.5
+            },
+            "podiumUnit": {
+              "fontFamily": "system-ui",
+              "fontSize": 16,
+              "color": "#f7f1e5",
+              "strokeColor": "#000000",
+              "strokeWidth": 0
+            },
+            "rowName": {
+              "fontFamily": "system-ui",
+              "fontSize": 29,
+              "color": "#f7f1e5",
+              "strokeColor": "#000000",
+              "strokeWidth": 3
+            },
+            "rowCount": {
+              "fontFamily": "system-ui",
+              "fontSize": 27,
+              "color": "#f7f1e5",
+              "strokeColor": "#000000",
+              "strokeWidth": 3
+            }
+          }
+        },
+        "editorLocks": {
+          "prison-guard": true,
+          "prison-saw": true,
+          "vote-prison": false,
+          "danmaku": true,
+          "overtime": false,
+          "gift-media:5b7e81d1-f8ce-4d12-a619-dc2be36ad756": true,
+          "gift-media:fcbfd267-4de7-481f-a310-913c1b7a50ec": true,
+          "like-ranking": false
+        },
+        "editorAngles": {},
+        "uiState": {
+          "collapse": {
+            "votePrisonGiftAnimation": false,
+            "votePrisonDisplay": false,
+            "votePrisonTypography": false,
+            "votePrisonAdvanced": false,
+            "votePrisonGuardPlacement": false,
+            "votePrisonSawPlacement": false,
+            "votePrisonGuard": false,
+            "backgroundMusic-keySound": false,
+            "backgroundMusic-giftMedia": false,
+            "giftMenu:spacing": false,
+            "giftMenu:style": false,
+            "giftMenu:feedback": false,
+            "likeRanking:display": false,
+            "giftMenuRule:22146ea9-517c-4500-81c3-937093c801dd": false,
+            "likeRanking:layout": false,
+            "likeRanking:style": false,
+            "giftMenuRule:9239b296-8965-4d2c-927b-2e2083a03bc7": false,
+            "likeRanking:text-title": false,
+            "likeRanking:text-podiumName": false,
+            "likeRanking:text-podiumUnit": false,
+            "likeRanking:text-rowName": false,
+            "likeRanking:text-rowCount": false,
+            "likeRanking:text-podiumCount": false,
+            "vtsInteractionSetup": false,
+            "giftMenuRule:607731db-1c64-4bc3-a423-110f6113f6b1": true
+          }
+        },
+        "videoOutput": {
+          "sources": {
+            "foreground": {
+              "fps": 60,
+              "name": "Gugu - Foreground"
+            },
+            "background": {
+              "fps": 30,
+              "name": "Gugu - Background"
+            }
+          },
+          "spout": {
+            "sources": {
+              "foreground": false,
+              "background": false
+            }
+          },
+          "ndi": {
+            "sources": {
+              "foreground": false,
+              "background": false
+            }
+          }
+        },
+        "windowState": {
+          "zazaleVisible": false,
+          "danmakuVisible": false,
+          "stageVisible": false,
+          "stageVisibilityConfigured": true
+        },
+        "audio": {
+          "outputDeviceId": "default"
+        },
+        "keySound": {
+          "volume": 100,
+          "fileVolumes": {},
+          "bindings": [],
+          "stopHotkey": {
+            "accelerator": "F2",
+            "displayHotkey": "F2"
+          }
+        },
+        "readDanmaku": {
+          "enabled": false,
+          "voice": "zh-CN-XiaoyiNeural",
+          "rate": 30,
+          "volume": 100,
+          "maxLength": 100,
+          "maxQueueSize": 20,
+          "dedupeSeconds": 3,
+          "messageTypes": {
+            "chat": true,
+            "gift": true,
+            "enter": false,
+            "like": false,
+            "follow": false
+          },
+          "templates": {
+            "chat": "{user}喵喵到：{text}",
+            "gift": "{user}把{count}个{gift}啪叽一下甩到咕咕脸上",
+            "enter": "{user}蹦蹦跳跳的进入直播间",
+            "like": "{user}在猛戳咕咕的脸蛋",
+            "follow": "{user}关注了一个小可爱"
+          },
+          "userTemplates": []
+        },
+        "votePrison": {
+          "giftAnimationEnabled": true,
+          "giftAnimationRapid": true,
+          "giftAnimationRegionWidth": 30,
+          "giftAnimationRegionHeight": 24,
+          "giftAnimationScale": 0.6,
+          "giftAnimationX": 63.29166666666667,
+          "giftAnimationY": 59.074074074074076,
+          "giftAnimationVolume": 0.8,
+          "jailSoundVolume": 1,
+          "releaseSoundVolume": 1,
+          "freeLabel": "放过咕咕",
+          "jailLabel": "关进监狱",
+          "freeCommand": "放过",
+          "jailCommand": "关进监狱",
+          "freeGiftName": "小心心",
+          "freeGiftId": "",
+          "freeGiftIcon": "",
+          "freeGiftVotes": 1,
+          "jailGiftName": "玫瑰",
+          "jailGiftId": "2001",
+          "jailGiftIcon": "https://p11-webcast.douyinpic.com/img/webcast/96e9bc9717d926732e37351fae827813.png~tplv-obj.png",
+          "jailGiftVotes": 1,
+          "freeLimit": 88,
+          "jailLimit": 88,
+          "rescueLikesEnabled": true,
+          "rescueLikeTarget": 1500,
+          "sawProgress": 1,
+          "sawSoundVolume": 0.55,
+          "linkOvertime": true,
+          "sawX": 0.8227777777777778,
+          "sawY": 0.5843376068376067,
+          "sawScale": 3.732,
+          "guardEnabled": true,
+          "guardGiftName": "闪耀星辰",
+          "guardGiftId": "5564",
+          "guardGiftIcon": "https://p3-webcast.douyinpic.com/img/webcast/bdfcfd83a390974325f9755f5736fded.png~tplv-obj.png",
+          "guardGiftCount": 1,
+          "guardVtsEnabled": true,
+          "guardVtsStrength": 1,
+          "guardSoundPath": "",
+          "guardSoundVolume": 0.8,
+          "guardX": 0.8652777777777778,
+          "guardY": 0.637962962962963,
+          "guardScale": 1.6480000000000001,
+          "guardHitX": 0.6694444444444444,
+          "guardHitY": 0.3296296296296296,
+          "rescueGiftEnabled": true,
+          "rescueGiftCount": 2,
+          "rescueGiftName": "爱你哟",
+          "rescueGiftId": "3621",
+          "rescueGiftIcon": "https://p3-webcast.douyinpic.com/img/webcast/790f5f4640442c68acb71baf681ed723.png~tplv-obj.png",
+          "rescueGiftIconScale": 1,
+          "voteGiftIconScale": 1,
+          "durationMs": 5000,
+          "animationDelayMs": 1500,
+          "audioDurationMs": 2208,
+          "releaseDurationMs": 1488,
+          "animationSpeed": 1,
+          "voteAreaScale": 0.8,
+          "voteScale": 2.15,
+          "resultScale": 1,
+          "resultImages": {
+            "imprisoned": "",
+            "free": "",
+            "rescued": ""
+          },
+          "barsScale": 2.5,
+          "fontFamily": "system-ui",
+          "fontColor": "#ffffff",
+          "fontSize": 61,
+          "fontPosition": "above",
+          "fontOutline": true,
+          "fontOutlineWidth": 6,
+          "fontOutlineColor": "#17202b",
+          "fontShadowColor": "#000000",
+          "autoRelease": true,
+          "repeatAnimation": true,
+          "fontOpacity": 1,
+          "pkBackgroundOpacity": 1,
+          "barOpacity": 1
+        },
+        "votePrisonPosition": {
+          "x": 0.6639112903225807,
+          "y": 0.8740994391716997
+        },
+        "overtime": {
+          "initialSeconds": "9000",
+          "giftRules": [
+            {
+              "id": "84e72006-dbcf-4950-ab26-aba5933a51a9",
+              "name": "随机加减班",
+              "displayText": "随机加减班",
+              "giftId": "463",
+              "giftName": "小心心",
+              "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/7ef47758a435313180e6b78b056dda4e.png~tplv-obj.png",
+              "enabled": true,
+              "operation": "random",
+              "value": "0",
+              "unit": "seconds",
+              "randomMin": "-30",
+              "randomMax": "30"
+            },
+            {
+              "id": "455c9bb7-490c-426e-8466-cdcbc63417f9",
+              "name": "",
+              "displayText": "÷4",
+              "giftId": "2114",
+              "giftName": "礼花筒",
+              "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/9f8ce6fa2bed68533f69a60e81b8fbf4.png~tplv-obj.png",
+              "enabled": true,
+              "operation": "divide",
+              "value": "4",
+              "unit": "seconds",
+              "randomMin": "-30",
+              "randomMax": "30"
+            },
+            {
+              "id": "b49b7b22-dd03-480d-ae43-515b118370c5",
+              "name": "",
+              "displayText": "x2",
+              "giftId": "436",
+              "giftName": "Thuglife",
+              "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/eee04e798ad7f08c9faf577f52e258f9.png~tplv-obj.png",
+              "enabled": true,
+              "operation": "multiply",
+              "value": "2",
+              "unit": "seconds",
+              "randomMin": "-30",
+              "randomMax": "30"
+            },
+            {
+              "id": "2b6ee6cd-2b84-469d-9b21-80b177f3d2a9",
+              "name": "",
+              "displayText": "x4096",
+              "giftId": "4353",
+              "giftName": "跑车",
+              "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/a44104d2d61cc1868495ea9a58ced24f.png~tplv-obj.png",
+              "enabled": true,
+              "operation": "multiply",
+              "value": "4096",
+              "unit": "seconds",
+              "randomMin": "-30",
+              "randomMax": "30"
+            }
+          ],
+          "likeRule": {
+            "enabled": true,
+            "operation": "multiply",
+            "value": "2",
+            "unit": "seconds",
+            "threshold": "10000",
+            "label": "点赞"
+          },
+          "giftAnimation": {
+            "enabled": true,
+            "volume": 1,
+            "rapid": true,
+            "minDiamonds": "0",
+            "regionWidth": 30,
+            "regionHeight": 24,
+            "scale": 1,
+            "centerX": 52.84722222222222,
+            "centerY": 50.64814814814815
+          },
+          "resumeOnGift": false,
+          "customUnits": [],
+          "display": {
+            "historyCount": 2,
+            "fontSize": 48,
+            "color": "#ffffff",
+            "finishedText": "下班啦~",
+            "frame": {
+              "enabled": false,
+              "title": "加班机",
+              "color": "#000000",
+              "width": 3,
+              "radius": 12
+            },
+            "title": {
+              "fontSize": 22,
+              "fontFamily": "system-ui",
+              "color": "#ffffff",
+              "outlineEnabled": false,
+              "outlineWidth": 2,
+              "outlineColor": "#000000"
+            },
+            "rules": {
+              "fontFamily": "system-ui",
+              "outlineEnabled": true,
+              "outlineWidth": 3,
+              "outlineColor": "#000000",
+              "scale": 1.7,
+              "perRow": 2,
+              "color": "#ffffff"
+            },
+            "likes": {
+              "fontFamily": "system-ui",
+              "fontSize": 22,
+              "color": "#ffffff"
+            },
+            "countdown": {
+              "fontFamily": "system-ui",
+              "outlineEnabled": true,
+              "outlineWidth": 5,
+              "outlineColor": "#000000",
+              "color": "#ffffff"
+            },
+            "history": {
+              "fontFamily": "system-ui",
+              "outlineEnabled": true,
+              "outlineWidth": 3,
+              "outlineColor": "#000000",
+              "fontSize": 18,
+              "color": "#ffffff"
+            },
+            "prisonNotice": {
+              "fontSize": 36,
+              "fontFamily": "system-ui",
+              "color": "#ffffff",
+              "outlineEnabled": true,
+              "outlineWidth": 2,
+              "outlineColor": "#000000"
+            }
+          },
+          "position": {
+            "x": 0.23298431592772623,
+            "y": 0.07037037037037037
+          },
+          "width": 476.3543275761553,
+          "ui": {
+            "collapse": {
+              "rules": true,
+              "like": false,
+              "appearance": false
+            }
+          },
+          "scale": 1.401359723863071
+        },
+        "overtimeSession": {
+          "remainingSeconds": "9000",
+          "status": "idle",
+          "likesProgress": "0",
+          "history": []
+        },
+        "impact": {
+          "vtsCalibrations": {},
+          "rules": [],
+          "rulesOnlyGifts": false,
+          "hitCountMode": "amount",
+          "fixedHitCount": 1,
+          "amountHitMultiplier": 1,
+          "minimumGapMs": 120,
+          "giftSize": 0.77,
+          "throwDuration": 0.95,
+          "flightSpeed": 1.18,
+          "fallSpeed": 1.03,
+          "throwAngleMin": -38,
+          "throwAngleMax": 38,
+          "spinSpeedMin": 1.5,
+          "spinSpeedMax": 5,
+          "physicsFPS": 60,
+          "physicsGravity": 1,
+          "physicsReverse": false,
+          "physicsHorizontal": 1,
+          "physicsVertical": 1,
+          "hitSound": {
+            "mode": "default",
+            "path": "",
+            "volume": 0.8,
+            "outputDeviceId": "default"
+          },
+          "returnSpeed": 0.12
+        },
+        "target": {
+          "points": [
+            {
+              "x": 0.6534554211469533,
+              "y": 0.4925720208992427
+            },
+            {
+              "x": 0.7006776433691756,
+              "y": 0.46409979867702045
+            },
+            {
+              "x": 0.7485943100358424,
+              "y": 0.4925720208992427
+            },
+            {
+              "x": 0.7569276433691757,
+              "y": 0.5522942431214649
+            },
+            {
+              "x": 0.7569276433691757,
+              "y": 0.6481275764547982
+            },
+            {
+              "x": 0.7499831989247313,
+              "y": 0.7203497986770204
+            },
+            {
+              "x": 0.6992887544802867,
+              "y": 0.7613220208992426
+            },
+            {
+              "x": 0.6499831989247312,
+              "y": 0.7217386875659093
+            },
+            {
+              "x": 0.6458165322580646,
+              "y": 0.6536831320103538
+            },
+            {
+              "x": 0.652760976702509,
+              "y": 0.5543775764547982
+            }
+          ]
+        },
+        "vts": {
+          "url": "ws://localhost:8001",
+          "impact": {
+            "horizontalParameters": [
+              "FaceAngleX",
+              "FaceAngleZ",
+              "FacePositionX"
+            ],
+            "verticalParameters": [
+              "FaceAngleY"
+            ],
+            "flinchRatio": 1,
+            "returnSpeed": 0.2,
+            "reverseX": false,
+            "reverseY": false
+          }
+        },
+        "danmakuConfig": {
+          "roomId": "",
+          "douyinId": "",
+          "douyinIdHistory": [],
+          "resolvedRoomId": "",
+          "socketUrl": "ws://localhost:1088/ws",
+          "cloudServiceBaseUrl": "http://dzw.ddns.net:23333",
+          "controlScale": 1,
+          "mouseIgnore": false,
+          "showOverlay": true,
+          "messages": {
+            "chat": true,
+            "gift": true,
+            "starGuard": false,
+            "member": false,
+            "like": false,
+            "enter": false,
+            "follow": false,
+            "other": false
+          },
+          "visual": {
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "cardWidth": 420,
+            "opacity": 0.8,
+            "avatarOpacity": 1,
+            "labelOpacity": 1,
+            "borderOpacity": 1,
+            "contentOpacity": 1,
+            "scale": 1,
+            "gap": 12,
+            "maxVisible": 8,
+            "displayDurationEnabled": false,
+            "displayDurationSeconds": 12,
+            "fullscreenRandomSize": 18,
+            "fullscreenRandomHoldSeconds": 15,
+            "badgeSize": 9,
+            "labelTextPercent": 100,
+            "avatarSize": 64,
+            "consumeBadgeSize": 44,
+            "memberEmojiScale": 547,
+            "memberEmojiBoxScale": 70,
+            "showIdentityBadges": true,
+            "cardSkin": "fullscreenRandom",
+            "themeTextStyles": {
+              "tier": {
+                "nickname": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#f7d777",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "whiteFox": {
+                "nickname": {
+                  "color": "#30343a",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#30343a",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#30343a",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#30343a",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#9a5c00",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "frostGlass": {
+                "nickname": {
+                  "color": "#152334",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#152334",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#152334",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#152334",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#0c6c9b",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "sakura": {
+                "nickname": {
+                  "color": "#3a2430",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#3a2430",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#3a2430",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#3a2430",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#c62865",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "cyber": {
+                "nickname": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#f7d777",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "fullscreenRandom": {
+                "nickname": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 51,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 44,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 40,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 36,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#f7d777",
+                  "fontFamily": "system-ui",
+                  "fontSize": 36,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              },
+              "transparent": {
+                "nickname": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "badges": {
+                  "color": "#ffffff",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "content": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftLabel": {
+                  "color": "#f8fafc",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                },
+                "giftCount": {
+                  "color": "#f7d777",
+                  "fontFamily": "system-ui",
+                  "fontSize": 18,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "textDecoration": "none",
+                  "outlineColor": "#000000",
+                  "outlineWidth": 0
+                }
+              }
+            },
+            "themeVisualSettings": {
+              "tier": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 300,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": true,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 41,
+                "memberEmojiScale": 208
+              },
+              "whiteFox": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 32,
+                "memberEmojiScale": 400
+              },
+              "frostGlass": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 32,
+                "memberEmojiScale": 400
+              },
+              "sakura": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 32,
+                "memberEmojiScale": 400
+              },
+              "cyber": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 32,
+                "memberEmojiScale": 400
+              },
+              "fullscreenRandom": {
+                "opacity": 0.8,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 15,
+                "fullscreenRandomMotion": 8,
+                "giftActionText": "送出",
+                "fullscreenRandomShowAvatar": true,
+                "fullscreenRandomShowConsumeBadge": true,
+                "badgeSize": 9,
+                "labelTextPercent": 100,
+                "avatarSize": 64,
+                "consumeBadgeSize": 44,
+                "memberEmojiScale": 547
+              },
+              "transparent": {
+                "opacity": 1,
+                "avatarOpacity": 1,
+                "labelOpacity": 1,
+                "borderOpacity": 1,
+                "contentOpacity": 1,
+                "cardWidth": 420,
+                "scale": 1,
+                "gap": 12,
+                "maxVisible": 8,
+                "displayDurationEnabled": false,
+                "displayDurationSeconds": 12,
+                "fullscreenRandomSize": 18,
+                "fullscreenRandomHoldSeconds": 1,
+                "fullscreenRandomMotion": 2,
+                "giftActionText": "赠送",
+                "fullscreenRandomShowAvatar": false,
+                "fullscreenRandomShowConsumeBadge": false,
+                "badgeSize": 12,
+                "labelTextPercent": 100,
+                "avatarSize": 70,
+                "consumeBadgeSize": 32,
+                "memberEmojiScale": 400
+              }
+            },
+            "themeCss": {
+              "tier": ":root {\n  --base-card-radius: 8px;\n  --base-card-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);\n}\n\n.danmakuCard.skin-tier {\n  border-radius: var(--base-card-radius);\n  box-shadow: var(--base-card-shadow);\n  background-image: url(\"theme://tier/sheen.svg\"), linear-gradient(135deg, var(--tier-bg), var(--tier-bg));\n  background-repeat: no-repeat, no-repeat;\n  background-position: right top, center;\n  background-size: 180px 90px, cover;\n}",
+              "whiteFox": ":root {\n  --gugu-card-bg: #fdfdfd;\n  --gugu-card-bg-rgb: 253, 253, 253;\n  --gugu-card-text: #30343a;\n  --gugu-card-border: #2f343b;\n  --gugu-card-border-width: 4px;\n  --gugu-card-side-width: 92px;\n  --gugu-card-gap: 14px;\n  --gugu-card-margin-top: 66px;\n  --gugu-card-radius: 20px;\n  --gugu-card-shadow: 0 16px 34px rgba(0, 0, 0, .2);\n  --gugu-avatar-size: 70px;\n}\n\n.guguFrameShape {\n  fill: rgba(var(--gugu-card-bg-rgb), var(--card-opacity));\n  stroke: var(--gugu-card-border);\n  stroke-width: var(--gugu-card-border-width);\n}\n\n.danmakuCard.skin-whiteFox .avatar {\n  box-shadow: inset 0 0 0 2px rgba(255,255,255,.86);\n}",
+              "frostGlass": "/* Ice prism · 4.6.3 */\n.danmakuCard.skin-frostGlass {\n  --template-design: ice-prism;\n  --frost-bg-rgb: 229, 244, 255;\n  --frost-border-rgb: 137, 203, 236;\n  border: 1px solid rgba(var(--frost-border-rgb), calc(.8 * var(--border-opacity)));\n  border-radius: 22px 8px 22px 8px;\n  padding: 18px 22px;\n  column-gap: 18px;\n  background:\n    radial-gradient(ellipse at 2% 0%, rgba(255,255,255,calc(.88 * var(--card-opacity))), transparent 64%),\n    linear-gradient(125deg, rgba(var(--frost-bg-rgb),calc(.92 * var(--card-opacity))), rgba(205,230,247,calc(.82 * var(--card-opacity))));\n  box-shadow: 0 12px 30px rgba(11,47,74,calc(.18 * var(--card-opacity))), inset 0 1px 0 rgba(255,255,255,calc(.9 * var(--border-opacity)));\n  backdrop-filter: blur(calc(18px * var(--card-opacity))) saturate(calc(1 + .15 * var(--card-opacity)));\n  isolation: isolate;\n}\n.danmakuCard.skin-frostGlass:not(.customThemeCard)::before {\n  content: \"\";\n  position: absolute;\n  inset: 5px;\n  width: auto;\n  border-radius: 17px 4px 17px 4px;\n  background:\n    linear-gradient(90deg, #fff, #93d4f0) left top / 54px 1px no-repeat,\n    linear-gradient(#fff, #93d4f0) left top / 1px 22px no-repeat,\n    linear-gradient(90deg, #7abada, #fff) right bottom / 54px 1px no-repeat,\n    linear-gradient(#7abada, #fff) right bottom / 1px 22px no-repeat;\n  opacity: var(--border-opacity);\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-frostGlass::after {\n  content: \"\";\n  position: absolute;\n  top: 10px;\n  right: 12px;\n  width: 34px;\n  height: 34px;\n  background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(116,194,233,.12));\n  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);\n  opacity: calc(.65 * var(--border-opacity));\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-frostGlass:not(.customThemeCard) .cardBody {\n  position: relative;\n  z-index: 1;\n  gap: 10px;\n  width: max(0px,calc(var(--card-width) - var(--avatar-size,48px) - 68px));\n  max-width: max(0px,calc(100vw - var(--avatar-size,48px) - 132px));\n}\n.danmakuCard.skin-frostGlass .cardMeta { margin-bottom: 0; }\n.danmakuCard.skin-frostGlass .avatar {\n  box-sizing: border-box;\n  border: 3px solid rgba(255,255,255,calc(.85 * var(--border-opacity)));\n  border-radius: 18px 6px 18px 6px;\n  box-shadow: 0 3px 10px rgba(43,116,155,calc(.18 * var(--border-opacity)));\n}\n.danmakuCard.skin-frostGlass .giftInlineLine {\n  width: fit-content;\n  padding: 7px 11px;\n  border: 1px solid rgba(113,180,215,calc(.35 * var(--border-opacity)));\n  border-radius: 10px 4px 10px 4px;\n  background: rgba(255,255,255,calc(.48 * var(--card-opacity)));\n}\n.danmakuCard.skin-frostGlass .giftInlineCount { padding-inline: 5px; }\n",
+              "sakura": "/* Cherry fizz · 4.6.3 */\n.danmakuCard.skin-sakura {\n  --template-design: cherry-fizz;\n  --sakura-bg-rgb: 255, 248, 245;\n  --sakura-border-rgb: 240, 167, 180;\n  border: 1px solid rgba(var(--sakura-border-rgb),calc(.8 * var(--border-opacity)));\n  border-radius: 28px 28px 28px 9px;\n  padding: 18px 22px;\n  column-gap: 18px;\n  background:\n    radial-gradient(ellipse at 0% 100%, rgba(255,210,224,calc(.7 * var(--card-opacity))), transparent 62%),\n    linear-gradient(112deg, rgba(var(--sakura-bg-rgb),calc(.98 * var(--card-opacity))), rgba(255,239,240,calc(.94 * var(--card-opacity))));\n  box-shadow: 0 10px 28px rgba(99,31,53,calc(.16 * var(--card-opacity))), inset 0 2px 0 rgba(255,255,255,calc(.85 * var(--border-opacity)));\n  isolation: isolate;\n}\n.danmakuCard.skin-sakura:not(.customThemeCard)::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  width: auto;\n  border-radius: inherit;\n  background:\n    radial-gradient(circle at calc(100% - 48px) 19px, transparent 3px, rgba(234,137,158,.45) 3.5px 4.5px, transparent 5px),\n    radial-gradient(circle at calc(100% - 24px) 40px, rgba(255,255,255,.9) 0 4px, transparent 4.5px),\n    radial-gradient(circle at calc(100% - 76px) 10px, rgba(255,255,255,.9) 0 2px, transparent 2.5px),\n    linear-gradient(90deg, #e85c7e, #ffb6bb) 22px bottom / 58px 3px no-repeat;\n  opacity: var(--border-opacity);\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-sakura::after {\n  content: \"\";\n  position: absolute;\n  top: 12px;\n  right: 13px;\n  width: 23px;\n  height: 23px;\n  background:\n    radial-gradient(circle at 6px 16px, #ed7591 0 4px, transparent 4.5px),\n    radial-gradient(circle at 17px 16px, #d8466d 0 4px, transparent 4.5px),\n    linear-gradient(63deg, transparent 45%, #739c73 46% 54%, transparent 55%) 4px 1px / 8px 13px no-repeat,\n    linear-gradient(-40deg, transparent 45%, #739c73 46% 54%, transparent 55%) 11px 1px / 8px 13px no-repeat;\n  opacity: calc(.8 * var(--border-opacity));\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-sakura:not(.customThemeCard) .cardBody {\n  position: relative;\n  z-index: 1;\n  gap: 10px;\n  width: max(0px,calc(var(--card-width) - var(--avatar-size,48px) - 68px));\n  max-width: max(0px,calc(100vw - var(--avatar-size,48px) - 132px));\n}\n.danmakuCard.skin-sakura .cardMeta { margin-bottom: 0; }\n.danmakuCard.skin-sakura .avatar {\n  box-sizing: border-box;\n  border: 3px solid rgba(255,255,255,var(--border-opacity));\n  border-radius: 50%;\n  box-shadow: 0 0 0 2px rgba(224,123,146,calc(.65 * var(--border-opacity))), 0 4px 10px rgba(167,67,90,calc(.12 * var(--border-opacity)));\n}\n.danmakuCard.skin-sakura .giftInlineLine {\n  width: fit-content;\n  padding: 7px 11px;\n  border: 1px solid rgba(227,124,150,calc(.3 * var(--border-opacity)));\n  border-radius: 16px 16px 16px 5px;\n  background: rgba(255,215,225,calc(.65 * var(--card-opacity)));\n}\n.danmakuCard.skin-sakura .giftInlineCount { padding-inline: 5px; }\n",
+              "cyber": "/* Neon terminal · 4.6.3 */\n.danmakuCard.skin-cyber {\n  --template-design: neon-terminal;\n  --cyber-bg-rgb: 12, 15, 31;\n  --cyber-border-rgb: 87, 216, 232;\n  border: 1px solid rgba(var(--cyber-border-rgb),calc(.55 * var(--border-opacity)));\n  border-radius: 4px 18px 4px 18px;\n  padding: 18px 22px;\n  column-gap: 18px;\n  background:\n    linear-gradient(100deg, rgba(36,65,83,calc(.26 * var(--card-opacity))), transparent 58%),\n    linear-gradient(135deg, rgba(var(--cyber-bg-rgb),calc(.96 * var(--card-opacity))), rgba(24,18,43,calc(.94 * var(--card-opacity))));\n  box-shadow: 0 12px 28px rgba(0,0,0,calc(.3 * var(--card-opacity))), 0 0 18px rgba(62,199,221,calc(.1 * var(--border-opacity))), inset 0 1px 0 rgba(134,239,255,calc(.12 * var(--border-opacity)));\n  isolation: isolate;\n}\n.danmakuCard.skin-cyber:not(.customThemeCard)::before {\n  content: \"\";\n  position: absolute;\n  inset: -1px;\n  width: auto;\n  border-radius: inherit;\n  background:\n    linear-gradient(90deg, #7bf1ff, #3a9ea9) left top / 58px 2px no-repeat,\n    linear-gradient(#7bf1ff, #3a9ea9) left top / 2px 26px no-repeat,\n    linear-gradient(90deg, #9167d8, #e18bff) right bottom / 58px 2px no-repeat,\n    linear-gradient(#9167d8, #e18bff) right bottom / 2px 26px no-repeat;\n  opacity: var(--border-opacity);\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-cyber::after {\n  content: \"\";\n  position: absolute;\n  top: 11px;\n  right: 13px;\n  width: 42px;\n  height: 4px;\n  transform: skewX(-30deg);\n  background: repeating-linear-gradient(90deg, #b48ae8 0 8px, transparent 8px 12px);\n  opacity: calc(.65 * var(--border-opacity));\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-cyber:not(.customThemeCard) .cardBody {\n  position: relative;\n  z-index: 1;\n  gap: 10px;\n  width: max(0px,calc(var(--card-width) - var(--avatar-size,48px) - 68px));\n  max-width: max(0px,calc(100vw - var(--avatar-size,48px) - 132px));\n}\n.danmakuCard.skin-cyber .cardMeta { margin-bottom: 0; }\n.danmakuCard.skin-cyber .avatar {\n  box-sizing: border-box;\n  border: 2px solid rgba(104,226,243,calc(.8 * var(--border-opacity)));\n  border-radius: 9px 3px 9px 3px;\n  box-shadow: 3px 3px 0 rgba(172,111,219,calc(.45 * var(--border-opacity)));\n}\n.danmakuCard.skin-cyber .giftInlineLine {\n  width: fit-content;\n  padding: 7px 11px;\n  border: 1px solid rgba(139,112,209,calc(.6 * var(--border-opacity)));\n  border-radius: 3px 10px 3px 10px;\n  background: linear-gradient(90deg, rgba(36,79,99,calc(.5 * var(--card-opacity))), rgba(75,40,105,calc(.45 * var(--card-opacity))));\n}\n.danmakuCard.skin-cyber .giftInlineCount { padding-inline: 5px; }\n",
+              "fullscreenRandom": ":root {\n  --fullscreen-random-bg-rgb: 8, 13, 22;\n  --fullscreen-random-bg-alpha: 0.56;\n  --fullscreen-random-border-rgb: 214, 183, 91;\n  --fullscreen-random-border-alpha: 0.2;\n  --fullscreen-random-name: #f7d777;\n  --fullscreen-random-text: #dce7f6;\n  --fullscreen-random-message: #c9f7ef;\n  --fullscreen-random-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);\n}",
+              "transparent": ".danmakuCard.skin-transparent {\n  background: transparent !important;\n  border-color: transparent !important;\n  box-shadow: none !important;\n  backdrop-filter: none !important;\n}\n\n.danmakuCard.skin-transparent.isGlow {\n  box-shadow: none !important;\n}\n\n.danmakuCard.skin-transparent:not(.skin-whiteFox):not(.customThemeCard)::before {\n  content: none !important;\n}\n\n.danmakuCard.skin-transparent .skinMark {\n  display: none !important;\n}"
+            },
+            "customThemes": [],
+            "fullscreenRandomBadgeEffects": {
+              "level0to1": {
+                "name": "绿色外圈",
+                "enabled": true,
+                "mode": "gold",
+                "width": 6,
+                "color": "#006151",
+                "speed": 0,
+                "minLevel": 0,
+                "maxLevel": 1
+              },
+              "level2to8": {
+                "name": "橙色外圈",
+                "enabled": true,
+                "mode": "gold",
+                "width": 6,
+                "color": "#8f4000",
+                "speed": 0,
+                "minLevel": 2,
+                "maxLevel": 6
+              },
+              "level9to15": {
+                "name": "彩色动态渐变框",
+                "enabled": true,
+                "mode": "gradient",
+                "width": 6,
+                "color": "#f6c453",
+                "speed": 1.8,
+                "minLevel": 7,
+                "maxLevel": 9
+              },
+              "level16to30": {
+                "name": "心电图动态渐变框",
+                "enabled": true,
+                "mode": "gradient",
+                "width": 6,
+                "color": "#f6c453",
+                "speed": 2.4,
+                "minLevel": 10,
+                "maxLevel": 15,
+                "heartbeatEnabled": true,
+                "obfuscatedEnabled": false,
+                "heartbeatInterval": 1,
+                "heartbeatStrength": 54,
+                "heartbeatHeartSize": 56
+              },
+              "upperLevel16to30": {
+                "name": "黑白乱码框",
+                "enabled": true,
+                "mode": "gradient",
+                "width": 6,
+                "color": "#f6c453",
+                "speed": 2.4,
+                "minLevel": 16,
+                "maxLevel": 30,
+                "heartbeatEnabled": false,
+                "obfuscatedEnabled": true
+              }
+            },
+            "uiCollapse": {
+              "details:0:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:1:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:2:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:3:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:4:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:5:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:6:objectSettingsGroup.danmaku-appearance-details": false,
+              "details:8:advancedBox.advancedSettingsBox": false,
+              "details:13:tierEditor.fullscreenRandomBadgeEditor": false,
+              "details:15:tierEditor.fullscreenRandomBadgeEditor": false,
+              "details:16:tierEditor.fullscreenRandomBadgeEditor": false,
+              "details:14:tierEditor.fullscreenRandomBadgeEditor": true,
+              "exclusive-rocket-settings": false,
+              "exclusive-moon-settings": false,
+              "details:10:tierEditor": false,
+              "details:11:tierEditor": false,
+              "details:12:tierEditor": false,
+              "details:9:tierEditor": false,
+              "audience-level-effects-settings": false,
+              "exclusive-users-settings": false,
+              "special-user:09a52e53-d516-4a94-941d-fe34627a14da": false,
+              "special-user:594e077a-3616-4876-a816-3c9bf06ce16a": false,
+              "special-user:32543d86-8880-40f1-b39e-7b35ba54b3cf": false,
+              "special-user:51b96b52-267e-4d79-871d-cd4f9d0aa84a": false,
+              "special-user:464f7264-46ee-45a8-8976-5651bd47bac1": false,
+              "dual-form-border-settings": false,
+              "special-user:20edf7b2-150b-40d8-911d-5b61bf0cd51b": false,
+              "special-user:dace9145-484c-440c-8098-02d9d596647b": false,
+              "special-user:a1368b06-b54c-490a-b318-7f9d666f998a": false,
+              "special-user:2b8e2d64-1a1a-4fbd-9c94-c93d0826972e": true,
+              "special-user:b177e8fc-768b-4698-892f-f915b6848cc8": false,
+              "special-user:d4aa9581-3d02-4f56-a7be-e7289a0282f9": false,
+              "special-user:2487d63b-77bc-4b55-8a03-a6351c183a73": false,
+              "special-user:c671059e-74f9-4d7e-97de-ad67b65ad84b": false,
+              "special-user:744d6ad4-c187-4d53-b03c-79783ee1f8d7": false,
+              "special-user:e1418dfb-06ea-4ae5-b90b-9cb2699b7c8e": false,
+              "special-user:e34d7da1-046d-44e8-9d3e-70dea0e57bd9": false,
+              "special-user:06e5a9d9-4135-4944-ac14-48b67661d1d2": false,
+              "special-user:e73dccf7-410e-4e04-aba0-f704b87f5c90": false,
+              "special-user:dfb33c7c-7be9-4b2f-ab97-e5e973229bef": false
+            },
+            "giftActionText": "送出",
+            "fullscreenRandomShowAvatar": true,
+            "fullscreenRandomShowConsumeBadge": true,
+            "fullscreenRandomMotion": 8,
+            "themeEffects": {
+              "fullscreenRandom": {
+                "tierEffectsEnabled": true,
+                "borderEffectsEnabled": true
+              }
+            },
+            "identityBadges": {
+              "guard": {
+                "text": "星守护",
+                "fontFamily": "system-ui",
+                "fontSize": 12,
+                "color": "#ffffff",
+                "background": "#ca8a04",
+                "opacity": 1,
+                "outlineWidth": 0,
+                "outlineColor": "#000000",
+                "borderWidth": 0,
+                "borderColor": "#ffffff",
+                "radius": 5,
+                "paddingX": 5,
+                "paddingY": 2
+              },
+              "member": {
+                "text": "会员",
+                "fontFamily": "system-ui",
+                "fontSize": 12,
+                "color": "#ffffff",
+                "background": "#2563eb",
+                "opacity": 1,
+                "outlineWidth": 0,
+                "outlineColor": "#000000",
+                "borderWidth": 0,
+                "borderColor": "#ffffff",
+                "radius": 5,
+                "paddingX": 5,
+                "paddingY": 2
+              }
+            }
+          },
+          "fanTiers": [
+            {
+              "id": "none",
+              "name": "咕？",
+              "minLevel": 0,
+              "maxLevel": 1,
+              "accentColor": "#00a87e",
+              "backgroundColor": "rgba(35, 42, 55, 0.82)",
+              "borderColor": "rgba(148, 163, 184, 0.35)",
+              "textColor": "#f8fafc",
+              "glow": false,
+              "enableEffects": true,
+              "animation": "float"
+            },
+            {
+              "id": "bronze",
+              "name": "咕咕团长",
+              "minLevel": 2,
+              "maxLevel": 6,
+              "accentColor": "#a86b00",
+              "backgroundColor": "rgba(10, 63, 61, 0.82)",
+              "borderColor": "rgba(45, 212, 191, 0.42)",
+              "textColor": "#ecfeff",
+              "glow": false,
+              "enableEffects": true,
+              "animation": "float"
+            },
+            {
+              "id": "silver",
+              "name": "咕的老大",
+              "minLevel": 7,
+              "maxLevel": 9,
+              "accentColor": "#4a0094",
+              "backgroundColor": "rgba(79, 47, 8, 0.86)",
+              "borderColor": "rgba(251, 191, 36, 0.55)",
+              "textColor": "#fff7ed",
+              "glow": true,
+              "enableEffects": true,
+              "animation": "slide"
+            },
+            {
+              "id": "gold",
+              "name": "咕咕宗师",
+              "minLevel": 10,
+              "maxLevel": 30,
+              "accentColor": "#750044",
+              "backgroundColor": "rgba(83, 19, 42, 0.88)",
+              "borderColor": "rgba(244, 63, 94, 0.62)",
+              "textColor": "#fff1f2",
+              "glow": true,
+              "enableEffects": true,
+              "animation": "flash"
+            }
+          ],
+          "specialUsers": []
+        },
+        "outputMoveMode": false,
+        "achievementPresentation": {
+          "x": 1,
+          "y": 0.13468894762856523,
+          "scale": 1.942
+        }
+      }
+    }
+  },
+  "configurationPresetNames": {
+    "landscape": "监狱 竖屏",
+    "portrait": "加班 横屏"
+  },
+  "uiState": {
+    "collapse": {
+      "votePrisonGiftAnimation": false,
+      "votePrisonDisplay": false,
+      "votePrisonTypography": false,
+      "votePrisonAdvanced": false,
+      "votePrisonGuardPlacement": false,
+      "votePrisonSawPlacement": false,
+      "votePrisonGuard": false,
+      "backgroundMusic-keySound": false,
+      "backgroundMusic-giftMedia": false,
+      "giftMenu:spacing": false,
+      "giftMenu:style": false,
+      "giftMenu:feedback": false,
+      "likeRanking:display": false,
+      "giftMenuRule:22146ea9-517c-4500-81c3-937093c801dd": false,
+      "likeRanking:layout": false,
+      "likeRanking:style": false,
+      "giftMenuRule:9239b296-8965-4d2c-927b-2e2083a03bc7": false,
+      "likeRanking:text-title": false,
+      "likeRanking:text-podiumName": false,
+      "likeRanking:text-podiumUnit": false,
+      "likeRanking:text-rowName": false,
+      "likeRanking:text-rowCount": false,
+      "likeRanking:text-podiumCount": false,
+      "vtsInteractionSetup": false,
+      "giftMenuRule:607731db-1c64-4bc3-a423-110f6113f6b1": true
+    }
+  },
+  "rendering": {
+    "mode": "gpu"
+  },
+  "browserSources": {
+    "foreground": false,
+    "background": false
+  },
+  "videoOutput": {
+    "sources": {
+      "foreground": {
+        "fps": 60,
+        "name": "Gugu - Foreground"
+      },
+      "background": {
+        "fps": 30,
+        "name": "Gugu - Background"
+      }
+    },
+    "spout": {
+      "sources": {
+        "foreground": false,
+        "background": false
+      }
+    },
+    "ndi": {
+      "sources": {
+        "foreground": false,
+        "background": false
+      }
+    }
+  },
+  "windowState": {
+    "zazaleVisible": false,
+    "danmakuVisible": false,
+    "stageVisible": false,
+    "stageVisibilityConfigured": true
+  },
+  "audio": {
+    "outputDeviceId": "default"
+  },
+  "keySound": {
+    "volume": 100,
+    "fileVolumes": {},
+    "bindings": [],
+    "stopHotkey": {
+      "accelerator": "F2",
+      "displayHotkey": "F2"
+    }
+  },
+  "readDanmaku": {
+    "enabled": false,
+    "voice": "zh-CN-XiaoyiNeural",
+    "rate": 30,
+    "volume": 100,
+    "maxLength": 100,
+    "maxQueueSize": 20,
+    "dedupeSeconds": 3,
+    "messageTypes": {
+      "chat": true,
+      "gift": true,
+      "enter": false,
+      "like": false,
+      "follow": false
+    },
+    "templates": {
+      "chat": "{user}喵喵到：{text}",
+      "gift": "{user}把{count}个{gift}啪叽一下甩到咕咕脸上",
+      "enter": "{user}蹦蹦跳跳的进入直播间",
+      "like": "{user}在猛戳咕咕的脸蛋",
+      "follow": "{user}关注了一个小可爱"
+    },
+    "userTemplates": []
+  },
+  "votePrison": {
+    "giftAnimationEnabled": true,
+    "giftAnimationRapid": true,
+    "giftAnimationRegionWidth": 30,
+    "giftAnimationRegionHeight": 24,
+    "giftAnimationScale": 0.6,
+    "giftAnimationX": 63.29166666666667,
+    "giftAnimationY": 59.074074074074076,
+    "giftAnimationVolume": 0.8,
+    "jailSoundVolume": 1,
+    "releaseSoundVolume": 1,
+    "freeLabel": "放过咕咕",
+    "jailLabel": "关进监狱",
+    "freeCommand": "放过",
+    "jailCommand": "关进监狱",
+    "freeGiftName": "小心心",
+    "freeGiftId": "",
+    "freeGiftIcon": "",
+    "freeGiftVotes": 1,
+    "jailGiftName": "玫瑰",
+    "jailGiftId": "2001",
+    "jailGiftIcon": "https://p11-webcast.douyinpic.com/img/webcast/96e9bc9717d926732e37351fae827813.png~tplv-obj.png",
+    "jailGiftVotes": 1,
+    "freeLimit": 88,
+    "jailLimit": 88,
+    "rescueLikesEnabled": true,
+    "rescueLikeTarget": 1500,
+    "sawProgress": 1,
+    "sawSoundVolume": 0.55,
+    "linkOvertime": true,
+    "sawX": 0.8227777777777778,
+    "sawY": 0.5843376068376067,
+    "sawScale": 3.732,
+    "guardEnabled": true,
+    "guardGiftName": "闪耀星辰",
+    "guardGiftId": "5564",
+    "guardGiftIcon": "https://p3-webcast.douyinpic.com/img/webcast/bdfcfd83a390974325f9755f5736fded.png~tplv-obj.png",
+    "guardGiftCount": 1,
+    "guardVtsEnabled": true,
+    "guardVtsStrength": 1,
+    "guardSoundPath": "",
+    "guardSoundVolume": 0.8,
+    "guardX": 0.8652777777777778,
+    "guardY": 0.637962962962963,
+    "guardScale": 1.6480000000000001,
+    "guardHitX": 0.6694444444444444,
+    "guardHitY": 0.3296296296296296,
+    "rescueGiftEnabled": true,
+    "rescueGiftCount": 2,
+    "rescueGiftName": "爱你哟",
+    "rescueGiftId": "3621",
+    "rescueGiftIcon": "https://p3-webcast.douyinpic.com/img/webcast/790f5f4640442c68acb71baf681ed723.png~tplv-obj.png",
+    "rescueGiftIconScale": 1,
+    "voteGiftIconScale": 1,
+    "durationMs": 5000,
+    "animationDelayMs": 1500,
+    "audioDurationMs": 2208,
+    "releaseDurationMs": 1488,
+    "animationSpeed": 1,
+    "voteAreaScale": 0.8,
+    "voteScale": 2.15,
+    "resultScale": 1,
+    "resultImages": {
+      "imprisoned": "",
+      "free": "",
+      "rescued": ""
+    },
+    "barsScale": 2.5,
+    "fontFamily": "system-ui",
+    "fontColor": "#ffffff",
+    "fontSize": 61,
+    "fontPosition": "above",
+    "fontOutline": true,
+    "fontOutlineWidth": 6,
+    "fontOutlineColor": "#17202b",
+    "fontShadowColor": "#000000",
+    "autoRelease": true,
+    "repeatAnimation": true,
+    "fontOpacity": 1,
+    "pkBackgroundOpacity": 1,
+    "barOpacity": 1
+  },
+  "votePrisonPosition": {
+    "x": 0.6639112903225807,
+    "y": 0.8740994391716997
+  },
+  "overtime": {
+    "initialSeconds": "9000",
+    "giftRules": [
+      {
+        "id": "84e72006-dbcf-4950-ab26-aba5933a51a9",
+        "name": "随机加减班",
+        "displayText": "随机加减班",
+        "giftId": "463",
+        "giftName": "小心心",
+        "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/7ef47758a435313180e6b78b056dda4e.png~tplv-obj.png",
+        "enabled": true,
+        "operation": "random",
+        "value": "0",
+        "unit": "seconds",
+        "randomMin": "-30",
+        "randomMax": "30"
+      },
+      {
+        "id": "455c9bb7-490c-426e-8466-cdcbc63417f9",
+        "name": "",
+        "displayText": "÷4",
+        "giftId": "2114",
+        "giftName": "礼花筒",
+        "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/9f8ce6fa2bed68533f69a60e81b8fbf4.png~tplv-obj.png",
+        "enabled": true,
+        "operation": "divide",
+        "value": "4",
+        "unit": "seconds",
+        "randomMin": "-30",
+        "randomMax": "30"
+      },
+      {
+        "id": "b49b7b22-dd03-480d-ae43-515b118370c5",
+        "name": "",
+        "displayText": "x2",
+        "giftId": "436",
+        "giftName": "Thuglife",
+        "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/eee04e798ad7f08c9faf577f52e258f9.png~tplv-obj.png",
+        "enabled": true,
+        "operation": "multiply",
+        "value": "2",
+        "unit": "seconds",
+        "randomMin": "-30",
+        "randomMax": "30"
+      },
+      {
+        "id": "2b6ee6cd-2b84-469d-9b21-80b177f3d2a9",
+        "name": "",
+        "displayText": "x4096",
+        "giftId": "4353",
+        "giftName": "跑车",
+        "giftIcon": "https://p11-webcast.douyinpic.com/img/webcast/a44104d2d61cc1868495ea9a58ced24f.png~tplv-obj.png",
+        "enabled": true,
+        "operation": "multiply",
+        "value": "4096",
+        "unit": "seconds",
+        "randomMin": "-30",
+        "randomMax": "30"
+      }
+    ],
+    "likeRule": {
+      "enabled": true,
+      "operation": "multiply",
+      "value": "2",
+      "unit": "seconds",
+      "threshold": "10000",
+      "label": "点赞"
+    },
+    "giftAnimation": {
+      "enabled": true,
+      "volume": 1,
+      "rapid": true,
+      "minDiamonds": "0",
+      "regionWidth": 30,
+      "regionHeight": 24,
+      "scale": 1,
+      "centerX": 52.84722222222222,
+      "centerY": 50.64814814814815
+    },
+    "resumeOnGift": false,
+    "customUnits": [],
+    "display": {
+      "historyCount": 2,
+      "fontSize": 48,
+      "color": "#ffffff",
+      "finishedText": "下班啦~",
+      "frame": {
+        "enabled": false,
+        "title": "加班机",
+        "color": "#000000",
+        "width": 3,
+        "radius": 12
+      },
+      "title": {
+        "fontSize": 22,
+        "fontFamily": "system-ui",
+        "color": "#ffffff",
+        "outlineEnabled": false,
+        "outlineWidth": 2,
+        "outlineColor": "#000000"
+      },
+      "rules": {
+        "fontFamily": "system-ui",
+        "outlineEnabled": true,
+        "outlineWidth": 3,
+        "outlineColor": "#000000",
+        "scale": 1.7,
+        "perRow": 2,
+        "color": "#ffffff"
+      },
+      "likes": {
+        "fontFamily": "system-ui",
+        "fontSize": 22,
+        "color": "#ffffff"
+      },
+      "countdown": {
+        "fontFamily": "system-ui",
+        "outlineEnabled": true,
+        "outlineWidth": 5,
+        "outlineColor": "#000000",
+        "color": "#ffffff"
+      },
+      "history": {
+        "fontFamily": "system-ui",
+        "outlineEnabled": true,
+        "outlineWidth": 3,
+        "outlineColor": "#000000",
+        "fontSize": 18,
+        "color": "#ffffff"
+      },
+      "prisonNotice": {
+        "fontSize": 36,
+        "fontFamily": "system-ui",
+        "color": "#ffffff",
+        "outlineEnabled": true,
+        "outlineWidth": 2,
+        "outlineColor": "#000000"
+      }
+    },
+    "position": {
+      "x": 0.23298431592772623,
+      "y": 0.07037037037037037
+    },
+    "width": 476.3543275761553,
+    "ui": {
+      "collapse": {
+        "rules": true,
+        "like": false,
+        "appearance": false
+      }
+    },
+    "scale": 1.401359723863071
+  },
+  "overtimeSession": {
+    "remainingSeconds": "9000",
+    "status": "idle",
+    "likesProgress": "0",
+    "history": []
+  },
+  "impact": {
+    "vtsCalibrations": {},
+    "rules": [],
+    "rulesOnlyGifts": false,
+    "hitCountMode": "amount",
+    "fixedHitCount": 1,
+    "amountHitMultiplier": 1,
+    "minimumGapMs": 120,
+    "giftSize": 0.77,
+    "throwDuration": 0.95,
+    "flightSpeed": 1.18,
+    "fallSpeed": 1.03,
+    "throwAngleMin": -38,
+    "throwAngleMax": 38,
+    "spinSpeedMin": 1.5,
+    "spinSpeedMax": 5,
+    "physicsFPS": 60,
+    "physicsGravity": 1,
+    "physicsReverse": false,
+    "physicsHorizontal": 1,
+    "physicsVertical": 1,
+    "hitSound": {
+      "mode": "default",
+      "path": "",
+      "volume": 0.8,
+      "outputDeviceId": "default"
+    },
+    "returnSpeed": 0.12
+  },
+  "target": {
+    "points": [
+      {
+        "x": 0.6534554211469533,
+        "y": 0.4925720208992427
+      },
+      {
+        "x": 0.7006776433691756,
+        "y": 0.46409979867702045
+      },
+      {
+        "x": 0.7485943100358424,
+        "y": 0.4925720208992427
+      },
+      {
+        "x": 0.7569276433691757,
+        "y": 0.5522942431214649
+      },
+      {
+        "x": 0.7569276433691757,
+        "y": 0.6481275764547982
+      },
+      {
+        "x": 0.7499831989247313,
+        "y": 0.7203497986770204
+      },
+      {
+        "x": 0.6992887544802867,
+        "y": 0.7613220208992426
+      },
+      {
+        "x": 0.6499831989247312,
+        "y": 0.7217386875659093
+      },
+      {
+        "x": 0.6458165322580646,
+        "y": 0.6536831320103538
+      },
+      {
+        "x": 0.652760976702509,
+        "y": 0.5543775764547982
+      }
+    ]
+  },
+  "vts": {
+    "url": "ws://localhost:8001",
+    "token": "",
+    "impact": {
+      "horizontalParameters": [
+        "FaceAngleX",
+        "FaceAngleZ",
+        "FacePositionX"
+      ],
+      "verticalParameters": [
+        "FaceAngleY"
+      ],
+      "flinchRatio": 1,
+      "returnSpeed": 0.2,
+      "reverseX": false,
+      "reverseY": false
+    }
+  },
+  "danmakuConfig": {
+    "roomId": "",
+    "douyinId": "",
+    "douyinIdHistory": [],
+    "resolvedRoomId": "",
+    "socketUrl": "ws://localhost:1088/ws",
+    "cloudServiceBaseUrl": "http://dzw.ddns.net:23333",
+    "controlScale": 1,
+    "mouseIgnore": false,
+    "showOverlay": true,
+    "messages": {
+      "chat": true,
+      "gift": true,
+      "starGuard": false,
+      "member": false,
+      "like": false,
+      "enter": false,
+      "follow": false,
+      "other": false
+    },
+    "visual": {
+      "fontFamily": "system-ui",
+      "fontSize": 18,
+      "cardWidth": 420,
+      "opacity": 0.8,
+      "avatarOpacity": 1,
+      "labelOpacity": 1,
+      "borderOpacity": 1,
+      "contentOpacity": 1,
+      "scale": 1,
+      "gap": 12,
+      "maxVisible": 8,
+      "displayDurationEnabled": false,
+      "displayDurationSeconds": 12,
+      "fullscreenRandomSize": 18,
+      "fullscreenRandomHoldSeconds": 15,
+      "badgeSize": 9,
+      "labelTextPercent": 100,
+      "avatarSize": 64,
+      "consumeBadgeSize": 44,
+      "memberEmojiScale": 547,
+      "memberEmojiBoxScale": 70,
+      "showIdentityBadges": true,
+      "cardSkin": "fullscreenRandom",
+      "themeTextStyles": {
+        "tier": {
+          "nickname": {
+            "color": "#ffffff",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "badges": {
+            "color": "#ffffff",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "content": {
+            "color": "#f8fafc",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftLabel": {
+            "color": "#f8fafc",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftCount": {
+            "color": "#f7d777",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          }
+        },
+        "whiteFox": {
+          "nickname": {
+            "color": "#30343a",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "badges": {
+            "color": "#30343a",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "content": {
+            "color": "#30343a",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftLabel": {
+            "color": "#30343a",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftCount": {
+            "color": "#9a5c00",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          }
+        },
+        "frostGlass": {
+          "nickname": {
+            "color": "#152334",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "badges": {
+            "color": "#152334",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "content": {
+            "color": "#152334",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftLabel": {
+            "color": "#152334",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftCount": {
+            "color": "#0c6c9b",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          }
+        },
+        "sakura": {
+          "nickname": {
+            "color": "#3a2430",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "badges": {
+            "color": "#3a2430",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "content": {
+            "color": "#3a2430",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftLabel": {
+            "color": "#3a2430",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftCount": {
+            "color": "#c62865",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          }
+        },
+        "cyber": {
+          "nickname": {
+            "color": "#ffffff",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "badges": {
+            "color": "#ffffff",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "content": {
+            "color": "#f8fafc",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftLabel": {
+            "color": "#f8fafc",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftCount": {
+            "color": "#f7d777",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          }
+        },
+        "fullscreenRandom": {
+          "nickname": {
+            "color": "#ffffff",
+            "fontFamily": "system-ui",
+            "fontSize": 51,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "badges": {
+            "color": "#ffffff",
+            "fontFamily": "system-ui",
+            "fontSize": 44,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "content": {
+            "color": "#f8fafc",
+            "fontFamily": "system-ui",
+            "fontSize": 40,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftLabel": {
+            "color": "#f8fafc",
+            "fontFamily": "system-ui",
+            "fontSize": 36,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftCount": {
+            "color": "#f7d777",
+            "fontFamily": "system-ui",
+            "fontSize": 36,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          }
+        },
+        "transparent": {
+          "nickname": {
+            "color": "#ffffff",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "badges": {
+            "color": "#ffffff",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "content": {
+            "color": "#f8fafc",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftLabel": {
+            "color": "#f8fafc",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          },
+          "giftCount": {
+            "color": "#f7d777",
+            "fontFamily": "system-ui",
+            "fontSize": 18,
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "textDecoration": "none",
+            "outlineColor": "#000000",
+            "outlineWidth": 0
+          }
+        }
+      },
+      "themeVisualSettings": {
+        "tier": {
+          "opacity": 1,
+          "avatarOpacity": 1,
+          "labelOpacity": 1,
+          "borderOpacity": 1,
+          "contentOpacity": 1,
+          "cardWidth": 300,
+          "scale": 1,
+          "gap": 12,
+          "maxVisible": 8,
+          "displayDurationEnabled": true,
+          "displayDurationSeconds": 12,
+          "fullscreenRandomSize": 18,
+          "fullscreenRandomHoldSeconds": 1,
+          "fullscreenRandomMotion": 2,
+          "giftActionText": "赠送",
+          "fullscreenRandomShowAvatar": false,
+          "fullscreenRandomShowConsumeBadge": false,
+          "badgeSize": 12,
+          "labelTextPercent": 100,
+          "avatarSize": 70,
+          "consumeBadgeSize": 41,
+          "memberEmojiScale": 208
+        },
+        "whiteFox": {
+          "opacity": 1,
+          "avatarOpacity": 1,
+          "labelOpacity": 1,
+          "borderOpacity": 1,
+          "contentOpacity": 1,
+          "cardWidth": 420,
+          "scale": 1,
+          "gap": 12,
+          "maxVisible": 8,
+          "displayDurationEnabled": false,
+          "displayDurationSeconds": 12,
+          "fullscreenRandomSize": 18,
+          "fullscreenRandomHoldSeconds": 1,
+          "fullscreenRandomMotion": 2,
+          "giftActionText": "赠送",
+          "fullscreenRandomShowAvatar": false,
+          "fullscreenRandomShowConsumeBadge": false,
+          "badgeSize": 12,
+          "labelTextPercent": 100,
+          "avatarSize": 70,
+          "consumeBadgeSize": 32,
+          "memberEmojiScale": 400
+        },
+        "frostGlass": {
+          "opacity": 1,
+          "avatarOpacity": 1,
+          "labelOpacity": 1,
+          "borderOpacity": 1,
+          "contentOpacity": 1,
+          "cardWidth": 420,
+          "scale": 1,
+          "gap": 12,
+          "maxVisible": 8,
+          "displayDurationEnabled": false,
+          "displayDurationSeconds": 12,
+          "fullscreenRandomSize": 18,
+          "fullscreenRandomHoldSeconds": 1,
+          "fullscreenRandomMotion": 2,
+          "giftActionText": "赠送",
+          "fullscreenRandomShowAvatar": false,
+          "fullscreenRandomShowConsumeBadge": false,
+          "badgeSize": 12,
+          "labelTextPercent": 100,
+          "avatarSize": 70,
+          "consumeBadgeSize": 32,
+          "memberEmojiScale": 400
+        },
+        "sakura": {
+          "opacity": 1,
+          "avatarOpacity": 1,
+          "labelOpacity": 1,
+          "borderOpacity": 1,
+          "contentOpacity": 1,
+          "cardWidth": 420,
+          "scale": 1,
+          "gap": 12,
+          "maxVisible": 8,
+          "displayDurationEnabled": false,
+          "displayDurationSeconds": 12,
+          "fullscreenRandomSize": 18,
+          "fullscreenRandomHoldSeconds": 1,
+          "fullscreenRandomMotion": 2,
+          "giftActionText": "赠送",
+          "fullscreenRandomShowAvatar": false,
+          "fullscreenRandomShowConsumeBadge": false,
+          "badgeSize": 12,
+          "labelTextPercent": 100,
+          "avatarSize": 70,
+          "consumeBadgeSize": 32,
+          "memberEmojiScale": 400
+        },
+        "cyber": {
+          "opacity": 1,
+          "avatarOpacity": 1,
+          "labelOpacity": 1,
+          "borderOpacity": 1,
+          "contentOpacity": 1,
+          "cardWidth": 420,
+          "scale": 1,
+          "gap": 12,
+          "maxVisible": 8,
+          "displayDurationEnabled": false,
+          "displayDurationSeconds": 12,
+          "fullscreenRandomSize": 18,
+          "fullscreenRandomHoldSeconds": 1,
+          "fullscreenRandomMotion": 2,
+          "giftActionText": "赠送",
+          "fullscreenRandomShowAvatar": false,
+          "fullscreenRandomShowConsumeBadge": false,
+          "badgeSize": 12,
+          "labelTextPercent": 100,
+          "avatarSize": 70,
+          "consumeBadgeSize": 32,
+          "memberEmojiScale": 400
+        },
+        "fullscreenRandom": {
+          "opacity": 0.8,
+          "avatarOpacity": 1,
+          "labelOpacity": 1,
+          "borderOpacity": 1,
+          "contentOpacity": 1,
+          "cardWidth": 420,
+          "scale": 1,
+          "gap": 12,
+          "maxVisible": 8,
+          "displayDurationEnabled": false,
+          "displayDurationSeconds": 12,
+          "fullscreenRandomSize": 18,
+          "fullscreenRandomHoldSeconds": 15,
+          "fullscreenRandomMotion": 8,
+          "giftActionText": "送出",
+          "fullscreenRandomShowAvatar": true,
+          "fullscreenRandomShowConsumeBadge": true,
+          "badgeSize": 9,
+          "labelTextPercent": 100,
+          "avatarSize": 64,
+          "consumeBadgeSize": 44,
+          "memberEmojiScale": 547
+        },
+        "transparent": {
+          "opacity": 1,
+          "avatarOpacity": 1,
+          "labelOpacity": 1,
+          "borderOpacity": 1,
+          "contentOpacity": 1,
+          "cardWidth": 420,
+          "scale": 1,
+          "gap": 12,
+          "maxVisible": 8,
+          "displayDurationEnabled": false,
+          "displayDurationSeconds": 12,
+          "fullscreenRandomSize": 18,
+          "fullscreenRandomHoldSeconds": 1,
+          "fullscreenRandomMotion": 2,
+          "giftActionText": "赠送",
+          "fullscreenRandomShowAvatar": false,
+          "fullscreenRandomShowConsumeBadge": false,
+          "badgeSize": 12,
+          "labelTextPercent": 100,
+          "avatarSize": 70,
+          "consumeBadgeSize": 32,
+          "memberEmojiScale": 400
+        }
+      },
+      "themeCss": {
+        "tier": ":root {\n  --base-card-radius: 8px;\n  --base-card-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);\n}\n\n.danmakuCard.skin-tier {\n  border-radius: var(--base-card-radius);\n  box-shadow: var(--base-card-shadow);\n  background-image: url(\"theme://tier/sheen.svg\"), linear-gradient(135deg, var(--tier-bg), var(--tier-bg));\n  background-repeat: no-repeat, no-repeat;\n  background-position: right top, center;\n  background-size: 180px 90px, cover;\n}",
+        "whiteFox": ":root {\n  --gugu-card-bg: #fdfdfd;\n  --gugu-card-bg-rgb: 253, 253, 253;\n  --gugu-card-text: #30343a;\n  --gugu-card-border: #2f343b;\n  --gugu-card-border-width: 4px;\n  --gugu-card-side-width: 92px;\n  --gugu-card-gap: 14px;\n  --gugu-card-margin-top: 66px;\n  --gugu-card-radius: 20px;\n  --gugu-card-shadow: 0 16px 34px rgba(0, 0, 0, .2);\n  --gugu-avatar-size: 70px;\n}\n\n.guguFrameShape {\n  fill: rgba(var(--gugu-card-bg-rgb), var(--card-opacity));\n  stroke: var(--gugu-card-border);\n  stroke-width: var(--gugu-card-border-width);\n}\n\n.danmakuCard.skin-whiteFox .avatar {\n  box-shadow: inset 0 0 0 2px rgba(255,255,255,.86);\n}",
+        "frostGlass": "/* Ice prism · 4.6.3 */\n.danmakuCard.skin-frostGlass {\n  --template-design: ice-prism;\n  --frost-bg-rgb: 229, 244, 255;\n  --frost-border-rgb: 137, 203, 236;\n  border: 1px solid rgba(var(--frost-border-rgb), calc(.8 * var(--border-opacity)));\n  border-radius: 22px 8px 22px 8px;\n  padding: 18px 22px;\n  column-gap: 18px;\n  background:\n    radial-gradient(ellipse at 2% 0%, rgba(255,255,255,calc(.88 * var(--card-opacity))), transparent 64%),\n    linear-gradient(125deg, rgba(var(--frost-bg-rgb),calc(.92 * var(--card-opacity))), rgba(205,230,247,calc(.82 * var(--card-opacity))));\n  box-shadow: 0 12px 30px rgba(11,47,74,calc(.18 * var(--card-opacity))), inset 0 1px 0 rgba(255,255,255,calc(.9 * var(--border-opacity)));\n  backdrop-filter: blur(calc(18px * var(--card-opacity))) saturate(calc(1 + .15 * var(--card-opacity)));\n  isolation: isolate;\n}\n.danmakuCard.skin-frostGlass:not(.customThemeCard)::before {\n  content: \"\";\n  position: absolute;\n  inset: 5px;\n  width: auto;\n  border-radius: 17px 4px 17px 4px;\n  background:\n    linear-gradient(90deg, #fff, #93d4f0) left top / 54px 1px no-repeat,\n    linear-gradient(#fff, #93d4f0) left top / 1px 22px no-repeat,\n    linear-gradient(90deg, #7abada, #fff) right bottom / 54px 1px no-repeat,\n    linear-gradient(#7abada, #fff) right bottom / 1px 22px no-repeat;\n  opacity: var(--border-opacity);\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-frostGlass::after {\n  content: \"\";\n  position: absolute;\n  top: 10px;\n  right: 12px;\n  width: 34px;\n  height: 34px;\n  background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(116,194,233,.12));\n  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);\n  opacity: calc(.65 * var(--border-opacity));\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-frostGlass:not(.customThemeCard) .cardBody {\n  position: relative;\n  z-index: 1;\n  gap: 10px;\n  width: max(0px,calc(var(--card-width) - var(--avatar-size,48px) - 68px));\n  max-width: max(0px,calc(100vw - var(--avatar-size,48px) - 132px));\n}\n.danmakuCard.skin-frostGlass .cardMeta { margin-bottom: 0; }\n.danmakuCard.skin-frostGlass .avatar {\n  box-sizing: border-box;\n  border: 3px solid rgba(255,255,255,calc(.85 * var(--border-opacity)));\n  border-radius: 18px 6px 18px 6px;\n  box-shadow: 0 3px 10px rgba(43,116,155,calc(.18 * var(--border-opacity)));\n}\n.danmakuCard.skin-frostGlass .giftInlineLine {\n  width: fit-content;\n  padding: 7px 11px;\n  border: 1px solid rgba(113,180,215,calc(.35 * var(--border-opacity)));\n  border-radius: 10px 4px 10px 4px;\n  background: rgba(255,255,255,calc(.48 * var(--card-opacity)));\n}\n.danmakuCard.skin-frostGlass .giftInlineCount { padding-inline: 5px; }\n",
+        "sakura": "/* Cherry fizz · 4.6.3 */\n.danmakuCard.skin-sakura {\n  --template-design: cherry-fizz;\n  --sakura-bg-rgb: 255, 248, 245;\n  --sakura-border-rgb: 240, 167, 180;\n  border: 1px solid rgba(var(--sakura-border-rgb),calc(.8 * var(--border-opacity)));\n  border-radius: 28px 28px 28px 9px;\n  padding: 18px 22px;\n  column-gap: 18px;\n  background:\n    radial-gradient(ellipse at 0% 100%, rgba(255,210,224,calc(.7 * var(--card-opacity))), transparent 62%),\n    linear-gradient(112deg, rgba(var(--sakura-bg-rgb),calc(.98 * var(--card-opacity))), rgba(255,239,240,calc(.94 * var(--card-opacity))));\n  box-shadow: 0 10px 28px rgba(99,31,53,calc(.16 * var(--card-opacity))), inset 0 2px 0 rgba(255,255,255,calc(.85 * var(--border-opacity)));\n  isolation: isolate;\n}\n.danmakuCard.skin-sakura:not(.customThemeCard)::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  width: auto;\n  border-radius: inherit;\n  background:\n    radial-gradient(circle at calc(100% - 48px) 19px, transparent 3px, rgba(234,137,158,.45) 3.5px 4.5px, transparent 5px),\n    radial-gradient(circle at calc(100% - 24px) 40px, rgba(255,255,255,.9) 0 4px, transparent 4.5px),\n    radial-gradient(circle at calc(100% - 76px) 10px, rgba(255,255,255,.9) 0 2px, transparent 2.5px),\n    linear-gradient(90deg, #e85c7e, #ffb6bb) 22px bottom / 58px 3px no-repeat;\n  opacity: var(--border-opacity);\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-sakura::after {\n  content: \"\";\n  position: absolute;\n  top: 12px;\n  right: 13px;\n  width: 23px;\n  height: 23px;\n  background:\n    radial-gradient(circle at 6px 16px, #ed7591 0 4px, transparent 4.5px),\n    radial-gradient(circle at 17px 16px, #d8466d 0 4px, transparent 4.5px),\n    linear-gradient(63deg, transparent 45%, #739c73 46% 54%, transparent 55%) 4px 1px / 8px 13px no-repeat,\n    linear-gradient(-40deg, transparent 45%, #739c73 46% 54%, transparent 55%) 11px 1px / 8px 13px no-repeat;\n  opacity: calc(.8 * var(--border-opacity));\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-sakura:not(.customThemeCard) .cardBody {\n  position: relative;\n  z-index: 1;\n  gap: 10px;\n  width: max(0px,calc(var(--card-width) - var(--avatar-size,48px) - 68px));\n  max-width: max(0px,calc(100vw - var(--avatar-size,48px) - 132px));\n}\n.danmakuCard.skin-sakura .cardMeta { margin-bottom: 0; }\n.danmakuCard.skin-sakura .avatar {\n  box-sizing: border-box;\n  border: 3px solid rgba(255,255,255,var(--border-opacity));\n  border-radius: 50%;\n  box-shadow: 0 0 0 2px rgba(224,123,146,calc(.65 * var(--border-opacity))), 0 4px 10px rgba(167,67,90,calc(.12 * var(--border-opacity)));\n}\n.danmakuCard.skin-sakura .giftInlineLine {\n  width: fit-content;\n  padding: 7px 11px;\n  border: 1px solid rgba(227,124,150,calc(.3 * var(--border-opacity)));\n  border-radius: 16px 16px 16px 5px;\n  background: rgba(255,215,225,calc(.65 * var(--card-opacity)));\n}\n.danmakuCard.skin-sakura .giftInlineCount { padding-inline: 5px; }\n",
+        "cyber": "/* Neon terminal · 4.6.3 */\n.danmakuCard.skin-cyber {\n  --template-design: neon-terminal;\n  --cyber-bg-rgb: 12, 15, 31;\n  --cyber-border-rgb: 87, 216, 232;\n  border: 1px solid rgba(var(--cyber-border-rgb),calc(.55 * var(--border-opacity)));\n  border-radius: 4px 18px 4px 18px;\n  padding: 18px 22px;\n  column-gap: 18px;\n  background:\n    linear-gradient(100deg, rgba(36,65,83,calc(.26 * var(--card-opacity))), transparent 58%),\n    linear-gradient(135deg, rgba(var(--cyber-bg-rgb),calc(.96 * var(--card-opacity))), rgba(24,18,43,calc(.94 * var(--card-opacity))));\n  box-shadow: 0 12px 28px rgba(0,0,0,calc(.3 * var(--card-opacity))), 0 0 18px rgba(62,199,221,calc(.1 * var(--border-opacity))), inset 0 1px 0 rgba(134,239,255,calc(.12 * var(--border-opacity)));\n  isolation: isolate;\n}\n.danmakuCard.skin-cyber:not(.customThemeCard)::before {\n  content: \"\";\n  position: absolute;\n  inset: -1px;\n  width: auto;\n  border-radius: inherit;\n  background:\n    linear-gradient(90deg, #7bf1ff, #3a9ea9) left top / 58px 2px no-repeat,\n    linear-gradient(#7bf1ff, #3a9ea9) left top / 2px 26px no-repeat,\n    linear-gradient(90deg, #9167d8, #e18bff) right bottom / 58px 2px no-repeat,\n    linear-gradient(#9167d8, #e18bff) right bottom / 2px 26px no-repeat;\n  opacity: var(--border-opacity);\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-cyber::after {\n  content: \"\";\n  position: absolute;\n  top: 11px;\n  right: 13px;\n  width: 42px;\n  height: 4px;\n  transform: skewX(-30deg);\n  background: repeating-linear-gradient(90deg, #b48ae8 0 8px, transparent 8px 12px);\n  opacity: calc(.65 * var(--border-opacity));\n  pointer-events: none;\n  z-index: 0;\n}\n.danmakuCard.skin-cyber:not(.customThemeCard) .cardBody {\n  position: relative;\n  z-index: 1;\n  gap: 10px;\n  width: max(0px,calc(var(--card-width) - var(--avatar-size,48px) - 68px));\n  max-width: max(0px,calc(100vw - var(--avatar-size,48px) - 132px));\n}\n.danmakuCard.skin-cyber .cardMeta { margin-bottom: 0; }\n.danmakuCard.skin-cyber .avatar {\n  box-sizing: border-box;\n  border: 2px solid rgba(104,226,243,calc(.8 * var(--border-opacity)));\n  border-radius: 9px 3px 9px 3px;\n  box-shadow: 3px 3px 0 rgba(172,111,219,calc(.45 * var(--border-opacity)));\n}\n.danmakuCard.skin-cyber .giftInlineLine {\n  width: fit-content;\n  padding: 7px 11px;\n  border: 1px solid rgba(139,112,209,calc(.6 * var(--border-opacity)));\n  border-radius: 3px 10px 3px 10px;\n  background: linear-gradient(90deg, rgba(36,79,99,calc(.5 * var(--card-opacity))), rgba(75,40,105,calc(.45 * var(--card-opacity))));\n}\n.danmakuCard.skin-cyber .giftInlineCount { padding-inline: 5px; }\n",
+        "fullscreenRandom": ":root {\n  --fullscreen-random-bg-rgb: 8, 13, 22;\n  --fullscreen-random-bg-alpha: 0.56;\n  --fullscreen-random-border-rgb: 214, 183, 91;\n  --fullscreen-random-border-alpha: 0.2;\n  --fullscreen-random-name: #f7d777;\n  --fullscreen-random-text: #dce7f6;\n  --fullscreen-random-message: #c9f7ef;\n  --fullscreen-random-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);\n}",
+        "transparent": ".danmakuCard.skin-transparent {\n  background: transparent !important;\n  border-color: transparent !important;\n  box-shadow: none !important;\n  backdrop-filter: none !important;\n}\n\n.danmakuCard.skin-transparent.isGlow {\n  box-shadow: none !important;\n}\n\n.danmakuCard.skin-transparent:not(.skin-whiteFox):not(.customThemeCard)::before {\n  content: none !important;\n}\n\n.danmakuCard.skin-transparent .skinMark {\n  display: none !important;\n}"
+      },
+      "customThemes": [],
+      "fullscreenRandomBadgeEffects": {
+        "level0to1": {
+          "name": "绿色外圈",
+          "enabled": true,
+          "mode": "gold",
+          "width": 6,
+          "color": "#006151",
+          "speed": 0,
+          "minLevel": 0,
+          "maxLevel": 1
+        },
+        "level2to8": {
+          "name": "橙色外圈",
+          "enabled": true,
+          "mode": "gold",
+          "width": 6,
+          "color": "#8f4000",
+          "speed": 0,
+          "minLevel": 2,
+          "maxLevel": 6
+        },
+        "level9to15": {
+          "name": "彩色动态渐变框",
+          "enabled": true,
+          "mode": "gradient",
+          "width": 6,
+          "color": "#f6c453",
+          "speed": 1.8,
+          "minLevel": 7,
+          "maxLevel": 9
+        },
+        "level16to30": {
+          "name": "心电图动态渐变框",
+          "enabled": true,
+          "mode": "gradient",
+          "width": 6,
+          "color": "#f6c453",
+          "speed": 2.4,
+          "minLevel": 10,
+          "maxLevel": 15,
+          "heartbeatEnabled": true,
+          "obfuscatedEnabled": false,
+          "heartbeatInterval": 1,
+          "heartbeatStrength": 54,
+          "heartbeatHeartSize": 56
+        },
+        "upperLevel16to30": {
+          "name": "黑白乱码框",
+          "enabled": true,
+          "mode": "gradient",
+          "width": 6,
+          "color": "#f6c453",
+          "speed": 2.4,
+          "minLevel": 16,
+          "maxLevel": 30,
+          "heartbeatEnabled": false,
+          "obfuscatedEnabled": true
+        }
+      },
+      "uiCollapse": {
+        "details:0:objectSettingsGroup.danmaku-appearance-details": false,
+        "details:1:objectSettingsGroup.danmaku-appearance-details": false,
+        "details:2:objectSettingsGroup.danmaku-appearance-details": false,
+        "details:3:objectSettingsGroup.danmaku-appearance-details": false,
+        "details:4:objectSettingsGroup.danmaku-appearance-details": false,
+        "details:5:objectSettingsGroup.danmaku-appearance-details": false,
+        "details:6:objectSettingsGroup.danmaku-appearance-details": false,
+        "details:8:advancedBox.advancedSettingsBox": false,
+        "details:13:tierEditor.fullscreenRandomBadgeEditor": false,
+        "details:15:tierEditor.fullscreenRandomBadgeEditor": false,
+        "details:16:tierEditor.fullscreenRandomBadgeEditor": false,
+        "details:14:tierEditor.fullscreenRandomBadgeEditor": true,
+        "exclusive-rocket-settings": false,
+        "exclusive-moon-settings": false,
+        "details:10:tierEditor": false,
+        "details:11:tierEditor": false,
+        "details:12:tierEditor": false,
+        "details:9:tierEditor": false,
+        "audience-level-effects-settings": false,
+        "exclusive-users-settings": false,
+        "special-user:09a52e53-d516-4a94-941d-fe34627a14da": false,
+        "special-user:594e077a-3616-4876-a816-3c9bf06ce16a": false,
+        "special-user:32543d86-8880-40f1-b39e-7b35ba54b3cf": false,
+        "special-user:51b96b52-267e-4d79-871d-cd4f9d0aa84a": false,
+        "special-user:464f7264-46ee-45a8-8976-5651bd47bac1": false,
+        "dual-form-border-settings": false,
+        "special-user:20edf7b2-150b-40d8-911d-5b61bf0cd51b": false,
+        "special-user:dace9145-484c-440c-8098-02d9d596647b": false,
+        "special-user:a1368b06-b54c-490a-b318-7f9d666f998a": false,
+        "special-user:2b8e2d64-1a1a-4fbd-9c94-c93d0826972e": true,
+        "special-user:b177e8fc-768b-4698-892f-f915b6848cc8": false,
+        "special-user:d4aa9581-3d02-4f56-a7be-e7289a0282f9": false,
+        "special-user:2487d63b-77bc-4b55-8a03-a6351c183a73": false,
+        "special-user:c671059e-74f9-4d7e-97de-ad67b65ad84b": false,
+        "special-user:744d6ad4-c187-4d53-b03c-79783ee1f8d7": false,
+        "special-user:e1418dfb-06ea-4ae5-b90b-9cb2699b7c8e": false,
+        "special-user:e34d7da1-046d-44e8-9d3e-70dea0e57bd9": false,
+        "special-user:06e5a9d9-4135-4944-ac14-48b67661d1d2": false,
+        "special-user:e73dccf7-410e-4e04-aba0-f704b87f5c90": false,
+        "special-user:dfb33c7c-7be9-4b2f-ab97-e5e973229bef": false
+      },
+      "giftActionText": "送出",
+      "fullscreenRandomShowAvatar": true,
+      "fullscreenRandomShowConsumeBadge": true,
+      "fullscreenRandomMotion": 8,
+      "themeEffects": {
+        "fullscreenRandom": {
+          "tierEffectsEnabled": true,
+          "borderEffectsEnabled": true
+        }
+      },
+      "identityBadges": {
+        "guard": {
+          "text": "星守护",
+          "fontFamily": "system-ui",
+          "fontSize": 12,
+          "color": "#ffffff",
+          "background": "#ca8a04",
+          "opacity": 1,
+          "outlineWidth": 0,
+          "outlineColor": "#000000",
+          "borderWidth": 0,
+          "borderColor": "#ffffff",
+          "radius": 5,
+          "paddingX": 5,
+          "paddingY": 2
+        },
+        "member": {
+          "text": "会员",
+          "fontFamily": "system-ui",
+          "fontSize": 12,
+          "color": "#ffffff",
+          "background": "#2563eb",
+          "opacity": 1,
+          "outlineWidth": 0,
+          "outlineColor": "#000000",
+          "borderWidth": 0,
+          "borderColor": "#ffffff",
+          "radius": 5,
+          "paddingX": 5,
+          "paddingY": 2
+        }
+      },
+      "exclusiveRocket": {
+        "scale": 1,
+        "offsetX": 25,
+        "offsetY": 0
+      },
+      "exclusiveMoon": {
+        "scale": 0.6,
+        "offsetX": 50,
+        "offsetY": -7
+      },
+      "exclusiveCrown": {
+        "scale": 0.8,
+        "offsetX": 35,
+        "offsetY": -25
+      },
+      "exclusiveMoonBoat": {
+        "scale": 0.6,
+        "offsetX": 66,
+        "offsetY": -13
+      },
+      "dualFormBorder": {
+        "borderWidth": 2.8,
+        "wingSize": 1,
+        "wingSpread": 0,
+        "topSize": 1,
+        "topHeight": 0,
+        "tridentSize": 1,
+        "tridentOffsetX": 0,
+        "tridentOffsetY": 0,
+        "glow": 0.85,
+        "motionSpeed": 0.85,
+        "transitionSeconds": 1.2
+      },
+      "cowboyBorder": {
+        "hatScale": 0.65,
+        "hatAngle": -30,
+        "gunScale": 0.65,
+        "hatOffsetX": -13,
+        "hatOffsetY": 4,
+        "gunOffsetX": 0,
+        "gunOffsetY": -38,
+        "gunSpinSpeed": 1,
+        "glow": 1.5,
+        "motionSpeed": 1
+      }
+    },
+    "fanTiers": [
+      {
+        "id": "none",
+        "name": "咕？",
+        "minLevel": 0,
+        "maxLevel": 1,
+        "accentColor": "#00a87e",
+        "backgroundColor": "rgba(35, 42, 55, 0.82)",
+        "borderColor": "rgba(148, 163, 184, 0.35)",
+        "textColor": "#f8fafc",
+        "glow": false,
+        "enableEffects": true,
+        "animation": "float"
+      },
+      {
+        "id": "bronze",
+        "name": "咕咕团长",
+        "minLevel": 2,
+        "maxLevel": 6,
+        "accentColor": "#a86b00",
+        "backgroundColor": "rgba(10, 63, 61, 0.82)",
+        "borderColor": "rgba(45, 212, 191, 0.42)",
+        "textColor": "#ecfeff",
+        "glow": false,
+        "enableEffects": true,
+        "animation": "float"
+      },
+      {
+        "id": "silver",
+        "name": "咕的老大",
+        "minLevel": 7,
+        "maxLevel": 9,
+        "accentColor": "#4a0094",
+        "backgroundColor": "rgba(79, 47, 8, 0.86)",
+        "borderColor": "rgba(251, 191, 36, 0.55)",
+        "textColor": "#fff7ed",
+        "glow": true,
+        "enableEffects": true,
+        "animation": "slide"
+      },
+      {
+        "id": "gold",
+        "name": "咕咕宗师",
+        "minLevel": 10,
+        "maxLevel": 30,
+        "accentColor": "#750044",
+        "backgroundColor": "rgba(83, 19, 42, 0.88)",
+        "borderColor": "rgba(244, 63, 94, 0.62)",
+        "textColor": "#fff1f2",
+        "glow": true,
+        "enableEffects": true,
+        "animation": "flash"
+      }
+    ],
+    "specialUsers": []
+  },
+  "outputMoveMode": false
+}

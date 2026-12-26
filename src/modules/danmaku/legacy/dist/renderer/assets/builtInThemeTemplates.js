@@ -53,7 +53,16 @@ ${c} .giftInlineLine{justify-self:start;border-radius:8px;padding:3px 7px;backgr
 ${c} .giftInlineCount{padding-inline:3px}
 `];
 }
+export const randomIIText = {
+ nickname:{fontSize:15,fontWeight:700,color:"#ecfbff"},
+ content:{fontSize:18,fontWeight:700,color:"#f5fbff"}
+};
 export const redesignedThemeCss = {
+ fullscreenRandomII:`:root {
+  --random-ii-edge: 221, 247, 255;
+  --random-ii-glow: 107, 187, 255;
+  --random-ii-radius: .82em;
+ }`,
  christmas:":root { --fullscreen-random-bg-alpha: .78; --fullscreen-random-border-rgb: 226, 218, 207; --fullscreen-random-border-alpha: .18; }",
  ...Object.fromEntries(Object.entries(styles).map(card)),
  whiteFox:`:root{--gugu-card-bg-rgb:255,247,231;--gugu-card-border:#76463c;--gugu-card-border-width:3px;--gugu-card-text:#422935;--gugu-card-gap:10px;--gugu-card-padding:16px 22px;--gugu-card-side-width:calc(var(--avatar-size,70px) + 8px)}

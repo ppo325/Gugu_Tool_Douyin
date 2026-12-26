@@ -1,1 +1,154 @@
-{"enabled": false, "rules": []}
+{
+  "enabled": true,
+  "rules": [
+    {
+      "id": "9bd4cc56-73ad-4778-9f9b-af728e4ec547",
+      "name": "开播成就 条件 点一个赞",
+      "description": "成功开启直播！你真厉害！",
+      "icon": "block/red_mushroom",
+      "enabled": true,
+      "repeat": false,
+      "showSender": false,
+      "frame": "challenge",
+      "scope": "session",
+      "match": "all",
+      "seconds": 30,
+      "conditions": [
+        {
+          "id": "d204f8e2-3616-4fa0-baf6-22ab0f12b2b5",
+          "type": "likes",
+          "threshold": 1,
+          "target": ""
+        }
+      ]
+    },
+    {
+      "id": "da702632-260a-4c0e-82de-5209f6ce4f36",
+      "name": "1000弹幕成就 1000条弹幕触发",
+      "description": "1K弹幕达成！超活跃的宝宝！",
+      "icon": "item/oak_sign",
+      "enabled": true,
+      "repeat": false,
+      "showSender": false,
+      "frame": "challenge",
+      "scope": "session",
+      "match": "all",
+      "seconds": 30,
+      "conditions": [
+        {
+          "id": "9c709fd2-4b48-4f93-a2a2-0d533997e1f8",
+          "type": "chat",
+          "threshold": 1000,
+          "target": ""
+        }
+      ]
+    },
+    {
+      "id": "2b328df5-1595-4271-b22d-c99ef316a4f3",
+      "name": "10000点赞成就 10000点赞触发",
+      "description": "1w点赞！老铁双击666！",
+      "icon": "item/emerald",
+      "enabled": true,
+      "repeat": false,
+      "showSender": false,
+      "frame": "challenge",
+      "scope": "session",
+      "match": "all",
+      "seconds": 30,
+      "conditions": [
+        {
+          "id": "9b54a80d-8332-4b3d-8242-235e884f8fd4",
+          "type": "likes",
+          "threshold": 10000,
+          "target": ""
+        }
+      ]
+    },
+    {
+      "id": "add6418c-cec6-4594-9900-b7594d629c92",
+      "name": "累计 1000次 我爱上班",
+      "description": "1000次我爱上班！我完蛋了！",
+      "icon": "item/diamond_pickaxe",
+      "enabled": true,
+      "repeat": false,
+      "showSender": false,
+      "frame": "challenge",
+      "scope": "session",
+      "match": "all",
+      "seconds": 30,
+      "conditions": [
+        {
+          "id": "c24afa7b-0cfb-45d9-a1ee-8c43be896b1c",
+          "type": "menuTotal",
+          "threshold": 1000,
+          "target": "817d6415-bce2-4e75-b6f0-dbb0e4da019b"
+        }
+      ]
+    },
+    {
+      "id": "213caffc-7b94-4ead-a8ae-c6dbef2ef997",
+      "name": "单次 1000抖币 以上礼物",
+      "description": "超贵的礼物达成！是神壕！",
+      "icon": "item/gold_ingot",
+      "enabled": true,
+      "repeat": false,
+      "showSender": false,
+      "frame": "challenge",
+      "scope": "session",
+      "match": "all",
+      "seconds": 60,
+      "durationUnit": "minutes",
+      "conditions": [
+        {
+          "id": "abeaca10-3bec-4461-9e1c-978d1c7fb53b",
+          "type": "giftValue",
+          "threshold": 1000,
+          "target": ""
+        }
+      ]
+    },
+    {
+      "id": "df4d12aa-2c2d-4aef-a164-d2cf3d92835e",
+      "name": "累计 200次 向上叹气",
+      "description": "200次 向上叹气达成~芜湖？",
+      "icon": "item/iron_horse_armor",
+      "enabled": true,
+      "repeat": false,
+      "showSender": false,
+      "frame": "goal",
+      "scope": "session",
+      "match": "all",
+      "seconds": 30,
+      "conditions": [
+        {
+          "id": "92d37782-fcca-4e2e-b9dc-36ee60055e99",
+          "type": "menuTotal",
+          "threshold": 200,
+          "target": "fb488a2a-541e-44bb-9cce-8dcba7a6686c"
+        }
+      ]
+    },
+    {
+      "id": "4eab16c9-34e4-45e6-a00f-b5e6c9553560",
+      "name": "加班剩余时长 大于一个月",
+      "description": "还要上班一个月？！狐狸干？",
+      "icon": "item/clock_11",
+      "enabled": true,
+      "repeat": false,
+      "showSender": false,
+      "frame": "challenge",
+      "scope": "session",
+      "match": "all",
+      "seconds": 5,
+      "conditions": [
+        {
+          "id": "a321d851-7c6f-47fb-bf3b-dc56dd2dee91",
+          "type": "overtime",
+          "threshold": "1",
+          "target": "",
+          "thresholdUnit": "months"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 @import url("./christmas.css");
+@import url("./identityBadges.css");
 @import url("./themeEffects.css");
 @import url("./exclusiveDualForm.css");
 @import url("./exclusiveCowboy.css");
@@ -554,6 +555,9 @@ to{opacity:0;transform:translateY(-8px) scale(.99)}
 .simpleSlider b{color:#dce7f6;font-size:13px}
 .simpleSlider em{flex:0 0 auto;color:#5eead4;font-style:normal;font-size:12px;font-weight:900}
 .simpleSlider>div{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:8px;align-items:center}
+.skinCategory {min-width:0}
+.skinCategory > h3 {display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;margin:10px 0;color:inherit}
+.skinCategory > h3::after {content:"";height:1px;flex:1;background:currentColor;opacity:.13}
 .simpleSkinGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .simpleSkinGrid button{min-height:48px;height:auto;min-width:0;padding:8px 10px;border-radius:9px;text-align:center;line-height:1.2;white-space:normal;background:linear-gradient(145deg,#141e2de6,#080d16eb),#0d1420;box-shadow:inset 0 1px #ffffff0b}
 .simpleSkinGrid .skinCreateTile{color:#5eead4;border-style:dashed;border-color:#5eead46b;background:linear-gradient(145deg,#0f8f8229,#d6b75b0f),#080d16d6}
@@ -701,7 +705,8 @@ to{opacity:0;transform:translateY(-8px) scale(.99)}
   row-gap: .35em;
   padding: .72em .9em;
   border-radius: 14px;
-  border-color: var(--fullscreen-random-border, rgba(var(--fullscreen-random-border-rgb, 226, 218, 207), calc(var(--fullscreen-random-border-alpha, .18) * var(--border-opacity, 1))));
+  --plain-rim: var(--fullscreen-random-border, rgba(var(--fullscreen-random-border-rgb, 226, 218, 207), calc(var(--fullscreen-random-border-alpha, .18) * var(--border-opacity, 1))));
+  border-color: var(--plain-rim);
   color: var(--fullscreen-random-text, #f8fafc);
   background: rgba(0, 0, 0, calc(var(--fullscreen-random-bg-alpha, .78) * var(--card-opacity, 1)));
   box-shadow: none;
@@ -778,15 +783,19 @@ to{opacity:0;transform:translateY(-8px) scale(.99)}
 }
 .fullscreenRandomCard.randomBadgeGold {
   outline: var(--fullscreen-random-badge-width, 2px) solid var(--fullscreen-random-badge-color, #f6c453);
-  outline-offset: 1px;
+  outline-offset: -1px;
+}
+.fullscreenRandomCard:is(.randomBadgeGradientMid,.randomBadgeGradientHigh,.randomBadgeDuo) {
+  overflow: visible;
 }
 .fullscreenRandomCard.randomBadgeGradientMid::before,
-.fullscreenRandomCard.randomBadgeGradientHigh::before {
+.fullscreenRandomCard.randomBadgeGradientHigh::before,
+.fullscreenRandomCard:is(.randomBadgeGradientMid,.randomBadgeGradientHigh) > .rimLight::before {
   content: "";
   position: absolute;
   /* The card's native 1px border is outside the absolute containing block. */
   inset: -1px;
-  padding: var(--fullscreen-random-badge-width, 2px);
+  padding: calc(var(--fullscreen-random-badge-width, 2px) + var(--glow-spread,0px));
   border-radius: inherit;
   background: conic-gradient(from 0deg, #ff6b6b, #ffd166, #06d6a0, #4cc9f0, #b5179e, #ff6b6b);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -796,10 +805,39 @@ to{opacity:0;transform:translateY(-8px) scale(.99)}
   z-index: 0;
   animation: fullscreenRandomBadgeGradient var(--fullscreen-random-badge-speed, 2s) linear infinite;
 }
-.fullscreenRandomCard.randomBadgeGradientMid > *,
-.fullscreenRandomCard.randomBadgeGradientHigh > * {
+.fullscreenRandomCard:is(.randomBadgeGradientMid,.randomBadgeGradientHigh) > :is(.fullscreenRandomHeader,.fullscreenRandomMessage,.fullscreenRandomGiftLine,.randomIIFrame) {
   position: relative;
   z-index: 1;
+}
+/* Blur just the masked rim. Its paint and timeline are shared with the sharp edge. */
+.fullscreenRandomCard > .rimLight {
+  --glow-spread:2px;
+  position:absolute; inset:-1px; border-radius:inherit; pointer-events:none;
+  overflow:hidden;
+  filter:blur(4px); opacity:calc(.9 * var(--border-opacity,1)); z-index:0;
+}
+.fullscreenRandomCard:is(.randomClassic,.christmasCard) > .rimLight::before {inset:0}
+.fullscreenRandomCard.hasHeartbeat > .rimLight {display:none}
+:is(.randomClassic,.christmasCard):is(.randomBadgeDuo,.randomBadgeGradientMid,.randomBadgeGradientHigh)::before {
+  opacity:var(--border-opacity,1);
+}
+:is(.randomClassic,.christmasCard).randomBadgeGold:not(.hasHeartbeat) {
+  overflow:visible;
+  outline-color:color-mix(in srgb,var(--fullscreen-random-badge-color) calc(100% * var(--border-opacity,1)),transparent);
+}
+:is(.randomClassic,.christmasCard).randomBadgeGold.hasHeartbeat::after {display:none}
+:is(.randomClassic,.christmasCard).randomBadgeGold::after {
+  content:""; position:absolute; inset:calc(0px - var(--fullscreen-random-badge-width,2px));
+  pointer-events:none; border-radius:inherit; opacity:var(--border-opacity,1); z-index:0;
+  box-shadow:0 0 5px var(--fullscreen-random-badge-color),
+    0 0 13px color-mix(in srgb,var(--fullscreen-random-badge-color) 62%,transparent),
+    inset 0 0 6px color-mix(in srgb,var(--fullscreen-random-badge-color) 46%,transparent);
+}
+:is(.randomClassic,.christmasCard):not(.randomBadgeGold,.randomBadgeDuo,.randomBadgeGradientMid,.randomBadgeGradientHigh,.hasHeartbeat,.hasObfuscatedBorder,.hasDualFormVisual,.hasCowboyVisual) {
+  box-shadow:0 0 6px 1px var(--plain-rim),0 0 15px var(--plain-rim);
+}
+:is(.randomClassic,.christmasCard) :is(.fullscreenRandomObfuscatedBorder,.cowboy-frame-motion,.dual-frame-svg) {
+  filter:url(#danmaku-rim-glow);
 }
 @keyframes fullscreenRandomBadgeGradient {
   to { filter: hue-rotate(360deg); }
@@ -839,6 +877,12 @@ summary.badgeMotionRow::-webkit-details-marker { display: none; }
 .heartbeatBadgeHelp:is(:hover, :focus) + .heartbeatBadgeTip { visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
   .fullscreenRandomCard.hasHeartbeat::before { content: ""; animation: none; }
+  .fullscreenRandomCard.hasHeartbeat > .rimLight {display:block}
+  .fullscreenRandomCard > .rimLight::before {animation:none!important}
+  :is(.randomClassic,.christmasCard).randomBadgeGold.hasHeartbeat {
+    outline:var(--fullscreen-random-badge-width) solid color-mix(in srgb,var(--fullscreen-random-badge-color) calc(100% * var(--border-opacity,1)),transparent);
+  }
+  :is(.randomClassic,.christmasCard).randomBadgeGold.hasHeartbeat::after {display:block}
   .fullscreenRandomCard > canvas.fullscreenRandomHeartbeat { display: none; }
 }
 .textStylesPanel{border:1px solid rgba(130,154,190,.18);border-radius:9px;background:#080d169e;overflow:hidden}
@@ -894,6 +938,7 @@ summary.badgeMotionRow::-webkit-details-marker { display: none; }
 .fullscreenRandomCard:has(> .heartbeatBackgroundFill[data-fill-ready]){background:transparent!important;box-shadow:none!important;border-color:transparent!important;backdrop-filter:none!important}
 .fullscreenRandomCard > canvas.heartbeatBackgroundFill{position:absolute;max-width:none;pointer-events:none;z-index:0;opacity:1}
 @media(prefers-reduced-motion:reduce){.fullscreenRandomCard > canvas.heartbeatBackgroundFill{display:none}}
+
 @media(prefers-reduced-motion:reduce){.fullscreenRandomCard:has(> .heartbeatBackgroundFill[data-fill-ready]){background:rgba(0,0,0,calc(var(--fullscreen-random-bg-alpha,.78)*var(--card-opacity,1)))!important}}
 
 body:has(.donateRoot){background:#10121a;overflow:auto}
@@ -920,8 +965,88 @@ body:has(.donateRoot){background:#10121a;overflow:auto}
 .cardMeta:empty,.fullscreenRandomName:empty,.fullscreenRandomHeader:has(.fullscreenRandomName:empty):not(:has(.badges>*)){display:none}
 @media(prefers-reduced-motion:no-preference){
  .danmakuCard:not(.customThemeCard):not(.isExiting)::after{animation:studioAccent .48s ease-out}
- .danmakuCard:not(.customThemeCard):not(.isExiting) .giftInlineCount{animation:studioGiftIn .36s ease-out}
  .danmakuCard.skin-whiteFox:not(.isExiting) .guguFrame{animation:studioAccent .45s ease-out}
  @keyframes studioAccent{from{translate:0 -3px}}
- @keyframes studioGiftIn{from{translate:0 4px;opacity:.88}}
+}
+
+/* 全屏随机II — measure the whole card, light only the message surface. */
+.fullscreenRandomCard.randomII {
+  background:transparent;
+  border:0;
+  padding:0;
+  min-height:0;
+  min-width:min(8em,var(--fullscreen-random-fit-width,100%));
+  row-gap:.18em;
+  overflow:visible;
+  opacity:1;
+  animation:none;
+}
+.randomII .fullscreenRandomHeader {
+  padding:0 .48em;
+  gap:.32em;
+  flex-wrap:nowrap;
+  filter:drop-shadow(0 1px 2px #041328cd) drop-shadow(0 0 .26em color-mix(in srgb,var(--ii-tint) 48%,transparent));
+}
+.randomII .fullscreenRandomName > b {
+  letter-spacing:.025em; line-height:1.18;
+  color:color-mix(in srgb,var(--text-nickname-color,#ecfbff) 84%,var(--ii-tint))!important;
+}
+.randomII .fullscreenRandomName:empty {display:none}
+.randomII .fullscreenRandomHeader .iiIcons {flex:0 0 auto;align-items:center;justify-content:flex-start}
+.randomII .badges {opacity:var(--label-opacity,1);gap:.32em}
+.randomIIFrame {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  text-align:center;
+  width:100%;
+  min-width:0;
+  min-height:2.4em;
+  padding:.39em .92em;
+  border-radius:var(--random-ii-radius,.82em);
+}
+.randomIIFrame,.iiSampleText {
+  --edge:var(--border-opacity,1);
+  --ii-ice:var(--ii-legacy-edge,color-mix(in srgb,var(--ii-tint) 28%,white));
+  --ii-rim:color-mix(in srgb,var(--ii-ice) calc(100% * var(--edge)),transparent);
+  --ii-light:color-mix(in srgb,var(--ii-tint) calc(100% * var(--edge)),transparent);
+  border:max(1px,.055em) solid var(--ii-rim);
+  background:linear-gradient(150deg,
+    color-mix(in srgb,color-mix(in srgb,var(--ii-tint) 11%,#020712) calc(91% * var(--card-opacity,1)),transparent),
+    rgba(2,7,17,calc(.93 * var(--card-opacity,1))));
+  box-shadow:0 0 .48em color-mix(in srgb,var(--ii-light) 75%,var(--ii-rim)),
+    0 0 1.52em color-mix(in srgb,var(--ii-light) 45%,transparent),
+    inset 0 0 .72em color-mix(in srgb,var(--ii-light) 14%,transparent);
+}
+/* All random themes reserve the final text box before revealing its contents. */
+:is(.randomClassic,.christmasCard,.randomIIFrame) > :is(.fullscreenRandomMessage,.fullscreenRandomGiftLine) {
+  text-align:center;
+  justify-content:center;
+}
+:is(.randomClassic,.christmasCard,.randomIIFrame) > .fullscreenRandomMessage {display:block}
+.randomIIFrame .fullscreenRandomMessage {letter-spacing:.026em}
+.fullscreenRandomCard:is(.randomClassic,.christmasCard,.randomII) .danmakuEmoji {vertical-align:middle;max-width:100%;object-fit:contain}
+@media (prefers-reduced-motion:no-preference) {
+  .fullscreenRandomCard.randomClassic:not(.isExiting) {
+    opacity:1;
+    animation:randomClassicIn calc(var(--body-enter) * .44) cubic-bezier(.18,.74,.28,1) backwards;
+  }
+  .randomClassic[data-gift-update]:not(.isExiting) {animation:none}
+  .randomIIFrame {animation:fullscreenRandomIn calc(var(--body-enter) * .44) ease-out backwards}
+  :is(.randomClassic,.christmasCard,.randomII) .fullscreenRandomHeader {
+    animation:fullscreenRandomIn calc(var(--body-enter) * .42) ease-out calc(var(--body-enter) * .14) backwards;
+  }
+  .danmakuCard :is(.cardText,.giftInlineLine,.customThemeGiftLabel,.customThemeGiftIdentity,.customThemeGiftCount),
+  :is(.randomClassic,.christmasCard,.randomIIFrame) > :is(.fullscreenRandomMessage,.fullscreenRandomGiftLine) {
+    animation:randomBodyPush calc(var(--body-enter) * .56) cubic-bezier(.16,.76,.22,1) calc(var(--body-enter) * .44) backwards;
+  }
+}
+@keyframes randomClassicIn {
+  from {opacity:0;transform:translateY(.18em) scale(.984)}
+  to {opacity:1;transform:none}
+}
+@keyframes randomBodyPush {
+  from {clip-path:inset(-.2em 100% -.2em 0);transform:translateX(-.8em)}
+  to {clip-path:inset(-.2em 0 -.2em 0);transform:translateX(0)}
 }

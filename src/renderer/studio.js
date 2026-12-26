@@ -90,12 +90,15 @@ export function createStudio({selectModule,ensureDanmakuEmbed,syncDanmakuFrameHe
     const unique=new Set();
     const shortcuts={
       danmaku:[
+        ['标签样式','.identityDesignPicker','用户标签 身份图标 粉丝团 星守护 会员 流光珐琅 星轨线刻 彩带徽章'],
         ['昵称显示与字数','.nicknameModeRow','隐藏用户名 省略号 限制昵称长度'],
         ['灯牌等级分级','.fanPanel .rangeToolbar','等级范围 添加删除'],
         ['随机弹幕外圈分级','.fullscreenRandomBadgePanel .rangeToolbar','心跳 乱码 双色渐变 双色轮换 双色换边 添加删除'],
         ['花花挂件设置','.flowerPanel .effectColorRow','旋转 速度 花瓣 颜色'],
         ['天使／恶魔双形态边框','.dualFormBorderPanel .effectColorRow','颜色 外圈 配色'],
-        ['主题样式','.simpleSkinGrid','基础 咕咕 冰晶 樱桃 赛博 全屏随机 圣诞 透明 竹影 琥珀 月相 朱印 深海 银盐']
+        ['固定主题','.skinCategory[aria-label="固定主题"]','主题样式 基础 咕咕 冰晶 樱桃 赛博 透明 竹影 琥珀 月相 朱印 深海 银盐'],
+        ['全屏随机II 配色','.iiPalette','固定色系 调色盘 逐条随机 随机颜色'],
+        ['全屏主题','.skinCategory[aria-label="全屏主题"]','主题样式 全屏随机 全屏随机II 圣诞']
       ],
       'gift-menu':[['按规则累计数量','[data-menu-rule] .menuCountSwitch','计数 仅动画'],['惩罚倒计时','[data-menu-timer-enabled]','送礼加时 每个礼物增加 秒'],['整体操作','.menuKinds','清空 翻倍 减半 乘 除']],
       overtime:[['显示礼物名','[data-overtime-new="showGiftName"]','自定义礼物名称 直播显示名']]

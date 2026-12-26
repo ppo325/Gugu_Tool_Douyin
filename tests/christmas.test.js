@@ -15,7 +15,10 @@ for (const legacy of [true, false]) {
     assert.equal(winter.opacity, 0);
     assert.equal(winter.fullscreenRandomSize, 26);
     assert.equal(winter.fullscreenRandomShowAvatar, true);
-    assert.equal(displayExpiration(winter, 100), displayExpiration(random, 100));
+    assert.equal(displayExpiration(winter, 100), 14020);
+    assert.equal(displayExpiration(random, 100), 14020);
+    assert.equal(displayExpiration({...random,cardSkin:"fullscreenRandomII"}, 100), 14020);
+    assert.equal(displayExpiration({...random,displayDurationEnabled:true,displayDurationSeconds:.5}, 100), 600);
     assert.deepEqual(winter.fullscreenRandomBadgeEffects, random.fullscreenRandomBadgeEffects);
     const back = apply(apply(winter, {fullscreenRandomSize:23, opacity:.15}), {cardSkin:"fullscreenRandom"});
     assert.equal(back.opacity,.62);
