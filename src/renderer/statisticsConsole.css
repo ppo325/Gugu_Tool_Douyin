@@ -1,0 +1,45 @@
+#statisticsWorkspace{background:var(--app-surface,#17191e);color:var(--app-text,#ececf0);min-width:0}
+#statisticsWorkspace [hidden]{display:none!important}
+#statisticsWorkspace .st-body{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);font-size:13px}
+#statisticsWorkspace :is(.st-item,.st-empty,.st-fold,.st-top,.st-tools){padding:16px 18px;border:1px solid var(--app-border,#363941);border-radius:12px;background:var(--app-panel,#202228);min-width:0}
+#statisticsWorkspace .st-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#statisticsWorkspace .st-grow,#statisticsWorkspace .st-tools>div{flex:1;min-width:105px;overflow-wrap:anywhere}
+#statisticsWorkspace :is([data-list],[data-editor]){display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#statisticsWorkspace .st-row h3,#statisticsWorkspace .st-empty h3{margin:0;font-size:16px}
+#statisticsWorkspace :is(p,.st-note,small,[data-times]){color:var(--app-muted,#a7a9b2);line-height:1.6;margin:4px 0 0;font-size:12px}
+#statisticsWorkspace [data-tip]:not([hidden]){position:sticky;top:var(--bar,68px);background:#3f3026;border:1px solid #fcaa6555;padding:9px 13px;color:#ffcd98;z-index:5;border-radius:8px}
+#statisticsWorkspace .st-item{display:grid;gap:15px}
+.st-meter{flex:1;min-width:80px;height:7px;border-radius:5px;background:#80808033;overflow:hidden}
+.st-meter i{display:block;height:100%;border-radius:5px;transition:width .35s}
+#statisticsWorkspace .st-check{display:inline-flex;align-items:center;gap:8px;line-height:30px}
+#statisticsWorkspace .st-check input{appearance:auto;accent-color:#ee9042;width:17px;height:17px;cursor:pointer;margin:0}
+#statisticsWorkspace .st-adjust{padding-top:12px;border-top:1px solid var(--app-border,#383a3e)}
+#statisticsWorkspace .st-adjust input[type=number],#statisticsWorkspace [data-point]{max-width:88px}
+#statisticsWorkspace [data-style-name]{max-width:165px}
+#statisticsWorkspace .st-empty{text-align:center;padding:44px 18px}
+#statisticsWorkspace .st-empty .st-row{justify-content:center;margin-top:22px}
+#statisticsWorkspace .st-top{position:sticky;top:var(--bar,68px);z-index:3}
+#statisticsWorkspace .st-scene{min-height:168px;position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;padding:46px 8px 25px;border-radius:12px;color:white;background:radial-gradient(ellipse at 55% 45%,#41406666,transparent 70%),radial-gradient(#ffffff18 .9px,transparent 1px) 0 0/16px 16px,#141621}
+.st-scene>span{position:absolute;top:15px;left:16px;color:#c5c5d6;font-size:12px}
+.st-scene>button{position:absolute;right:10px;top:8px;z-index:2}
+#statisticsWorkspace .st-fold>summary{font-size:14px;font-weight:650;cursor:pointer}
+.st-grid{display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));margin-top:18px;align-items:center}
+.st-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.st-field span{color:var(--app-muted,#aaa);font-size:12px}
+#statisticsWorkspace .st-field :is(input,select){width:100%;min-width:0;padding:5px 8px}
+#statisticsWorkspace .st-field input[type=color]{width:50px;height:30px;cursor:pointer;padding:2px}
+#statisticsWorkspace .st-wide{grid-column:1/-1;min-width:0}
+#statisticsWorkspace .st-swatch{display:inline-flex;gap:6px;align-items:center}
+#statisticsWorkspace .st-swatch i{width:14px;height:14px;border-radius:50%}
+#statisticsWorkspace .st-swatch[aria-pressed=true]{border-color:#fc9848;color:#fc9848}
+#statisticsWorkspace .st-chip{font-size:12px;padding:4px 9px}
+#statisticsWorkspace [data-selected] .st-row{margin-top:8px}
+#statisticsWorkspace .st-dialog{max-width:92%;border-radius:14px;border:1px solid var(--app-border,#363941);padding:24px;color:var(--app-text,#eee);background:var(--app-panel,#202228)}
+.st-dialog::backdrop{background:#0009}
+.st-dialog form{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+
+#statisticsWorkspace [data-tip].st-ok:not([hidden]){background:#17322f;color:#9ee5cf;border-color:#38635b;position:static}
+#statisticsWorkspace .st-swatch[aria-pressed=true]{border-color:var(--accent);color:var(--accent-bright)}
+#statisticsWorkspace .st-scene .goal-card{flex:none}
+#statisticsWorkspace .st-scene{max-width:100%}
+#statisticsWorkspace .st-fold{scroll-margin-top:calc(var(--bar) + 100px)}

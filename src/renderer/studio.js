@@ -16,6 +16,7 @@ const paths = {
   overtime:'M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 2h6M12 10v4l3 2M19 7l2-2',
   'vote-prison':'M5 20V10M12 20V4M19 20v-7M2 21h20',
   'gift-menu':'M4 4h16v16H4zM8 9h8m-8 4h8m-8 4h4',
+  statistics:'M3 3v18h18M7 16l4-5 4 2 6-9M16 4h5v5',
   'gift-queue':'M3 5h2m-2 7h2m-2 7h2M9 5h12M9 12h12M9 19h12',
   achievements:'M6 3h12v7a6 6 0 1 1-12 0z M6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 16v5m-4 0h8',
   'like-ranking':'M7 21H3V10h4zM7 10l5-8q4 0 2 7h6q2 0 1 4l-2 7q0 1-2 1H7',

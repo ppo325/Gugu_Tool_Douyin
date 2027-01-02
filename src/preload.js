@@ -59,6 +59,8 @@ contextBridge.exposeInMainWorld("zazale", {
   videoOutputAction:(action,value)=>ipcRenderer.invoke('video-output:action',action,value),
   onVideoOutputState:listener=>subscribe('video-output:state',listener),
   giftMenuAction:(action,id,value)=>ipcRenderer.invoke('gift-menu:action',action,id,value),
+  statisticsAction:(action,v)=>ipcRenderer.invoke('statistics:action',action,v),
+  onStatisticsState:listener=>subscribe('statistics:state',listener),
   giftQueueAction:(action,id)=>ipcRenderer.invoke('gift-queue:action',action,id),
   likeRankingAction:(action,userId)=>ipcRenderer.invoke('like-ranking:action',action,userId),
   likeRankingUsers:options=>ipcRenderer.invoke('like-ranking:users',options),

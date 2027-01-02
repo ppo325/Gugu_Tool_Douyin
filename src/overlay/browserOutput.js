@@ -3,6 +3,7 @@ import { createGiftMediaView } from '/overlay/giftMedia.js';
 import {createGiftFlightRegion} from '/overlay/giftFlightRegion.js';
 import {createLikeRankingView} from '/overlay/likeRanking.js';
 import {createGiftMenuView} from '/overlay/giftMenu.js';
+import {createStatisticsView} from '/overlay/statistics.js';
 import {createGiftQueueView} from '/overlay/giftQueue.js';
 import {createAchievementOutput} from '/overlay/achievementOutput.js';
 import { normalizeDanmakuRect } from "/shared/danmaku-rect-bounds.js";
@@ -24,6 +25,7 @@ const overtimeOutline = document.querySelector("#overtimeOutline");
 const overtimeTimeOutline = document.querySelector('#overtimeTimeOutline');
 const overtimeView = createOvertimeView(overtimeHost);
 const giftMenuView=createGiftMenuView(document.querySelector('#giftMenuHost'));
+const statisticsView=createStatisticsView(document.querySelector('#statisticsHost'),withToken);
 const giftQueueView=createGiftQueueView(document.querySelector('#giftQueueHost'));
 const likeRankingView=createLikeRankingView(document.querySelector('#likeRankingHost'));
 const saveGiftRegion=async data=>{const response=await fetch(withToken('/control/gift-flight-region'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!response.ok)throw Error('区域保存失败：'+response.status);};
@@ -159,6 +161,7 @@ events.addEventListener('like-ranking',event=>likeRankingView.setState(JSON.pars
 events.addEventListener('like-ranking-effects',event=>likeRankingView.playEffects(JSON.parse(event.data)));
 events.addEventListener('gift-menu',event=>giftMenuView.setState(JSON.parse(event.data)));
 events.addEventListener('gift-menu-effect',event=>giftMenuView.playEffect(JSON.parse(event.data)));
+events.addEventListener('statistics',event=>statisticsView.update(JSON.parse(event.data)));
 events.addEventListener('gift-queue',event=>giftQueueView.setState(JSON.parse(event.data)));
 events.addEventListener("overtime", event => overtimeView.render(JSON.parse(event.data)));
 
@@ -354,6 +357,7 @@ function applyOutputState(next = {}) {
   queueRegion.setConfig({x:queueAnimation.centerX,y:queueAnimation.centerY,width:queueAnimation.regionWidth,height:queueAnimation.regionHeight},enabled['gift-queue']===true&&queueAnimation.enabled===true);
   likeRankingView.setConfig(state.likeRanking,{enabled:enabled['like-ranking']===true,canvasWidth:state.windows?.stage?.width||1280,zIndex:layerIndex('like-ranking')});
   giftMenuView.setConfig(state.giftMenu,{iconRules:state.giftIconRules?.['gift-menu'] || [],enabled:enabled['gift-menu']===true,canvasWidth:state.windows?.stage?.width||1280,zIndex:layerIndex('gift-menu')});
+  statisticsView.configure(enabled.statistics===true,state.outputEditMode,layerIndex('statistics'),state.windows?.stage?.width,outputRole);
   giftQueueView.setConfig(state.giftQueue,{enabled:enabled['gift-queue']===true,canvasWidth:state.windows?.stage?.width||1280,zIndex:layerIndex('gift-queue')});
   danmakuRoot.hidden = enabled.danmaku !== true;
   if (danmakuRoot.hidden) cancelDanmakuDrag();

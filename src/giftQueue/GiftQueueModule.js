@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events';
 import { GiftEventGate, giftIncrement, giftEventIdentity } from '../shared/giftConsumption.js';
 import { GiftFlightQueue, randomGiftShowcase } from '../shared/GiftFlightQueue.js';
-import { GIFT_ANIMATION_IMPACT_MS, GIFT_ANIMATION_DURATION_MS } from '../overtime/giftAnimationTiming.js';
+import { GIFT_ANIMATION_IMPACT_MS, GIFT_ANIMATION_DURATION_MS } from '../shared/giftAnimationTiming.js';
 import { normalizeGiftQueueConfig, sortGiftQueueEntries, newGiftQueueId, mergeQueueViewer, coinValue, safeGiftQueueImage } from './giftQueueConfig.js';
 
 export class GiftQueueModule extends EventEmitter {

@@ -148,6 +148,22 @@ export class OverlayServer {
       return this.file(response, join(__dirname, url.pathname.split('/').at(-1)));
     }
     if (url.pathname === '/achievements/achievementPresentation.js') return this.file(response, join(projectRoot, 'src', 'achievements', 'achievementPresentation.js'));
+    if(['/statistics/model.js','/statistics/card.js','/statistics/card.css','/overlay/statistics.js'].includes(url.pathname))
+      return this.file(response,join(projectRoot,'src',url.pathname.slice(1)));
+    if(url.pathname==='/statistics-image'){
+      if(!this.isAuthorized(url))return this.unauthorized(response);
+      const key=url.searchParams.get('key')||'';
+      if(!this.statisticsImages||!/^upload\/[a-f0-9]{64}\.(png|jpg|gif|webp)$/.test(key))return response.writeHead(404).end();
+      return this.file(response,join(this.statisticsImages,key.slice(7)),{immutable:true});
+    }
+    if(url.pathname==='/control/statistics-layout'&&request.method==='POST'){
+      if(!this.isAuthorized(url))return this.unauthorized(response);
+      const body=await readJson(request,{maxBytes:2048,timeoutMs:this.requestTimeoutMs});
+      if(!body.ok)return response.writeHead(body.status).end();
+      if(!role||!this.canEdit(role,'statistics','statistics:'+body.value?.id))return this.editorInactive(response);
+      try{this.onStatisticsLayout(body.value);return response.writeHead(204).end();}
+      catch{return response.writeHead(400).end('Invalid statistics layout');}
+    }
     if (url.pathname === '/achievement-image') {
       if (!this.isAuthorized(url)) return this.unauthorized(response);
       const key = url.searchParams.get('key') ?? '';
@@ -234,7 +250,7 @@ export class OverlayServer {
     if (url.pathname === "/modules/danmaku/legacy/dist/renderer/assets/textOutline.js") return this.file(response, join(projectRoot, "src", "modules", "danmaku", "legacy", "dist", "renderer", "assets", "textOutline.js"));
     if (url.pathname === "/overlay" || url.pathname === "/overlay/") return this.file(response, join(__dirname, "index.html"));
     if (url.pathname === "/overlay/bonk.js") return this.file(response, join(__dirname, "bonk.js"));
-    if (url.pathname === "/overlay/karasubonkThrow.js") return this.file(response, join(__dirname, "karasubonkThrow.js"));
+    if (url.pathname === "/shared/karasubonkThrow.js" || url.pathname === "/overlay/karasubonkThrow.js") return this.file(response, join(projectRoot, "src", "shared", "karasubonkThrow.js"));
     if (url.pathname === "/overlay/bonk.css") return this.file(response, join(__dirname, "bonk.css"));
     if (url.pathname === "/overlay/vote-prison.js") return this.file(response, join(__dirname, "vote-prison.js"));
     if (url.pathname === "/overlay/prisonGiftAnimation.js") return this.file(response, join(__dirname, "prisonGiftAnimation.js"));
@@ -248,7 +264,7 @@ export class OverlayServer {
     if (url.pathname === "/overlay/overtime.css") return this.file(response, join(__dirname, "overtime.css"));
     if (url.pathname === "/overtime/time.js") return this.file(response, join(projectRoot, "src", "overtime", "time.js"));
     if (url.pathname === "/overtime/decimal.js") return this.file(response, join(projectRoot, "src", "overtime", "decimal.js"));
-    if (url.pathname === "/overtime/giftAnimationTiming.js") return this.file(response, join(projectRoot, "src", "overtime", "giftAnimationTiming.js"));
+    if (url.pathname === "/shared/giftAnimationTiming.js" || url.pathname === "/overtime/giftAnimationTiming.js") return this.file(response, join(projectRoot, "src", "shared", "giftAnimationTiming.js"));
     const voteAsset = url.pathname.slice("/overlay/vote-prison-assets/".length);
     if (url.pathname.startsWith("/overlay/vote-prison-assets/") && ["unified.css", "images/arrest-character.png", "images/praise-character.png", "images/rescued-character.png", "images/gift-heart.png", "images/gift-douyin.png"].includes(voteAsset)) return this.file(response, join(__dirname, "vote-prison-assets", voteAsset));
     response.writeHead(404).end("Not found");

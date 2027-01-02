@@ -1,6 +1,6 @@
 export const OUTPUT_ROLES = ['foreground', 'background'];
 export const DEFAULT_OUTPUT_GROUPS = Object.freeze({
-  foreground: Object.freeze(['gift-media', 'danmaku', 'overtime', 'vote-prison', 'gift-menu', 'gift-queue']),
+  foreground: Object.freeze(['gift-media', 'danmaku', 'overtime', 'vote-prison', 'gift-menu', 'gift-queue', 'statistics']),
   background: Object.freeze(['achievements', 'like-ranking'])
 });
 export const OUTPUT_MODULES = Object.freeze(OUTPUT_ROLES.flatMap(role => DEFAULT_OUTPUT_GROUPS[role]));

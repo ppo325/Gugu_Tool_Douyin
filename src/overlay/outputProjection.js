@@ -9,6 +9,7 @@ export const outputEvents = {
   'gift-menu-effect': ['gift-menu'],
   'like-ranking': ['like-ranking', 'likeRankingState'],
   'like-ranking-effects': ['like-ranking'],
+  statistics: ['statistics','statisticsState'],
   'gift-queue': ['gift-queue', 'giftQueueState'],
   achievements: ['achievements', 'achievementState']
 };
@@ -24,6 +25,7 @@ const controls = {
   'overtime-time-layout': 'overtime',
   'gift-menu-layout': 'gift-menu',
   'like-ranking-layout': 'like-ranking',
+  'statistics-layout': 'statistics',
   'gift-queue-layout': 'gift-queue',
   'gift-media-layout': 'gift-media',
   'achievement-layout': 'achievements'
@@ -33,6 +35,7 @@ export function controlModule(path, data) {
   if (path === 'gift-flight-region') return data?.module;
   if (path === 'editor-angle' || path === 'editor-lock') {
     const id = data?.id;
+    if (id?.startsWith?.('statistics:')) return 'statistics';
     if (id === 'gift-media-banner' || id?.startsWith?.('gift-media:')) return 'gift-media';
     if (id === 'overtime-time') return 'overtime';
     if (id === 'prison-guard' || id === 'prison-saw') return 'vote-prison';

@@ -2,7 +2,7 @@ import { EventEmitter } from "node:events";
 import { parseLiveMessage } from "../parsers/parseLiveMessage.js";
 import { DouyinPageCapture } from "./DouyinPageCapture.js";
 import { liveMessageDedupeKey } from "./liveMessageDedupe.js";
-import { GiftIncrementTracker } from "./giftIncrementTracker.js";
+import { GiftIncrementTracker } from "../shared/giftIncrementTracker.js";
 import { normalizeGiftMessage } from "./normalizeGiftMessage.js";
 import { Legacy466Capture } from "./Legacy466Capture.js";
 

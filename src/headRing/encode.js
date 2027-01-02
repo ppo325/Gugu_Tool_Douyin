@@ -41,7 +41,7 @@ function encode(c,resolution){
   const capacity=Math.floor(decodedBudget/(box.width*box.height*count));
   // VTS accepts 1024 frames per item. Pitch clips share that limit.
   const required=Math.min(Math.floor(1024/count),Math.ceil(c.speed*60/copies));
-  const frames=c.followPitch?required:Math.min(budgetFrames,capacity);
+  let frames=c.followPitch?required:Math.min(budgetFrames,capacity);
   if(capacity<required)return 'offsetLimit';
   const clips=angles.map(a=>a===c.tilt?walls:project(a));
   const left=(box.width-baseWidth)/2+box.dx,top=(box.height-baseHeight)/2-box.dy;
@@ -57,7 +57,7 @@ function encode(c,resolution){
     return source;
   }
   const outside=indexStrip(strip),rear=inside?indexStrip(inside):outside;
-  const fps=frames*copies/c.speed;
+  let fps=frames*copies/c.speed;
   // Transparent regions around motifs can move. Only retain unchanged pixels
   // between frames when the entire source strip is opaque.
 
@@ -85,13 +85,21 @@ function encode(c,resolution){
         }
         last=offset;
         const length=gif.frame(indices,ox,oy,stride,rows,keep&&(count===1||frame<frames-1));
-        if((gif.origins.length===12&&length*frames*count/12>5400000)||length>=4900000)return null;
+        if((frames>required&&gif.origins.length===12&&length*frames*count/12>5400000)||length>=4900000)return null;
       }
     }
     origins.push(gif.origins);
     return gif.finish();
   }
-  const front=wall(false),back=front&&wall(true);
+  let front=wall(false),back=front&&wall(true);
+  // The speed editing cache reserves up to 120 fps. Spend that reserve before
+  // sacrificing spatial detail. Rebuild both layers with identical timing.
+  if(!back&&frames>required){
+    frames=required;
+    fps=frames*copies/c.speed;
+    origins.length=0;
+    front=wall(false);back=front&&wall(true);
+  }
   if(!back)return null;
   return {front,back,fps,frames:frames*count,copies,origins,trimmed:frames<budgetFrames,width:box.width,height:box.height,resolution};
 }

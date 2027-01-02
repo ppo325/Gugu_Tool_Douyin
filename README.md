@@ -25,6 +25,12 @@
 <a id="features"></a>
 ## 直播间可以怎么玩
 
+### 把直播目标放到画面里
+
+在「数据统计」里新建目标，选择礼物、粉丝、弹幕、点赞或在线人数等数据。比如设置「100 人打出加油」，同一位观众重复发送只计一次。多种礼物也可以按自定义积分合并统计。
+
+进度可以显示为横条、竖条、环形、分段条、数字或图片填充。达标后可联动成就、礼物媒体、音效和加减班。横竖屏共用进度，布局分别保存。换场不会自动清零，需要按场统计时请先重置。
+
 ### 给常来的观众配一套专属弹幕
 
 选择要显示的弹幕、礼物、进房、点赞和关注消息。可以隐藏昵称或限制字数，按灯牌等级设置外圈，也能为指定观众搭配天使、恶魔、牛仔外框和动态挂件。
@@ -59,7 +65,7 @@
 
 ![全屏随机II · 冰蓝](docs/images/randomII.png) ![全屏随机II · 自定义粉色](docs/images/ii-pink.png)
 
-**信息头环**新增「SL.浅笑专用」猫条主题，正面显示自定义文字，背面是鱼和爪印。使用实时模式时，请将 [GuguHeadRing.dll](https://github.com/ppo325/Gugu_Tool_Douyin/releases/download/v6.8.0/GuguHeadRing.dll) 更新到 1.1.0 并重启 VTS。兼容挂件无需插件。
+**信息头环**新增「SL.浅笑专用」猫条主题，正面显示自定义文字，背面是鱼和爪印。使用实时模式时，请将 [GuguHeadRing.dll](https://github.com/ppo325/Gugu_Tool_Douyin/releases/download/v6.8.1/GuguHeadRing.dll) 更新到 1.1.0 并重启 VTS。兼容挂件无需插件。
 
 头环上可以写上欢迎语、直播主题或当天目标。连接 VTube Studio 后点选锚点，调整环带尺寸、旋转速度和俯仰角度。可用兼容挂件，也可按[实时头环插件说明](native-head-ring/README.md)配置连续俯仰跟随。
 
@@ -92,7 +98,7 @@
 
 ## 版本与源码
 
-当前公开源码为 **6.8.0**，页面截图来自 6.7.9。Windows 正式版请前往 [Releases](https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest) 下载。
+当前公开源码为 **6.8.1**，页面截图来自 6.7.9。Windows 正式版请前往 [Releases](https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest) 下载。
 
 从 6.7.6 起，点击控制台左上角的版本号即可检查更新。客户端也会在启动时和每 6 小时检查一次。新版下载到系统下载目录下的 `GuguToolbox` 文件夹，校验通过后，断开直播间并确认即可切换，旧版会保留。
 

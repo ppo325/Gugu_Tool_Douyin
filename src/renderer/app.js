@@ -10,6 +10,7 @@ import {createBonkRulesConsole} from './bonkRulesConsole.js';
 import {createLikeRankingConsole} from './likeRankingConsole.js';
 import {createGiftMenuConsole} from './giftMenuConsole.js';
 import { createGiftIconRulesConsoles } from './giftIconRulesConsole.js';
+import {createStatisticsConsole} from './statisticsConsole.js';
 import {createGiftQueueConsole} from './giftQueueConsole.js';
 import {createAchievementConsole} from './achievementConsole.js';
 import { roomInputForSave, shouldUpdateRoomInput } from "./roomInputState.js";
@@ -98,6 +99,7 @@ window.zazale.onOvertimeState?.(overtime => {
   overtimeConsole.render(state);
 });
 const giftMenuConsole=createGiftMenuConsole($('gift-menuWorkspace'),{save:patch=>window.zazale.save({giftMenu:patch}),action:(action,id,value)=>window.zazale.giftMenuAction(action,id,value),onState:next=>{if(next?.config)render(next);}});
+const statisticsConsole=createStatisticsConsole($('statisticsWorkspace'),window.zazale,()=>giftCatalog.entries,()=>state?.config?.giftMedia?.rules||[]);
 const giftQueueConsole=createGiftQueueConsole($('gift-queueWorkspace'),{save:patch=>window.zazale.save({giftQueue:patch}),action:(action,id)=>window.zazale.giftQueueAction(action,id),onState:next=>{if(next?.config)render(next);}});
 const giftIconConsoles = createGiftIconRulesConsoles({ api: window.zazale, getCatalog: () => giftCatalog.entries, onState: render });
 const likeRankingConsole=createLikeRankingConsole($('like-rankingWorkspace'),{save:patch=>window.zazale.save(patch),action:(action,userId)=>window.zazale.likeRankingAction(action,userId),users:options=>window.zazale.likeRankingUsers(options),onState:next=>{if(next?.config)render(next);}});
@@ -120,7 +122,7 @@ const achievementConsole = createAchievementConsole($('achievementsWorkspace'), 
   api:window.zazale, toggle:document.querySelector('[data-achievements-switch]'),
   menus:() => (state?.config.giftMenu?.rules ?? []).filter(rule=>rule.countEnabled!==false), gifts:() => giftCatalog.entries ?? []
 });
-const moduleKeys = ["head-ring", "vts-orbit", "like-ranking", "gift-menu", "gift-queue", "gift-media", "danmaku", "vote-prison", "overtime", "read-danmaku", "key-sound", "achievements"];
+const moduleKeys = ["statistics", "head-ring", "vts-orbit", "like-ranking", "gift-menu", "gift-queue", "gift-media", "danmaku", "vote-prison", "overtime", "read-danmaku", "key-sound", "achievements"];
 
 const studio = createStudio({ selectModule, ensureDanmakuEmbed, syncDanmakuFrameHeight });
 function showModule(key) {
@@ -131,6 +133,7 @@ function showModule(key) {
   }
   if (key !== "danmaku" || danmakuEmbedReady || !visibleModule) displayModule(key);
   if (key === 'like-ranking') likeRankingConsole.renderCounts(state?.likeRanking);
+  if (key === 'statistics') void statisticsConsole.open();
   if (key === 'achievements') void achievementConsole.open();
   if (key === "danmaku") void ensureDanmakuEmbed().catch(error => {
     if (selectedModule === key) configurationPresetNotice(error.message, true);
@@ -1118,7 +1121,7 @@ for (const button of document.querySelectorAll("[data-output-window-action]")) {
 document.querySelectorAll("[data-output-module-switch]").forEach(input => {
   input.onchange = async event => {
     const module = event.currentTarget.dataset.outputModuleSwitch;
-    if (!["vote-prison", "overtime", "gift-media", "gift-menu", "like-ranking"].includes(module)) return window.zazale.setOutputModuleEnabled(module, event.currentTarget.checked);
+    if (!["vote-prison", "overtime", "gift-media", "gift-menu", "like-ranking", "statistics"].includes(module)) return window.zazale.setOutputModuleEnabled(module, event.currentTarget.checked);
     try {
       const next = await window.zazale.setOutputModuleEnabled(module, event.currentTarget.checked);
       if (next) render(next);
@@ -1490,7 +1493,7 @@ function renderOutputModuleControls(outputModules = {}) {
   const enabled = outputModules.enabled || {};
   for (const input of document.querySelectorAll("[data-output-module-switch]")) {
     const module = input.dataset.outputModuleSwitch;
-    const nextChecked = ["vote-prison", "overtime", "gift-media", "gift-menu", "like-ranking", "gift-queue"].includes(module) ? enabled[module] === true : enabled[module] !== false;
+    const nextChecked = ["vote-prison", "overtime", "gift-media", "gift-menu", "like-ranking", "gift-queue", "statistics"].includes(module) ? enabled[module] === true : enabled[module] !== false;
     if (input.checked !== nextChecked) input.checked = nextChecked;
   }
 }

@@ -10,6 +10,7 @@ const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<'
 export function isDouyinMessageSocket(value){
   try{const url=new URL(value);return url.protocol==='wss:'&&url.hostname.endsWith('.douyin.com')&&/^\/webcast\/im\/push(?:\/|$)/.test(url.pathname);}catch{return false;}
 }
+import {readRoomNumbers} from '../statistics/platform.js';
 const inspectPage=`(() => {
   const visible = node => Boolean(node && node.getBoundingClientRect().width && node.getBoundingClientRect().height && getComputedStyle(node).visibility !== 'hidden');
   const verification = [...document.querySelectorAll('#verify_center, #captcha_container, .captcha_verify_container, [data-e2e="captcha"]')].some(visible);
@@ -17,7 +18,7 @@ const inspectPage=`(() => {
   const accountConflict = [...document.querySelectorAll("button, [role=button], span, div")].some(node =>
     node.children.length === 0 && node.textContent.trim() === "继续看播" && visible(node) &&
     node.closest("div")?.parentElement?.parentElement?.textContent.includes("账号已在其他地方进入直播间"));
-  return {verification, ended, accountConflict};
+  return {verification, ended, accountConflict, statistics:(${readRoomNumbers.toString()})(document)};
 })()`;
 
 export class DouyinPageCapture extends EventEmitter{
@@ -123,6 +124,7 @@ export class DouyinPageCapture extends EventEmitter{
       }
       if(page?.verification){this.requestAttention('verification','直播网页需要完成验证，已打开内置网页；请完成验证后重试采集');return;}
       if(page?.ended){this.lastFrameAt=this.now();this.emitStatus({state:'waiting',connected:false,text:'直播间未开播，等待开播'});return;}
+      if(!this.likesOnly&&this.status.connected&&page)this.emitStatus({statistics:page.statistics});
       if(this.now()-this.lastFrameAt>90000)this.recover(false);
     }catch{if(generation===this.generation&&this.now()-this.lastFrameAt>90000)this.recover(true);}
     finally{clearTimeout(timer);this.checking=false;}

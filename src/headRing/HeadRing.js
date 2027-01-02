@@ -263,7 +263,7 @@ export class HeadRing {
       });
     }
     if(!asset.live&&valid()&&this.pair?.asset===asset){
-      const hint=ringGeometry(c,asset.resolution).constrained?' · 偏移超过 VTS 贴图上限，已限制移动距离。请就近重新点选锚点':asset.limited?' · 动画达到容量限制，清晰度已降低。可就近重新点选锚点或缩短每圈用时。':'';
+      const hint=ringGeometry(c,asset.resolution).constrained?' · 偏移超过 VTS 贴图上限，已限制移动距离。请就近重新点选锚点':asset.limited?' · 兼容模式下单个头环的 GIF 超出容量预算，已降低贴图分辨率。可就近重新点选锚点、缩短每圈用时，或启用实时头环插件。':'';
       const motion=c.followPitch?' · 俯仰 '+asset.angles.length+' 档':'';
       this.status('锚点已绑定 · '+this.modelName+' · 前后双层已锁定 · 环宽 '+((asset.resolution??432)-4)+' px'+motion+' · 旋转 '+Number(fps.toFixed(2))+' fps'+hint);
     }

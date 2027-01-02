@@ -14,6 +14,7 @@ import {LikeRankingModule} from './likeRanking/LikeRankingModule.js';
 import {LikeRankingStore} from './likeRanking/LikeRankingStore.js';
 import {mergeLikeRankingConfig} from './likeRanking/likeRankingConfig.js';
 import { giftIconModules } from './shared/giftIconRules.js';
+import {connectStatistics} from './statistics/connect.js';
 import {GiftQueueModule} from './giftQueue/GiftQueueModule.js';
 import {mergeGiftQueueConfigWithRuntimeEntries} from './giftQueue/giftQueueConfig.js';
 import {DEFAULT_MENU_SOUNDS,DEFAULT_ORBIT_SOUNDS} from './nativeAudio/interactionSounds.js';
@@ -62,7 +63,9 @@ import { setCloudServiceBaseUrl, resolveCloudServiceUrl } from "./modules/danmak
 import { registerThemeProtocol } from "./modules/danmaku/legacy/dist/main/theme/themeProtocol.js";
 import { registerEmojiProtocol } from "./modules/danmaku/legacy/dist/main/theme/emojiProtocol.js";
 import { getRemoteSponsorMessages } from "./modules/danmaku/legacy/dist/main/telemetry/remoteContentClient.js";
-import { isLiveSourceDisplayConnected } from "./capture/sourceConnection.js";
+import { capturePolicy } from './capture/packetPolicy.js';
+import { createCaptureRouter } from './live/createCaptureRouter.js';
+import { bindAchievementEvents } from './live/bindAchievementEvents.js';
 import { visibleCaptureError } from "./capture/visibleError.js";
 import { VtsClient } from "./vts/VtsClient.js";
 import {OrbitAssets} from './vtsOrbit/OrbitAssets.js';
@@ -136,6 +139,7 @@ let overtimeGiftEffects;
 let giftQueueEffects;
 let giftCatalog;
 let giftMenu,giftMenuStore,giftMenuHotkeys,giftMenuEffects;
+let statisticsLink;
 let giftQueue;
 let giftMenuCountSignature="",giftMenuCountsWritable=true;
 let likeRanking,likeRankingStore,likeRankingWritable=true;
@@ -164,6 +168,7 @@ const bonkPlayback = new BonkPlayback({
 let isShuttingDown = false;
 let videoOutput;
 let achievements;
+let unbindAchievements;
 let shutdownStarted = false;
 let shutdownComplete = false;
 let activeModule = "";
@@ -176,9 +181,11 @@ let state = { serviceOnline: false, connected: false, captureRunning: false, roo
 const configSaveQueue = createConfigSaveQueue({ write: value => saveConfig(value) });
 const shutdownOwnedResources = createOwnedResourceShutdown([
   () => announcements?.stop(),
+  () => unbindAchievements?.(),
   () => achievements?.close(),
   () => videoOutput?.dispose(),
   () => likeRanking?.dispose(),
+  () => statisticsLink?.close(),
   () => giftQueue?.dispose(),
   () => likeRankingWritable&&likeRankingStore?.flush(),
   () => giftMenuHotkeys?.dispose(),
@@ -335,11 +342,6 @@ if (!hasSingleInstanceLock) {
     publish();
   });
   votePrison.on("result", playVotePrisonResult);
-  votePrison.on('result', ({type}, source) => {
-    if (isShuttingDown || applyingConfigurationPreset) return;
-    const achievementType = {rescued:'rescue', imprisoned:'jail', free:'free'}[type];
-    if (achievementType) achievements?.consumeGiftOutcome({type:achievementType}, source);
-  });
   votePrison.on("cancel-audio", stopVotePrisonAudio);
   votePrison.on("cancel-audio", () => prisonGiftEffects.cancel());
   votePrison.on("cancel-audio", () => prisonGuardEffects.cancel());
@@ -482,15 +484,37 @@ if (!hasSingleInstanceLock) {
     getOptions:()=>({enabled:!isShuttingDown&&!applyingConfigurationPreset&&giftMenu.enabled,volume:config.giftMenu.feedback.volume}),
     onError:error=>setKeySoundStatus('礼物菜单音效无法播放：'+(error.message||error))
   });
-  giftMenu.on('effect', (effect, source) => {
+  giftMenu.on('effect', effect => {
     overlay.broadcast('gift-menu-effect', effect);
     if (effect.animationOnly) return;
     giftMenuEffects.play(effect);
-    if (!isShuttingDown && !applyingConfigurationPreset) achievements?.menuEffect(effect, source);
   });
   giftMenuHotkeys=new MediaHotkeys({readKeys:keys=>nativeAudio.keyState(keys),trigger:id=>{if(!isShuttingDown&&!applyingConfigurationPreset)giftMenu.decrement(id);},onError:error=>{giftMenu.error='菜单快捷键不可用：'+error.message;overlay.updateGiftMenuState(giftMenu.getState());mainWindow?.webContents.send('gift-menu:state',giftMenu.getState());}});
   syncGiftMenuKeys();overlay.updateGiftMenuState(giftMenu.getState());
   initializeAchievements();
+  liveHub.setMaxListeners?.(Math.max(liveHub.getMaxListeners(),16));
+  overlay.statisticsImages=join(configDirectory(),'statistics-images');
+  statisticsLink=connectStatistics({
+    overlay,controller:()=>mainWindow,hub:liveHub,file:join(configDirectory(),'statistics.json'),
+    catalog:()=>giftCatalog?.entries,paused:()=>isShuttingDown||applyingConfigurationPreset,
+    services:{
+      media:(id,count)=>giftMedia.trigger(id,count,{source:'statistics'}),
+      unlock:id=>achievements.action('unlock',id),
+      time:seconds=>{
+        if(!config.outputModules.enabled.overtime)throw Error('请先开启加班机');
+        overtime.adjustFromStatistics(seconds);
+        config=persistConfig({...config,overtimeSession:overtime.getSession()});
+      },
+      sound:async volume=>{
+        if(!volume)return;
+        const path=await decodeInteractionSound(DEFAULT_MENU_SOUNDS.increase,audioSourceDecoder);
+        if(isShuttingDown)return;
+        await ensureNativeAudio();
+        await nativeAudio.play({path,volume,loop:false,overlap:true,playbackGroup:'statistics',deviceId:config.audio?.outputDeviceId||'default'});
+      }
+    }
+  });
+  statisticsLink.statistics.sync(config.outputModules.enabled.statistics,config.activeConfigurationPreset);
   likeRankingStore=new LikeRankingStore({filePath:join(configDirectory(),'like-ranking-counts.json'),
     onError:error=>{if(likeRanking){likeRanking.error='点赞榜保存失败：'+error.message;notifyLikeRanking(likeRanking.getState());}},
     onSaved:()=>{if(likeRanking?.error.startsWith('点赞榜保存失败')){likeRanking.error='';notifyLikeRanking(likeRanking.getState());}}
@@ -640,45 +664,22 @@ function offerLoggedInRoom(url) {
   }).catch(error => setError(error));
 }
 
-function handleCapturePacket(packet) {
-  if (packet.type === "room-likes") {
-    if (!applyingConfigurationPreset && packet.message?.total > packet.message?.previousTotal) scheduleBonkMessage(packet.message);
-    liveHub?.emit("room-likes", packet.message);
-    return;
+const handleCapturePacket = createCaptureRouter({
+  policy: capturePolicy,
+  getState: () => state,
+  setState: next => { state = next; },
+  paused: () => applyingConfigurationPreset,
+  resetInteraction: () => bonkRuleEngine.reset(),
+  acceptGift: message => bonkGiftDedupe.accept(message),
+  interact: message => scheduleBonkMessage(message),
+  narrate: message => readDanmaku?.enqueue(message),
+  suggestRoom: url => offerLoggedInRoom(url),
+  emit: (type, message) => liveHub?.emit(type, message),
+  publish: () => {
+    liveHub?.emit('status', liveHub.getStatus());
+    publish();
   }
-  if (packet.type === "metric") {
-    liveHub?.emit("metric", packet.message);
-    return;
-  }
-  if (packet.type === "status") {
-    const status = packet.status || {};
-    if(!status.running||String(status.room||'')!==String(state.room||''))bonkRuleEngine.reset();
-    state = {
-      ...state,
-      connected: isLiveSourceDisplayConnected({ captureConnected: status.connected, captureRunning: status.running, roomId: status.room }),
-      captureRunning: Boolean(status.running),
-      room: status.room || "",
-      owner: status.owner || "",
-      clients: status.clients || [],
-      error: status.lastError ? visibleCaptureError(status.lastError) : state.error,
-      extraInfo: status.extraInfo
-    };
-  }
-  if (packet.type === "room") state = { ...state, room: packet.room || "", owner: packet.owner || "", clients: packet.clients || [], connected: packet.room ? state.connected : false, captureRunning: packet.room ? state.captureRunning : false, error: "" };
-  if (packet.type === "login") state = { ...state,
-    login: packet.ok ? "logged-in" : packet.pending ? "waiting" : packet.unknown ? "unconfirmed" : packet.expired ? "expired" : "logged-out",
-    loginMessage: packet.message || ""
-  };
-  if (packet.type === "login" && packet.ok && packet.roomUrl) offerLoggedInRoom(packet.roomUrl);
-  if (packet.type === "error" && packet.code !== "HELLO_REQUIRED") state.error = visibleCaptureError(packet.code === "ROOM_CONFLICT" ? `共享采集正在连接直播间 ${packet.roomId}，请先在另一程序取消连接。` : packet.message || packet.code);
-  if (!applyingConfigurationPreset && packet.type === "message" && packet.message?.type !== 'like') {
-    if(packet.message?.type!=='gift'||bonkGiftDedupe.accept(packet.message))scheduleBonkMessage(packet.message);
-  }
-  if (!applyingConfigurationPreset && packet.type === "message") readDanmaku?.enqueue(packet.message);
-  if (packet.type === "message") liveHub?.emit("message", packet.message);
-  liveHub?.emit("status", liveHub.getStatus());
-  publish();
-}
+});
 
 function scheduleBonkMessage(message){
   if (isShuttingDown || applyingConfigurationPreset || !config.vtsInteraction?.enabled) return;
@@ -1147,6 +1148,7 @@ function publish() {
       if (cachedIcon) outputConfig.giftMenu = { ...outputConfig.giftMenu, [key]: { ...gift, icon: cachedIcon } };
     }
     overlay.updateState({ ...outputConfig, giftQueue: { ...config.giftQueue, entries: [] }, giftIconRules: outputGiftIconRules(), connected: Boolean(state.connected), outputEditModes:Object.fromEntries(OUTPUT_ROLES.map(role=>[role,outputWindows[role]?.danmakuMoveMode===true])), giftMediaPreviewId:state.giftMediaPreviewId||"", room: state.room, extraInfo: state.extraInfo });
+    statisticsLink?.statistics.sync(config.outputModules.enabled.statistics,config.activeConfigurationPreset);
     if (giftQueue) {
       const queueState = giftQueue.getState();
       syncGiftQueueAudio(queueState);
@@ -1350,6 +1352,20 @@ ipcMain.handle('like-ranking:action',async(event,action,userId)=>{
  }else throw Error('无效点赞榜操作');
  return snapshot();
 });
+ipcMain.handle('statistics:action',async(event,action,value)=>{
+  requireGiftCatalogSender(event);
+  if(!statisticsLink||isShuttingDown||applyingConfigurationPreset)throw Error('数据统计尚未就绪');
+  if(action==='image'){
+    const selected=await dialog.showOpenDialog(mainWindow,{properties:['openFile'],filters:[{name:'图片',extensions:['png','jpg','jpeg','gif','webp']}]});
+    if(selected.canceled||!selected.filePaths[0])return null;
+    return 'upload/'+basename(await importManagedImage(selected.filePaths[0],overlay.statisticsImages));
+  }
+  const result=statisticsLink.statistics.action(action,value);
+  if(action!=='state')return result;
+  return {...result,imageUrl:overlay.authorizedUrl('/statistics-image'),
+    achievements:(achievements?.state()?.rules||[]).map(({id,name})=>({id,name}))};
+});
+
 function initializeAchievements() {
   try {
     const directory = join(__dirname, '..', 'resources', 'minecraft-achievements');
@@ -1385,18 +1401,10 @@ function initializeAchievements() {
     overlay.achievementAssets = assets;
     overlay.achievementImages = join(configDirectory(), 'achievement-images');
     state.achievementsEnabled = achievements.state().enabled;
-    for (const type of ['room-likes', 'message']) {
-      liveHub.on(type, message => {
-        if (!isShuttingDown && !applyingConfigurationPreset) achievements.capture({type, message}, giftCatalog?.entries);
-      });
-    }
-    overtime.on('change', value => {
-      if (!isShuttingDown && !applyingConfigurationPreset && value.enabled) {
-        achievements.consume({type:'overtime', seconds:value.remainingSeconds.split('.')[0]});
-      }
-    });
-    overtime.on('gift-credited', (seconds, source) => {
-      if (!isShuttingDown && !applyingConfigurationPreset) achievements.consumeGiftOutcome({type:'overtime', seconds:seconds.split('.')[0]}, source);
+    unbindAchievements = bindAchievementEvents({
+      liveHub, likeChannel: capturePolicy.likeChannel, votePrison, giftMenu, overtime, achievements,
+      paused: () => isShuttingDown || applyingConfigurationPreset,
+      catalog: () => giftCatalog?.entries
     });
   } catch (error) {
     console.error('成就系统素材读取失败：', error.message);

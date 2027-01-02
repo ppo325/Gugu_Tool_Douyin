@@ -1,5 +1,5 @@
 import {createPrisonGiftAnimation} from './prisonGiftAnimation.js';
-import {GIFT_ANIMATION_DURATION_MS} from '../overtime/giftAnimationTiming.js';
+import {GIFT_ANIMATION_DURATION_MS} from '../shared/giftAnimationTiming.js';
 
 // Reuse the prison gift visual, including its official batch quantity badge.
 export function createOvertimeGiftAnimation(host,targets){

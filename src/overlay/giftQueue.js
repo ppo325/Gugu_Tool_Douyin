@@ -1,5 +1,5 @@
 import { createPrisonGiftAnimation } from './prisonGiftAnimation.js';
-import { GIFT_ANIMATION_DURATION_MS } from '../overtime/giftAnimationTiming.js';
+import { GIFT_ANIMATION_DURATION_MS } from '../shared/giftAnimationTiming.js';
 import { previewLayout, endLayoutPreview } from './layoutSync.js';
 import { normalizeGiftQueueConfig, sortGiftQueueEntries, formatGiftQueueCoins } from '../giftQueue/giftQueueConfig.js';
 import { roundedTextOutline } from '../modules/danmaku/legacy/dist/renderer/assets/textOutline.js';

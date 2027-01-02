@@ -6,7 +6,7 @@ import { normalizeOvertimeConfig, normalizeOvertimeSession, validateOvertimeConf
 import { OVERTIME_SCALE, overtimeDecimal, formatOvertimeDecimal } from "./decimal.js";
 import { MAX_OVERTIME_PROBABILITY, OVERTIME_TIME_UNITS, RANDOM_FIXED_DEFAULTS } from "./time.js";
 import { randomIntegerBetween } from "./randomInteger.js";
-import { GIFT_ANIMATION_DURATION_MS, GIFT_ANIMATION_IMPACT_MS } from "./giftAnimationTiming.js";
+import { GIFT_ANIMATION_DURATION_MS, GIFT_ANIMATION_IMPACT_MS } from "../shared/giftAnimationTiming.js";
 
 function count(value) {
   if (typeof value === "number" && !Number.isSafeInteger(value)) return 0n;
@@ -133,6 +133,16 @@ export class OvertimeModule extends EventEmitter {
     this.#sync();
     this.#countdownBlocked = next;
     this.#lastNow = this.#now();
+    return this.#publish();
+  }
+
+  // Statistics is another live trigger. Never settle gifts that are still flying.
+  adjustFromStatistics(seconds) {
+    if (this.#disposed || !this.#enabled) return;
+    if (!Number.isSafeInteger(seconds)) throw Error('统计联动时间超出可用范围');
+    this.#sync();
+    this.#setRemaining(this.#remaining + BigInt(seconds) * OVERTIME_SCALE);
+    this.#record('数据统计 ' + (seconds > 0 ? '+' : '') + seconds + ' 秒');
     return this.#publish();
   }
 

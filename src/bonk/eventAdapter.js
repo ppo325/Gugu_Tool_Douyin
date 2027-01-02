@@ -1,4 +1,4 @@
-import { impactDelayMs } from "../overlay/karasubonkThrow.js";
+import { impactDelayMs } from "../shared/karasubonkThrow.js";
 import { giftIncrement } from "../shared/giftConsumption.js";
 
 export function createBonkEvents(gift, settings, batchCount, mode) {

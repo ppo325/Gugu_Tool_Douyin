@@ -94,9 +94,10 @@ function upgradePreset(config, current) {
   return next;
 }
 
-function restoreSharedAchievementSettings(settings, current) {
+function restoreSharedModuleSettings(settings, current) {
   return {
     ...settings,
+    outputModules:{...settings.outputModules,enabled:{...settings.outputModules?.enabled,statistics:current?.outputModules?.enabled?.statistics===true}},
     achievementPresentation:{...current?.achievementPresentation, ...normalizeAchievementLayout(settings.achievementPresentation ?? current?.achievementPresentation)},
     editorLocks:{...settings.editorLocks, ...(current?.editorLocks?.achievements !== undefined &&
       {achievements:current.editorLocks.achievements})}
@@ -158,7 +159,7 @@ export function resolveConfigurationPreset(config, key) {
   const normalized = normalizeConfigurationPresets(config.configurationPresets, config);
   const preset = normalized[key];
   if (preset) {
-    const settings = restoreSharedAchievementSettings(restoreGlobalDanmakuSettings(structuredClone(preset.config), config), config);
+    const settings = restoreSharedModuleSettings(restoreGlobalDanmakuSettings(structuredClone(preset.config), config), config);
     return {
       ...settings,
       ...restoreGiftQueueProfile(config, key),
@@ -177,7 +178,7 @@ export function resolveConfigurationPreset(config, key) {
   if (!layout?.stage) throw new Error("此配置方案尚未保存。");
   // Old slots are explicitly labeled in the UI; do not invent full settings for them.
   return {
-    ...restoreSharedAchievementSettings({
+    ...restoreSharedModuleSettings({
     ...structuredClone(config),
     windows: normalizeOutputWindows({ ...config.windows, background: layout.background ?? config.windows.background, stage: structuredClone(layout.stage) }),
     danmakuStage: structuredClone(layout.danmakuStage),
@@ -201,7 +202,7 @@ export function resolveDefaultConfiguration(config, fallback = null) {
   const normalized = normalizeConfigurationPresets(config?.configurationPresets, config);
   const preset = normalized.landscape;
   if (!preset) return fallback === null ? null : structuredClone(fallback);
-  const settings = restoreSharedAchievementSettings(restoreGlobalDanmakuSettings(structuredClone(preset.config), config), config);
+  const settings = restoreSharedModuleSettings(restoreGlobalDanmakuSettings(structuredClone(preset.config), config), config);
   return {
     ...settings,
     ...restoreGiftQueueProfile(config, 'landscape'),

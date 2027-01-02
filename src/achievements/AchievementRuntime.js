@@ -2,7 +2,7 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { createConfigSaveQueue } from '../configSaveQueue.js';
 import { GiftEventGate, giftEventIdentity, giftIncrement } from '../shared/giftConsumption.js';
-import { GiftIncrementTracker } from '../capture/giftIncrementTracker.js';
+import { GiftIncrementTracker } from '../shared/giftIncrementTracker.js';
 import { AchievementEngine } from './AchievementEngine.js';
 import { normalizeRule } from './achievementRules.js';
 import { roomLikeAdvance } from '../shared/roomLikes.js';

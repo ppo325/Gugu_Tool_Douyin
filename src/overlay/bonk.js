@@ -1,4 +1,4 @@
-import { impactDelayMs, signedThrowAngle } from "./karasubonkThrow.js";
+import { impactDelayMs, signedThrowAngle } from "../shared/karasubonkThrow.js";
 import {rotateTargetPoints} from '../shared/editorAngles.js';
 
 let config = { target: { points: [] }, impact: {} };

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="author" content="Oni_Soup">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>咕咕の百宝箱 6.8.0</title>
+  <title>咕咕の百宝箱 6.8.1</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="achievementConsole.css">
   <link rel="stylesheet" href="announcementConsole.css">
@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../modules/danmaku/legacy/dist/renderer/assets/fontSearch.css">
   <link rel="stylesheet" href="./giftMediaConsole.css">
   <link rel="stylesheet" href="./giftMenuConsole.css">
+  <link rel="stylesheet" href="../statistics/card.css">
+  <link rel="stylesheet" href="./statisticsConsole.css">
   <link rel="stylesheet" href="./giftQueueConsole.css">
   <link rel="stylesheet" href="./likeRankingConsole.css">
   <link rel="stylesheet" href="./backgroundMusicConsole.css">
@@ -24,10 +26,10 @@
   <link rel="stylesheet" href="headRingConsole.css">
 </head>
 <body data-view="home">
-  <script>document.addEventListener("DOMContentLoaded",()=>{document.title="咕咕の百宝箱 6.8.0";const version=document.querySelector(".brand h1 span");if(version)version.textContent="v6.8.0";});</script>
+  <script>document.addEventListener("DOMContentLoaded",()=>{document.title="咕咕の百宝箱 6.8.1";const version=document.querySelector(".brand h1 span");if(version)version.textContent="v6.8.1";});</script>
   <main>
     <header class="topbar">
-      <div class="brand"><img src="../assets/Oni_Soup.ico" alt=""><div><h1>咕咕の百宝箱 <span>v6.8.0</span></h1><p>Oni_Soup · QQ群 766873009</p></div></div>
+      <div class="brand"><img src="../assets/Oni_Soup.ico" alt=""><div><h1>咕咕の百宝箱 <span>v6.8.1</span></h1><p>Oni_Soup · QQ群 766873009</p></div></div>
       <div class="studio-bar">
         <button id="goRoom" data-icon="radio" title="返回直播工作台" type="button"><span>未连接直播间</span></button>
         <button id="findSetting" type="button" data-icon="search" aria-haspopup="dialog">搜索模块和设置<kbd>Ctrl K</kbd></button>
@@ -125,6 +127,7 @@
       </section>
           <section class="module-nav-item" data-module-controls="gift-menu" data-output-layer-item="gift-menu"><button type="button" class="layer-drag-handle" data-layer-drag-handle="gift-menu" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整礼物菜单图层"><span aria-hidden="true"></span></button><button data-module="gift-menu" class="module-select">礼物菜单</button><label class="apple-switch module-broadcast-switch" title="启用礼物菜单"><input data-output-module-switch="gift-menu" type="checkbox" aria-label="启用礼物菜单"></label></section>
           <section class="module-nav-item" data-module-controls="gift-queue" data-output-layer-item="gift-queue"><button type="button" class="layer-drag-handle" data-layer-drag-handle="gift-queue" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整礼物排队图层"><span aria-hidden="true"></span></button><button data-module="gift-queue" class="module-select">礼物排队</button><label class="apple-switch module-broadcast-switch" title="启用或停止礼物排队"><input data-output-module-switch="gift-queue" type="checkbox" aria-label="启用礼物排队"></label></section>
+          <section class="module-nav-item" data-module-controls="statistics" data-output-layer-item="statistics"><button type="button" class="layer-drag-handle" data-layer-drag-handle="statistics" title="拖动或按 ↑ / ↓ 调整输出图层" aria-keyshortcuts="ArrowUp ArrowDown" aria-label="拖动调整数据统计图层"><span aria-hidden="true"></span></button><button data-module="statistics" class="module-select">数据统计</button><label class="apple-switch module-broadcast-switch" title="启用或停止数据统计"><input data-output-module-switch="statistics" type="checkbox" aria-label="启用数据统计"></label></section>
         </div>
       </section>
       <section class="module-nav-group" aria-labelledby="moduleGroup-background">
@@ -160,6 +163,7 @@
     <section id="vts-orbitWorkspace" class="module-workspace" hidden></section>
     <section id="like-rankingWorkspace" class="module-workspace" hidden></section>
     <section id="gift-menuWorkspace" class="module-workspace gift-menu-workspace" hidden></section>
+    <section id="statisticsWorkspace" class="module-workspace" hidden></section>
     <section id="gift-queueWorkspace" class="module-workspace gift-queue-workspace" hidden></section>
     <section id="achievementsWorkspace" class="module-workspace" hidden></section>
     <section id="gift-mediaWorkspace" class="module-workspace gift-media-workspace" hidden></section>
