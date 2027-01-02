@@ -16,9 +16,10 @@ import { SerialTaskQueue } from "./serialTaskQueue.js";
 export { SHARED_CAPTURE_PORT };
 
 export class SharedCaptureService extends EventEmitter {
-  constructor({ port = SHARED_CAPTURE_PORT, captureMode = "official-page" } = {}) {
+  constructor({ port = SHARED_CAPTURE_PORT, captureMode = "official-page", wantsFans = () => false } = {}) {
     super();
     this.port = port;
+    this.wantsFans = wantsFans;
     this.clients = new Map();
     this.lease = null;
     this.capture = null;
@@ -33,7 +34,7 @@ export class SharedCaptureService extends EventEmitter {
     this.roomQueue = new SerialTaskQueue();
     this.roomGeneration += 1;
     const likeCaptureClient = new DouyinPageCapture({sessionFactory:getDouyinLikeGuestSession, likesOnly:true});
-    this.capture = new CaptureManager(new GiftIconLibrary(), {likeCaptureClient});
+    this.capture = new CaptureManager(new GiftIconLibrary(), {likeCaptureClient,pageCaptureClient:new DouyinPageCapture({wantsFans:this.wantsFans})});
     this.capture.on("message", message => this.broadcast({ type: "message", message }));
     this.capture.on("metric", message => this.broadcast({ type: "metric", message }));
     this.capture.on("room-likes", message => this.broadcast({ type: "room-likes", message }));

@@ -629,7 +629,7 @@ function requireGiftCatalogSender(event) {
 }
 
 async function connectSharedCapture() {
-  service = await startOwnedCaptureService(port => new SharedCaptureService({ port,captureMode:config.captureMode }), SHARED_CAPTURE_PORT);
+  service = await startOwnedCaptureService(port => new SharedCaptureService({ port,captureMode:config.captureMode, wantsFans:()=>statisticsLink?.statistics.needsFans() }), SHARED_CAPTURE_PORT);
   state.serviceOnline = true;
   client = new SharedCaptureClient("zazale", { port: service.port });
   client.on("connected", () => { state.serviceOnline = true; publish(); });

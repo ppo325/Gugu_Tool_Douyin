@@ -80,8 +80,9 @@ test('invalid source file is retained',async t=>{
 
 test('page counters exclude views and other viewers',async()=>{
  const {readRoomNumbers,identity}=await import('../src/statistics/platform.js');
- const page={querySelectorAll:s=>s.includes('online')?[{innerText:'1,204 人在线'}]:[{innerText:'粉丝 2.5万'}]};
+ const page={querySelectorAll:s=>s.includes('online')?[{innerText:'1,204 人在线'}]:[{innerText:'粉丝 25,000'}]};
  assert.deepEqual(readRoomNumbers(page),{fans:25000,online:1204});
+ assert.equal(readRoomNumbers({querySelectorAll:()=>[{innerText:'粉丝 2.5万'}]}).fans,undefined);
  assert.deepEqual(readRoomNumbers({querySelectorAll:()=>[{innerText:'999 人看过'}]}),{});
  assert.equal(identity({nickname:'昵称',userId:'昵称'}),undefined);
 });
@@ -124,4 +125,25 @@ test('completion sends exact gift repeats and time delta, plus independent audio
  assert.equal(timer.getState().remainingSeconds,'94');
  assert.deepEqual(effects,[['r',2n],.45,'a']);
  assert.equal(s.state().rules[0].value,5);
+});
+
+test('only enabled fan rules request the public anchor card, including hidden goals',async t=>{
+ const {s,save,hub,get,views,effects}=await setup(t);
+ assert.equal(s.needsFans(),false);
+ save('f','fans',{visible:false,target:10000});
+ assert.equal(s.needsFans(),true);
+ s.action('toggle',{id:'f',field:'visible',value:true});
+ hub.emit('status',{connected:true,extraInfo:{statistics:{fans:12019}}});
+ hub.emit('status',{connected:true,extraInfo:{statistics:{fans:12020}}});
+ s.notify();
+ assert.equal(views.at(-1).items[0].value,12020);
+ assert.equal(get('f').times,1);assert.equal(effects.length,1);
+ s.action('toggle',{id:'f',field:'enabled',value:false});assert.equal(s.needsFans(),false);
+});
+test('hidden or rounded follower totals are not zeros and club members are excluded',async()=>{
+ const {followerTotal}=await import('../src/capture/anchorFollowers.js');
+ const c={user_profile:{base_info:{id_str:'1'},follow_info:{follower_count_str:'1.2万'},fans_club:{total_fans_count:258}}};
+ assert.equal(followerTotal(c,'1'),undefined);
+ c.user_profile.follow_info.follower_count='12019';assert.equal(followerTotal(c,'1'),12019);
+ c.user_profile.follow_info.follower_count_enable=false;assert.equal(followerTotal(c,'1'),undefined);
 });

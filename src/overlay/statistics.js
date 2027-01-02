@@ -59,6 +59,7 @@ export function createStatisticsView(host,withToken){
   }
   for(const [key,g] of groups)if(!buckets.has(key)||buckets.get(key)[0].id!==g.id){
    if(drag?.g===g)drag=null;
+   for(const card of g.cards.values())card.dispose();
    g.el.remove();groups.delete(key);
   }
   for(const [key,rows] of buckets){

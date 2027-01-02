@@ -10,6 +10,7 @@ const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<'
 export function isDouyinMessageSocket(value){
   try{const url=new URL(value);return url.protocol==='wss:'&&url.hostname.endsWith('.douyin.com')&&/^\/webcast\/im\/push(?:\/|$)/.test(url.pathname);}catch{return false;}
 }
+import {AnchorFollowers} from './anchorFollowers.js';
 import {readRoomNumbers} from '../statistics/platform.js';
 const inspectPage=`(() => {
   const visible = node => Boolean(node && node.getBoundingClientRect().width && node.getBoundingClientRect().height && getComputedStyle(node).visibility !== 'hidden');
@@ -22,13 +23,18 @@ const inspectPage=`(() => {
 })()`;
 
 export class DouyinPageCapture extends EventEmitter{
-  constructor({BrowserWindowClass=BrowserWindow,sessionFactory=getDouyinSession,now=Date.now,likesOnly=false}={}){
-    super();Object.assign(this,{BrowserWindowClass,sessionFactory,now,likesOnly});
+  constructor({BrowserWindowClass=BrowserWindow,sessionFactory=getDouyinSession,now=Date.now,likesOnly=false,wantsFans=()=>false}={}){
+    super();Object.assign(this,{BrowserWindowClass,sessionFactory,now,likesOnly,wantsFans});
     this.generation=0;this.window=undefined;this.currentRoom='';this.failures=[];
     this.seenMessageIds=new Set();this.seenMessageIdOrder=[];this.status={state:'idle',connected:false};
   }
   emitStatus(patch){
-    const changed=patch.state!==undefined&&patch.state!==this.status.state;
+    if(patch.connected===false){
+      patch.statistics=undefined;
+      this.followers?.reset();
+    }
+    const changed=('statistics' in patch&&patch.statistics?.fans!==this.status.statistics?.fans)||
+      (patch.state!==undefined&&patch.state!==this.status.state);
     this.status={...this.status,...patch,updatedAt:this.now()};
     if(changed||this.now()-(this.lastStatusAt??-Infinity)>=1000){this.lastStatusAt=this.now();this.emit('status',{...this.status});}
   }
@@ -51,6 +57,7 @@ export class DouyinPageCapture extends EventEmitter{
       // Use the same compatibility setting as the managed login window.
       const win=new this.BrowserWindowClass({show:false,width:1280,height:800,title:'抖音直播网页',autoHideMenuBar:true,webPreferences:{session:browserSession,nodeIntegration:false,contextIsolation:true,sandbox:false,backgroundThrottling:false}});
       this.window=win;this.sockets=new Map();
+      if(!this.likesOnly)this.followers=new AnchorFollowers(this);
       this.pageLoadFailed=false;this.lastPageError='';this.attentionWindow=undefined;this.attentionLoading=false;
       const current=()=>this.window===win&&this.generation===generation&&!win.isDestroyed();
       win.webContents.setUserAgent(userAgent);win.webContents.setAudioMuted(true);
@@ -81,9 +88,11 @@ export class DouyinPageCapture extends EventEmitter{
   }
   onNetwork(method,params={}){
     if(this.paused||!this.currentRoom)return;
+    if(!method.startsWith('Network.webSocket')){this.followers?.network(method,params);return;}
     if(method==='Network.webSocketCreated'&&isDouyinMessageSocket(params.url)){
       const roomId=new URL(params.url).searchParams.get('room_id')||'';
       this.sockets.set(params.requestId,{roomId});
+      this.followers?.socketOpened(roomId);
     }else if(method==='Network.webSocketFrameReceived'){
       const socket=this.sockets.get(params.requestId),frame=params.response;
       if(!socket||frame?.opcode!==2||typeof frame.payloadData!=='string')return;
@@ -104,7 +113,9 @@ export class DouyinPageCapture extends EventEmitter{
           if(message.type==='gift'){this.status.giftMessageCount++;this.status.lastGiftAt=this.now();}
           this.emit('message',message,raw);
         }
+        const first=!this.status.connected;
         this.emitStatus({state:'connected',connected:true,socketConnected:true,relayConnected:true,pageOpen:true,lastFrameAt:this.lastFrameAt,text:'官方网页监听已连接'});
+        if(first)void this.followers?.refresh();
       }catch{this.emitStatus({decodeErrorCount:(this.status.decodeErrorCount||0)+1});}
     }else if((method==='Network.webSocketClosed'||method==='Network.webSocketFrameError')&&this.sockets.delete(params.requestId)&&!this.sockets.size){
       this.emitStatus({state:'reconnecting',connected:false,socketConnected:false,text:'网页消息连接中断，等待网页自动恢复'});
@@ -124,7 +135,10 @@ export class DouyinPageCapture extends EventEmitter{
       }
       if(page?.verification){this.requestAttention('verification','直播网页需要完成验证，已打开内置网页；请完成验证后重试采集');return;}
       if(page?.ended){this.lastFrameAt=this.now();this.emitStatus({state:'waiting',connected:false,text:'直播间未开播，等待开播'});return;}
-      if(!this.likesOnly&&this.status.connected&&page)this.emitStatus({statistics:page.statistics});
+      if(this.followers&&this.status.connected){
+        this.emitStatus({statistics:this.followers.snapshot(page?.statistics)});
+        void this.followers.refresh();
+      }
       if(this.now()-this.lastFrameAt>90000)this.recover(false);
     }catch{if(generation===this.generation&&this.now()-this.lastFrameAt>90000)this.recover(true);}
     finally{clearTimeout(timer);this.checking=false;}
@@ -166,6 +180,7 @@ export class DouyinPageCapture extends EventEmitter{
   }
   pause(state,text){clearInterval(this.watchdogTimer);this.watchdogTimer=undefined;this.connecting=false;this.paused=true;this.emitStatus({state,connected:false,socketConnected:false,relayConnected:false,text});}
   destroyWindow(){
+    this.followers?.clear();this.followers=undefined;
     const win=this.window;this.window=undefined;this.generation++;this.sockets?.clear();
     if(win&&!win.isDestroyed()){try{win.webContents.debugger.detach();}catch{}win.destroy();}
   }

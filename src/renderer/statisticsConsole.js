@@ -27,6 +27,7 @@ export function createStatisticsConsole(host,api,getGifts,getMedia){
   if(!next)return;
   if(draft&&profile!==next.profile){close();tip('已切换配置，请重新打开统计项。');}
   data={...data,...next};
+  if(draft&&realtime(draft.type)&&!demoTimer)preview();
   if(host.hidden&&!draft)return;
   $('[data-status]').textContent=(data.enabled?'统计中':'模块已关闭，开启后开始统计')+' · '+(data.profile==='portrait'?'配置二':'配置一')+' · 进度共用，布局独立';
   $('[data-total]').textContent='统计项  '+data.rules.length;
@@ -54,7 +55,7 @@ export function createStatisticsConsole(host,api,getGifts,getMedia){
   const state=await api.statisticsAction(action,v);refresh(state);return state;
  }
  function dispose(){
-  clearTimeout(demoTimer);for(const p of pickers)p.destroy();pickers=[];card?.dispose();card=null;
+  clearTimeout(demoTimer);demoTimer=null;for(const p of pickers)p.destroy();pickers=[];card?.dispose();card=null;
  }
  function close(){dispose();draft=null;editor.replaceChildren();editor.hidden=true;list.hidden=false;$('.st-tools').hidden=false;}
  function edit(item,copy=false,type='giftTotal'){
@@ -81,8 +82,11 @@ export function createStatisticsConsole(host,api,getGifts,getMedia){
   if(!draft||!card)return;
   const r=data.rules.find(r=>r.id===draft.id),v=draft.view;
   const goal=r&&draft.target===r.target?r.goal:draft.target||1;
-  const value=test?goal:goal*.68;
-  card.update({...draft,value,goal,times:test?1:0,pulse:test?{at:Date.now(),hits:1,delta:goal*.32}:null});
+  const live=realtime(draft.type);
+  const source=live&&data.enabled&&data.rules.find(row=>row.type===draft.type&&row.enabled&&row.value!=null);
+  const value=test?goal:live?(source?source.value:null):goal*.68;
+  $('.st-scene>span').textContent=test?'模拟达成':!live?'样式预览 · 示例数据':source?'实时预览':!data.enabled?'统计模块未开启':!data.rules.some(row=>row.type===draft.type&&row.enabled)?'保存并启用规则后同步':'等待直播间数据';
+  card.update({...draft,value,goal,times:test?1:live?r?.times??0:0,pulse:test?{at:Date.now(),hits:1,delta:goal*.32}:null});
   const box=$('.st-scene');
   const factor=Math.min(1,(box.clientWidth-44)/(v.width+36),210/Math.max(60,card.el.offsetHeight));
   card.el.style.transformOrigin='center';card.el.style.zoom=Math.max(.05,factor);
@@ -218,7 +222,7 @@ export function createStatisticsConsole(host,api,getGifts,getMedia){
    const state=await run('save',{rule,view:v,profile,decision,baseLayout:draft.baseLayout});close();refresh(state);
    tip(state.error||'已保存 · '+(state.enabled?'统计规则已更新':'打开数据统计模块开关后开始统计。'));return;
   }
-  if(action==='demo'){clearTimeout(demoTimer);preview(true);demoTimer=setTimeout(()=>preview(),2300);return;}
+  if(action==='demo'){clearTimeout(demoTimer);preview(true);demoTimer=setTimeout(()=>{demoTimer=null;preview();},2300);return;}
   if(action==='insert'){
    const k=btn.dataset.target,node=$('[data-key="'+k+'"]');
    node.setRangeText('{'+btn.textContent+'}',node.selectionStart,node.selectionEnd,'end');node.focus();v[k]=node.value;preview();return;

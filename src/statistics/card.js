@@ -8,13 +8,63 @@ export function imageUrl(key,base){
  return /^https?:\/\//i.test(key)?key:'';
 }
 const px=n=>n+'px';
+// Keep native HTML sizing and wrapping. The inline SVG shares the
+// text baseline and paints one rounded vector outline.
+function lettering(span){
+ const root=span.attachShadow({mode:'open'});
+ root.innerHTML='<svg width="1" height="1" aria-hidden="true" style="overflow:visible;vertical-align:baseline;margin-right:-1px" fill="currentColor" stroke-linejoin="round" paint-order="stroke fill"><text y="1" style="white-space:pre"></text></svg><slot></slot>';
+ const svg=root.firstChild,ink=svg.firstChild,slot=root.lastChild;
+ let width=0,wrapped=false;
+ function render(){
+  if(!width)return;
+  const label=span.textContent;
+  if(!wrapped||!label){ink.textContent=label;return;}
+  // Only multi-line labels need per-line metrics. Respect the browser's
+  // existing line breaks, including CJK, custom fonts and explicit newlines.
+  const range=document.createRange(),node=span.firstChild;
+  const lines=[];let start=0,top;
+  for(let i=0;i<label.length;i++){
+   range.setStart(node,i);range.setEnd(node,i+1);
+   const y=range.getBoundingClientRect().top;
+   if(i&&(label[i-1]==='\n'||(label[i]!=='\n'&&y!==top))){
+    lines.push(label.slice(start,i));start=i;
+   }
+   top=y;
+  }
+  lines.push(label.slice(start));
+  ink.replaceChildren(...lines.map((line,i)=>{
+   const row=document.createElementNS(svg.namespaceURI,'tspan');
+   row.setAttribute('x','0');row.setAttribute('dy',i?'1.32em':'0');row.textContent=line.replace(/\n/g,'');
+   return row;
+  }));
+ }
+ const resize=new ResizeObserver(([entry])=>{
+  if(!width)return;
+  const multi=entry.contentRect.height>parseFloat(getComputedStyle(span).lineHeight)*1.5;
+  if(multi||wrapped){wrapped=multi;render();}
+ });
+ return {
+  style(size,color){
+   width=clamp(size,0,20);
+   svg.style.display=width?'inline':'none';
+   slot.style.visibility=width?'hidden':'visible';
+   svg.setAttribute('stroke',color);svg.setAttribute('stroke-width',width);
+   if(width){resize.observe(span);render();}else{resize.disconnect();ink.textContent='';wrapped=false;}
+  },
+  render,
+  dispose(){resize.disconnect();}
+ };
+}
 export function createCard(base){
  const el=document.createElement('div');
  el.className='goal-card';
  el.innerHTML='<div class="goal-copy"><span data-part="title"></span><span data-part="value"></span><span data-part="percent"></span></div><div class="goal-track"><div class="goal-bed"></div><div class="goal-fill"></div><div class="goal-tip"><img alt=""></div></div><div class="goal-laps"></div>';
  const $=sel=>el.querySelector(sel);
  const track=$('.goal-track'),bed=$('.goal-bed'),fill=$('.goal-fill'),tip=$('.goal-tip'),icon=$('img'),laps=$('.goal-laps');
- const text=['title','value','percent'].map(k=>[k,$('[data-part="'+k+'"]')]);
+ const text=['title','value','percent'].map(k=>{
+  const span=$('[data-part="'+k+'"]');
+  return {k,span};
+ });
  let current,view,key,lastPulse,raf,shown,ratio;
  function style(v){
   const {shape,width,height,gradient,start,end}=v;
@@ -23,10 +73,12 @@ export function createCard(base){
   set('size',px(width));set('bar',px(height));set('tone',gradient?end:start);set('first',start);
   set('bg',v.bg);set('alpha',v.opacity/100);set('radius',px(v.radius));set('glow',px(v.glow));
   set('icon',px(v.iconSize));set('segments',v.segments);
-  for(const [k,span] of text){
+  for(const part of text){
+   const {k,span}=part;
    span.hidden=!v[k+'On'];
-   Object.assign(span.style,{fontFamily:v[k+'Font'],color:v[k+'Color'],fontSize:px(v[k+'Size']),
-    webkitTextStroke:px(v[k+'Stroke'])+' '+v[k+'Edge']});
+   Object.assign(span.style,{fontFamily:v[k+'Font'],color:v[k+'Color'],fontSize:px(v[k+'Size'])});
+   if(v[k+'Stroke']>0)part.letters??=lettering(span);
+   part.letters?.style(v[k+'Stroke'],v[k+'Edge']);
   }
   const src=imageUrl(v.icon,base);
   icon.hidden=!src||!v.iconOn;
@@ -38,7 +90,10 @@ export function createCard(base){
  function draw(value,t){
   shown=value;ratio=t;
   const v=view, r={...current,value},vertical=['vertical','image'].includes(v.shape);
-  for(const [k,span] of text)if(!span.hidden)span.textContent=expand(v[k],r);
+  for(const {k,span,letters} of text)if(!span.hidden){
+   const label=expand(v[k],r);
+   if(span.textContent!==label){span.textContent=label;letters?.render();}
+  }
   const progress=100*clamp(t,0,1);
   if(v.shape==='ring'){
    fill.style.clipPath='';fill.style.setProperty('--goal-angle',progress*3.6+'deg');
@@ -93,5 +148,6 @@ export function createCard(base){
   }
   if(play)react(pulse);
  }
- return {el,update,dispose(){cancelAnimationFrame(raf);el.remove();}};
+ return {el,update,dispose(){for(const {letters} of text)letters?.dispose();cancelAnimationFrame(raf);el.remove();}};
 }
+

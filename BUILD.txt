@@ -1,4 +1,4 @@
-咕咕の百宝箱 6.8.1 · Windows x64
+咕咕の百宝箱 6.8.3 · Windows x64
 
 一、独立测试
 使用 Node.js 24.18 和 npm 11。在解压后的根目录运行以下命令，不需要登录或安装 VTS。
@@ -11,7 +11,7 @@
     npm run test:overlay
     npm start
     npm run package:single
-构建产物保存在 out-single-build-681。运行时使用 NDI 需另装 NDI Runtime。VTS 插件可选，详见 native-head-ring/README.md。
+构建产物保存在 out-single-build-683。运行时使用 NDI 需另装 NDI Runtime。VTS 插件可选，详见 native-head-ring/README.md。
 从源码重建原生音频和视频组件需 .NET 8 SDK、Visual Studio C++ x64 工具链和 Windows SDK。
     npm run build:audio
     npm run build:video

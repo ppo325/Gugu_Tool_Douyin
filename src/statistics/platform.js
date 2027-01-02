@@ -11,12 +11,14 @@ export function readRoomNumbers(page){
    const raw=(node.innerText||'').trim().replace(/[,，\s]/g,'');
    const text=raw.replace(label,'');
    const part=/^(\d+(?:\.\d+)?)(万|亿)?$/.exec(text);
-   if(!part)continue;
+   if(!part||key==='fans'&&(part[2]||part[1].includes('.')))continue;
    const n=Math.round(Number(part[1])*(part[2]==='万'?10000:part[2]==='亿'?100000000:1));
    if(Number.isSafeInteger(n)){result[key]=n;break;}
   }
  };
  read('online','[data-e2e="live-room-online-count"],[data-e2e="live-room-user-count"],[data-e2e="live-room-online"],[class*="onlineCount"],[class*="online-count"]',/^(?:当前)?在线(?:人数)?[:：]?|人?在线$/g);
- read('fans','[data-e2e="live-room-fans-count"],[data-e2e="live-room-anchor"] [class*="fans"],[data-e2e="live-room-anchor"] [class*="follower"],[data-e2e="live-room-follower-count"]',/^粉丝(?:数)?[:：]?|粉丝$/g);
+ // Legacy layouts may expose a dedicated exact count. Rounded text is
+ // unsuitable for a threshold and fan-club badges are not followers.
+ read('fans','[data-e2e="live-room-fans-count"],[data-e2e="live-room-follower-count"]',/^粉丝(?:数)?[:：]?|粉丝$/g);
  return result;
 }

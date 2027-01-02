@@ -59,13 +59,17 @@
 
 </details>
 
+### 在直播画面展示目标进度
+
+在「数据统计」中添加「当前粉丝」，填入目标人数。连接直播间后会自动读取主播的粉丝总数，无需等待新增关注。还可以统计礼物价值、指定弹幕和点赞，用进度条、圆环或数字展示。标题、数值和百分比可分别设置字体、颜色与圆角描边。
+
 ### 让虚拟形象参与互动
 
 **全屏随机II** 支持六种预设色系、自定义调色盘与逐条随机配色。选择主题后，在「整体画面」上方调整颜色。昵称后显示粉丝团等级、星守护和会员图标。
 
 ![全屏随机II · 冰蓝](docs/images/randomII.png) ![全屏随机II · 自定义粉色](docs/images/ii-pink.png)
 
-**信息头环**新增「SL.浅笑专用」猫条主题，正面显示自定义文字，背面是鱼和爪印。使用实时模式时，请将 [GuguHeadRing.dll](https://github.com/ppo325/Gugu_Tool_Douyin/releases/download/v6.8.1/GuguHeadRing.dll) 更新到 1.1.0 并重启 VTS。兼容挂件无需插件。
+**信息头环**新增「SL.浅笑专用」猫条主题，正面显示自定义文字，背面是鱼和爪印。使用实时模式时，请将 [GuguHeadRing.dll](https://github.com/ppo325/Gugu_Tool_Douyin/releases/download/v6.8.3/GuguHeadRing.dll) 更新到 1.1.0 并重启 VTS。兼容挂件无需插件。
 
 头环上可以写上欢迎语、直播主题或当天目标。连接 VTube Studio 后点选锚点，调整环带尺寸、旋转速度和俯仰角度。可用兼容挂件，也可按[实时头环插件说明](native-head-ring/README.md)配置连续俯仰跟随。
 
@@ -98,7 +102,7 @@
 
 ## 版本与源码
 
-当前公开源码为 **6.8.1**，页面截图来自 6.7.9。Windows 正式版请前往 [Releases](https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest) 下载。
+当前公开源码为 **6.8.3**，页面截图来自 6.7.9。Windows 正式版请前往 [Releases](https://github.com/ppo325/Gugu_Tool_Douyin/releases/latest) 下载。
 
 从 6.7.6 起，点击控制台左上角的版本号即可检查更新。客户端也会在启动时和每 6 小时检查一次。新版下载到系统下载目录下的 `GuguToolbox` 文件夹，校验通过后，断开直播间并确认即可切换，旧版会保留。
 

@@ -77,6 +77,9 @@ export class Statistics {
   for(const [k,f] of Object.entries(this.listeners))this.hub.off(k,f);
   clearTimeout(this.timer);this.saves.flush();
  }
+ needsFans(){
+  return this.enabled&&[...this.records.values()].some(({rule})=>rule.type==='fans'&&rule.enabled);
+ }
  status(status){
   if(!status)return;
   const snapshot=this.enabled&&status.connected?status.extraInfo?.statistics:null;
